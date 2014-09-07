@@ -7,16 +7,18 @@ This FAQ assumes that the reader is already familiar with OWL. A good introducti
 === What does a SWRL Rule look like?  ===
 
 A SWRL rule contains an antecedent part, which is referred to as the ''body'', and a consequent part, which is referred to as the ''head''.
+
 Both the body and head consist of positive conjunctions of ''atoms'': 
 
-* ''atom'' ^ ''atom'' .... &#8594; ''atom'' ^ ''atom'' 
+<tt>atom ^ atom .... &#8594; atom ^ atom</tt> 
 
 Informally, a SWRL rule may be read as meaning that if all the atoms in the antecedent are true, then the consequent must also be true.
+
 SWRL does not support negated atoms or disjunction. 
 
 An atom is an expression of the form: 
 
-* p(arg1, arg2, ... argn) 
+<tt>p(arg1, arg2, ... argn)</tt> 
 
 where ''p'' is a predicate symbol and ''arg1'', ''arg2'', ..., ''argn'' are the terms or arguments of the expression. 
 
@@ -40,14 +42,14 @@ SWRL provides seven types of atoms:
 
 A class atom consists of an OWL named class or class expression and a single argument representing an OWL individual. Examples include: 
 
-* Person(?p) 
-* Man(Fred) 
+<tt>Person(?p)</tt>
+<tt>Man(Fred)</tt> 
 
 Here, <tt>Person</tt> and <tt>Man</tt> are OWL named classes, ?p is a variable representing an OWL individual, and <tt>Fred</tt> is the name of an OWL individual. 
 
 A simple example rule using class atoms to declare that all individual of type <tt>Man</tt> are also or type <tt>Person</tt> can be written: 
 
-* Man(?p) &#8594; Person(?p) 
+<tt>Man(?p) &#8594; Person(?p)</tt>
 
 Of course, this statement can also be made directly in OWL. 
 
@@ -55,15 +57,15 @@ Of course, this statement can also be made directly in OWL.
 
 An individual property atom consists of an OWL object property and two arguments representing OWL individuals. Examples include: 
 
-* hasBrother(?x, ?y) 
-* hasSibling(Fred, ?y) 
+<tt>hasBrother(?x, ?y)</tt> 
+<tt>hasSibling(Fred, ?y)</tt>
 
 Here, <tt>hasBrother</tt> and <tt>hasSibling</tt> are OWL object properties, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> is the name of an OWL individual. 
 
 An example SWRL rule expressing that a person with a male sibling has a brother would thus require capturing the concepts of person, female, sibling of and brother of in OWL.
 Intuitively, the concept of person and male can be captured using an OWL class called <tt>Person</tt> with a subclass <tt>Man</tt>; the sibling and brother relationships can be expressed using OWL object properties <tt>hasSibling</tt> and <tt>hasBrother</tt> with a domain and range of <tt>Person</tt>. The rule in SWRL would then be: 
 
-* Person(?p) ^ hasSibling(?p,?s) ^ Man(?s) &#8594; hasBrother(?p,?s) 
+<tt>Person(?p) ^ hasSibling(?p,?s) ^ Man(?s) &#8594; hasBrother(?p,?s)</tt>
 
 This rules associates the <tt>hasBrother</tt> property with all OWL individuals with one or more male siblings and assigning its value to those siblings. 
 
@@ -71,22 +73,22 @@ This rules associates the <tt>hasBrother</tt> property with all OWL individuals 
 
 A data valued property atom consists of an OWL data property and two arguments, the first representing an OWL individual, and the second a data value. Examples include: 
 
-* hasAge(?x, ?age) 
-* hasHeight(Fred, ?h) 
-* hasAge(?x, 232) 
-* hasName(?x, "Fred") 
+<tt>hasAge(?x, ?age)</tt>
+<tt>hasHeight(Fred, ?h)</tt> 
+<tt>hasAge(?x, 232)</tt> 
+<tt>hasName(?x, "Fred")</tt> 
 
 Here, <tt>hasHeight</tt>, <tt>hasAge</tt>, and <tt>hasName</tt> are OWL data properties, ?x is a variable representing an OWL individual, <tt>Fred</tt> is the name of an OWL individual, and ?h and ?age are variables representing data values. 
 
 Using a boolean data valued property, a rule that asserts that all persons that own a car should be classified as drivers can then be written as: 
 
-* Person(?p) ^ hasCar(?p, true) &#8594; Driver(?p) 
+<tt>Person(?p) ^ hasCar(?p, true) &#8594; Driver(?p)</tt>
 
 This rule classifies all car-owner individuals of type <tt>Person</tt> to also be members of the class <tt>Driver</tt>. 
 
 Named individuals in an ontology can also be referred to directly. For example, one could rewrite the above rule to classify an individual named Fred as a driver as follows: 
 
-* Person(Fred) ^ hasCar(Fred, true) &#8594; Driver(Fred) 
+<tt>Person(Fred) ^ hasCar(Fred, true) &#8594; Driver(Fred)</tt>
 
 It is important to note that this rule works with a known individual called <tt>Fred</tt> in an ontology. One can not create a new individual using rules of this form. 
 
@@ -94,19 +96,19 @@ It is important to note that this rule works with a known individual called <tt>
 
 A different individuals atom consists of the ''differentFrom'' symbol and two arguments representing OWL individuals. Examples include: 
 
-* differentFrom(?x, ?y) 
-* differentFrom(Fred, Joe) 
+<tt>differentFrom(?x, ?y)</tt>
+<tt>differentFrom(Fred, Joe)</tt>
 
 Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> and <tt>Joe</tt> are the names of OWL individuals. 
 
-See [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9KT below] for an explanation of how this atom can be used in rules. 
+See below for an explanation of how this atom can be used in rules. 
 
 ==== What is a Same Individual atom?  ====
 
 A same individual atom consists of the ''sameAs'' symbol and two arguments representing OWL individuals.  Examples include: 
 
-* sameAs(?x, ?y) 
-* sameAs(Fred, Freddy) 
+<tt>sameAs(?x, ?y)</tt>
+<tt>sameAs(Fred, Freddy)</tt>
 
 Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> and <tt>Freddy</tt> are the names of OWL individuals. 
 
@@ -116,10 +118,10 @@ See below for an explanation of how this atom can be used in rules.
 
 A data range atom consists of a datatype name or a set of literals and a single argument representing a data value. Examples include: 
 
-* xsd:int(?x) 
-* [3, 4, 5](?x) 
+<tt>xsd:int(?x)</tt>
+<tt>[3, 4, 5](?x)</tt>
 
-Here, ?x is a variable representing a data value. 
+Here, <tt>?x</tt> is a variable representing a data value. 
 
 ==== What is a Built-In Atom?  ====
 
@@ -127,15 +129,15 @@ One of the most powerful features of SWRL is its ability to support user-defined
 
 An example SWRL rule using a core SWRL built-in to indicate that a person with an age of greater than 17 is an adult is: 
 
-* Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p) 
+<tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)</tt>
 
 By convention, core SWRL built-ins are preceded by the namespace qualifier <tt>swrlb</tt>. When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of greater than 17 as members of the class <tt>Adult</tt>. 
 
 A rule that uses a core SWRL string built-in to determine if a person's telephone number starts with the international access code "+" can be written as follows: 
 
-* Person(?p) ^ hasNumber(?p, ?number) ^ swrlb:startsWith(?number, "+") &#8594; hasInternationalNumber(?p, true) 
+<tt>Person(?p) ^ hasNumber(?p, ?number) ^ swrlb:startsWith(?number, "+") &#8594; hasInternationalNumber(?p, true)</tt>
 
-Built-ins can take any number or combination of OWL datatype property values. Datatypes can be [http://www.w3.org/TR/xmlschema-2/ XML Schema Datatype] or arbitrary user-defined types. They can not take object, class or property values. However, the SWRLTab implementation of SWRL has [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTabSyntax#nidALC custom extensions] to allow arguments of these types. 
+Built-ins can take any number or combination of OWL datatype property values. Datatypes can be [http://www.w3.org/TR/xmlschema-2/ XML Schema Datatype] or arbitrary user-defined types. They can not take object, class or property values. However, the SWRLAPI implementation of SWRL has [XXX?SWRLTabSyntax#nidALC custom extensions] to allow arguments of these types. 
 
 The [http://www.w3.org/Submission/SWRL/ SWRL Submission] does not provide a mechanism for specifying the number or types of built-in arguments - argument checking is the responsibility of the built-in implementor. The submission does specify that a built-in that is passed an incorrect number or arguments, or arguments of an incorrect type, should evaluate to <tt>false</tt>. 
 
@@ -149,18 +151,13 @@ A built-in method that successfully assigns a value to an argument should return
 
 An example rule that uses built-ins with assignment to calculate the area of a rectangle can be be written as follows: 
 
-*  Rectangle(?r) ^ hasWidthInMeters(?r, ?w) ^ hasHeightInMeters(?r, ?h) ^
-swrlb:multiply(?areaInSquareMeters, ?w, ?h) &#8594; hasAreaInSquareMeters(?r,
-?areaInSquareMeters)  
+<tt>Rectangle(?r) ^ hasWidthInMeters(?r, ?w) ^ hasHeightInMeters(?r, ?h) ^ swrlb:multiply(?areaInSquareMeters, ?w, ?h) &#8594; hasAreaInSquareMeters(?r, ?areaInSquareMeters)</tt>
 
 Since the <tt>areaInSquareMeters</tt> variable is unbound when the multiply built-in is called, the built-in will assign a value so that the built-in predicate evaluates to true. If the variable is bound when the built-in is called, its value will be used directly in predicate evaluation. The use of a variable in any non built-in atom automatically ensures it is bound (assuming the rule fires). 
 
 We can use a similar rule to classify a rectangle with an area of over 100 square meters as a <tt>BigRectangle</tt>: 
 
-*  Rectangle(?r) ^ hasWidthInMetres(?r, ?w) ^ hasHeightInMetres(?r, ?h) ^
-swrlb:multiply(?areaInSquareMeters, ?w, ?h) ^ swrlb:greaterThan(?100,
-?areaInSquareMeters) &#8594; hasAreaInSquareMetres(?r, ?areaInSquareMeters) ^
-BigRectangle(?r)  
+<tt>Rectangle(?r) ^ hasWidthInMetres(?r, ?w) ^ hasHeightInMetres(?r, ?h) ^ swrlb:multiply(?areaInSquareMeters, ?w, ?h) ^ swrlb:greaterThan(?100, ?areaInSquareMeters) &#8594; hasAreaInSquareMetres(?r, ?areaInSquareMeters) ^ BigRectangle(?r)</tt>
 
 This rule illustrates the binding of a variable by one built-in and its subsequent use by another built-in in the same rule. The variable <tt>areaInSquareMeters</tt> is unbound when it is passed to the multiply built-in so a value is assigned to it; when the greater than built-in is called, it is passed this bound value. 
 
@@ -168,9 +165,9 @@ Binding precedence is from left to right. As mentioned above, the use of a varia
 
 Unbound variables may potentially occur in any argument position. For example, consider the following two rules, both of which convert a person's salary from pounds to dollars: 
 
-*    Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:divide(?pounds, ?dollars, ?1.9) &#8594; hasSalaryInDollars(?p, ?dollars)  
+<tt>Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:divide(?pounds, ?dollars, ?1.9) &#8594; hasSalaryInDollars(?p, ?dollars)</tt>
 
-*  Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:multiply(1.9, ?pounds, ?dollars) &#8594; hasSalaryInDollars(?p, ?dollars)  
+<tt>Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:multiply(1.9, ?pounds, ?dollars) &#8594; hasSalaryInDollars(?p, ?dollars)</tt>
 
 In these cases, the unbound <tt>dollars</tt> variable is in the second and third argument positions, respectively. 
 
@@ -184,13 +181,13 @@ A discussion of the implementation issues of defining SWRL built-ins that bind a
 
 Yes - SWRL also supports the use of [http://www.w3.org/TR/owl-ref/#ClassDescription OWL class expressions] (also known as class descriptions) in rules. For example, a rule that classifies an individual as a parent if it is a member of a class with a <tt>hasChild</tt> property with a minimum cardinality of one can be written as follows: 
 
-* (hasChild >= 1)(?x) &#8594; Parent(?x) 
+<tt>(hasChild >= 1)(?x) &#8594; Parent(?x)</tt>
 
 It is important to note that this rule does not state that all individuals with a child are parents. It says, instead, that all individuals that are members of an OWL class with the restriction that its <tt>hasChild</tt> property has a minimum cardinality of one. Individuals with no '''known''' children may be classified as parents with this rule. 
 
 Rules can also use class descriptions to assert conclusions about individuals: 
 
-* Parent(?x) &#8594; (hasChild >= 1)(?x) 
+<tt>Parent(?x) &#8594; (hasChild >= 1)(?x)</tt>
 
 In this case, the rule is asserting that all individuals of class <tt>Parent</tt> have a <tt>hasChild</tt> property with a cardinality of one or greater. Similarly, we can use class descriptions to assert that if a publication has cardinality restriction of exactly one on its <tt>hasAuthor</tt> property we can conclude that it is a single author publication: 
 
@@ -200,7 +197,7 @@ Of course, this type of conclusion can be stated in OWL alone and does not requi
 
 All OWL class descriptions used in SWRL rules have identical semantics to OWL class descriptions used elsewhere in an OWL ontology. That is, they are logical statements. The rule: 
 
-* (hasChild >= 1)(?x) -> Parent(?x) 
+<tt>(hasChild >= 1)(?x) -> Parent(?x)</tt>
 
 matches all individuals for which ''it can be proven'' (directly or indirectly) that they are members of a class that has the specified cardinality restriction on a <tt>hasChild</tt> property. It does ''not'' match all individuals in an OWL ontology that have one or more values for a <tt>hasChild</tt> property. Because of OWL's (and SWRL's) [http://en.wikipedia.org/wiki/Open_World_Assumption open world assumption], this rule may actually match individuals that have no values for the <tt>hasChild</tt> property in the current ontology but for which the existence of such values can be deduced from OWL axioms. It is not possible to express this type of match in SWRL. 
 
@@ -208,7 +205,7 @@ matches all individuals for which ''it can be proven'' (directly or indirectly) 
 
 Yes. The most significant point to note about SWRL is that it shares OWL's [http://en.wikipedia.org/wiki/Open_World_Assumption open world assumption]. For example, one might expect that a rule that infers that if two OWL individuals of type <tt>Author</tt> cooperate on the same publication that they are collaborators could be written as: 
 
-* Publication(?p) ^ hasAuthor(?p, ?y) ^ hasAuthor(?p, ?z) -> collaboratesWith(?y, ?z) 
+<tt>Publication(?p) ^ hasAuthor(?p, ?y) ^ hasAuthor(?p, ?z) -> collaboratesWith(?y, ?z)</tt>
 
 However, OWL's open world semantics do not allow one to assume that two individuals are automatically distinct if they have different names - that is, OWL does not have a unique name assumption. (Additionally, due to normal rule pattern matching, variables <tt>y</tt> and <tt>z</tt> can also match the same individual in this rule.) 
 
@@ -216,23 +213,23 @@ As mentioned, SWRL supports <tt>sameAs</tt> and <tt>differentFrom</tt> atoms to 
 
 For example, a rule that indicates that individuals are cooperators if they are co-authors on a paper can use the <tt>differentFrom</tt> clause in association with an <tt>owl:allDifferents</tt> axiom declaration that states that all individuals of class <tt>Author</tt> are different from each other. It can be written as follows: 
 
-* Publication(?a) ^ hasAuthor(?x, ?y) ^ hasAuthor(?x, ?z) ^ differentFrom(?y, ?z) -> cooperatedWith(?y, ?z) 
+<tt>Publication(?a) ^ hasAuthor(?x, ?y) ^ hasAuthor(?x, ?z) ^ differentFrom(?y, ?z) -> cooperatedWith(?y, ?z)</tt>
 
 Similarly, SWRL will only deduce that two individuals are the same as each other if there is an explicit <tt>owl:sameAs</tt> OWL axiom defined for the individuals in an ontology or if their sameness is entailed by other axioms in an ontology. 
 
 Because of the open world assumption, rules that attempt to enumerate individuals or properties in an ontology are not always possible. One can not write a rule that make an inference based on, say, the number of individuals or property values in an ontology unless OWL statements explicitly state those numbers. So, the following rule to deduce that a publication is a single author publication based on the number of its authors is not expressible in SWRL: 
 
-* Publication(?p) ^ hasAuthor(?p,?a) ^ ''has exactly one hasAuthor value in current ontology'' -> SingleAuthorPublication(?p) 
+<tt>Publication(?p) ^ hasAuthor(?p,?a) ^ ''has exactly one hasAuthor value in current ontology'' -> SingleAuthorPublication(?p)</tt>
 
 A publication may have only one known author but other authors may also exist - unless it has been explicitly stated [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9LP using OWL axioms] that they do not. 
 
 OWL's open world assumption assumption can also easily lead one to write rules that are less general than intended in some circumstances. Say, for example, we are asked to write a rule that defines an obsessed person as a person who owns a thing and is also obsessed by the thing. The most obvious formulation would be something like: 
 
-* Person(?x) ^ owns(?x, ?t) ^ isObsessedBy(?x, ?t) -> ObsessedPerson(?x) 
+<tt>Person(?x) ^ owns(?x, ?t) ^ isObsessedBy(?x, ?t) -> ObsessedPerson(?x)</tt>
 
 However, this rule will miss equivalent individuals that represent the same thing owned by a person. A more general formulation would be: 
 
-* Person(?x) ^ owns(?x, ?t1) ^ isObsessedBy(?x, ?t2) ^ sameAs(?t1, ?t2) -> ObsessedPerson(?x) 
+<tt>Person(?x) ^ owns(?x, ?t1) ^ isObsessedBy(?x, ?t2) ^ sameAs(?t1, ?t2) -> ObsessedPerson(?x)</tt>
 
 === Does SWRL support Nonmonotonic Inference?  ===
 
@@ -240,13 +237,13 @@ No. Like OWL, SWRL supports monotonic inference only. Hence, SWRL rules cannot b
 
 For example, assume we have a rule that indicates that a driver older than 25 is insurable by assigning a boolean property to true: 
 
-* Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:greaterThan(?age, 25) -> isInsurable(?d, true) 
+<tt>Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:greaterThan(?age, 25) -> isInsurable(?d, true)</tt>
 
 This rule will add the value of <tt>true</tt> to the <tt>isInsurable</tt> property for all drivers that satisfy the antecedent. It does ''not'' change the existing value for that property. If, for example, a driver has a previous assignment of <tt>false</tt> for that property, a successful firing of this rule for that driver will result in the property having two values. If the <tt>isInsurable</tt> value if functional (which it most likely should be), an OWL reasoner will indicate an inconsistency when applied to the resulting ontology. 
 
 Similarly, one may be tempted to write the following rule to increment the age of a driver by one: 
 
-* Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:add(?newage, ?age, 1) -> hasAge(?d, ?newage) 
+<tt>Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:add(?newage, ?age, 1) -> hasAge(?d, ?newage)</tt>
 
 As with the previous rule, a successful invocation of this rule will result in a driver having two values for their <tt>hasAge</tt> property, which is probably not the intention. Worse still, the rule will be invoked for each new value and continue to assign incremented age values indefinitely. 
 
@@ -254,17 +251,17 @@ As with the previous rule, a successful invocation of this rule will result in a
 
 A further consequence of SWRL's monotonicity is that [http://en.wikipedia.org/wiki/Negation_as_failure negation as failure] is not supported. The following rule, for example, is not possible: 
 
-* Person(?p) ^ ¬ hasCar(?p, ?c) -> CarlessPerson(?p) 
+<tt>Person(?p) ^ ¬ hasCar(?p, ?c) -> CarlessPerson(?p)</tt>
 
 It is easy to see that the addition of a car to the ontology could invalidate this rule's conclusion. Only individuals with an explicit OWL axiom stating that they have no car can be safely be concluded to be without a car: 
 
-* Person(?p) ^ (hasCar = 0)(?p) -> CarlessPerson(?p) 
+<tt>Person(?p) ^ (hasCar = 0)(?p) -> CarlessPerson(?p)</tt>
 
 === Does SWRL support Classical Negation?  ===
 
 While SWRL does not support negated atoms or negation as failure, [http://en.wikipedia.org/wiki/Negation classical negation] is possible in SWRL with the use of <tt>owl:complementOf</tt> class descriptions in rules. For example, we can write the following rule that asserts that of an individual is not a member of class <tt>Person</tt> then it should be classified as a member of the class <tt>NonHuman</tt>. 
 
-* (not Person)(?x) -> NonHuman(?x) 
+<tt>(not Person)(?x) -> NonHuman(?x)</tt>
 
 Of course, with OWL's (and SWRL's) open world assumption this conclusion can only be reached for individuals for which it can definitely be concluded that they can not be members of the of the class <tt>Person</tt>. For example, if an OWL axiom states that members of the classses <tt>Person</tt> and <tt>Dog</tt> are disjoint then this rule can safely conclude that all dogs are not humans. 
 
@@ -272,28 +269,28 @@ Of course, with OWL's (and SWRL's) open world assumption this conclusion can onl
 
 No - only positive conjunctions of atoms are supported. So, for example, the following rule is not possible: 
 
-* A(?x) &#8744; B(?x) -> C(?x) 
+<tt>A(?x) &#8744; B(?x) -> C(?x)</tt>
 
 This restriction is easy to work around in most cases. In the case of this example, the following two rules will produce the intended effect: 
 
-* A(?x) -> C(?x) 
-* B(?x) -> C(?x) 
+<tt>A(?x) -> C(?x)</tt>
+<tt>B(?x) -> C(?x)</tt> 
 
 It is easy to see that the addition of disjunctions of atoms would complicate the language's semantics. Consider, for example, the rule: 
 
-A(?x) &#8744; B(?y) -> C(?x) 
+<tt>A(?x) &#8744; B(?y) -> C(?x)</tt>
 
 It is unclear what action should be taken in the consequent of this rule if the antecedent matches an individual of type <tt>B</tt> but does not match any individuals of class <tt>A</tt> - the variable <tt>x</tt> would have no sensible binding. 
 
 A rule with disjunctions of atoms in its head could cause similar confusion. For example, if the rule 
 
-* C(?x) -> A(?x) &#8744; B(?x) 
+<tt>C(?x) -> A(?x) &#8744; B(?x)</tt>
 
-matches individuals of class <tt>C</tt>, should those inviduals be classified as members of class <tt>A</tt> or <tt>B</tt>, or both? 
+matches individuals of class <tt>C</tt>, should those individuals be classified as members of class <tt>A</tt> or <tt>B</tt>, or both? 
 
 However, a form of single rule logical disjunction is supported with the use of OWL class union descriptions in rules. The rule 
 
-* (A &#8746; B)(?x) -> C(?x) 
+<tt>(A &#8746; B)(?x) -> C(?x)</tt>
 
 will classify any individuals that are instances of classes <tt>A</tt> or <tt>B</tt> as instances of class <tt>C</tt>. 
 
@@ -301,9 +298,9 @@ will classify any individuals that are instances of classes <tt>A</tt> or <tt>B<
 
 Not directly. SWRL's semantics are based on OWL DL so it SWRL does not support direct reasoning about classes or properties. OWL Full constructs, such as classes as property values, are not supported by the language.  One cannot write a rule that, for example, deduced some new knowledge based on the fact that one class is a direct subclass of another. For the same reason, RDF or RDFS constructs, or OWL constructs such as <tt>owl:Class</tt> or <tt>owl:DatatypeProperty</tt>, can not be used in rules. 
 
-The SWRLTab's implementation of SWRL has two custom extensions that allow some limited support for interacting with with OWL Full ontologies. (1)  [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTabSyntax#nidAKP The SWRLTab's built-in implementation] supports the use OWL class names, property names, individual names, and XSD types as built-in arguments. With these extensions, built-ins can be defined that support OWL Full operations. For example, the SWRLTab provides a library  that contains [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTBoxBuiltIns TBox built-ins]. (2) [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTabSyntax#nidALC The SWRLTab's implementation of SWRL individual property atoms] allows the use of class values as the range of a property, thus supporting OWL Full's classes as values. 
+The SWRLAPI's implementation of SWRL has two custom extensions that allow some limited support for interacting with with OWL Full ontologies. (1)  [XXX?SWRLTabSyntax The SWRLTab's built-in implementation] supports the use OWL class names, property names, individual names, and XSD types as built-in arguments. With these extensions, built-ins can be defined that support OWL Full operations.  
 
-It should be noted that the formal guarantees provides by OWL and SWRL may be lost if these extensions are used to deduce new knowledge. Ideally, such built-ins should only be used for ontology querying. In the SWRLTab, for example, these built-ins libraries were designed to be used with the [http://protege.cim3.net/cgi-bin/wiki.pl?SQWRL SQWRL] query language. 
+It should be noted that the formal guarantees provides by OWL and SWRL may be lost if these extensions are used to deduce new knowledge. Ideally, such built-ins should only be used for ontology querying. In the SWRLTab, for example, these built-ins libraries were designed to be used with the [XXX?SQWRL SQWRL] query language. 
 
 === Does SWRL support RDF or RDFS?  ===
 
@@ -329,7 +326,7 @@ It may not be immediately obvious why variables in a SWRL rule would ever bind t
 
 Consider, for example, the following rule: 
 
-* Vehicle(?v) ^ Motor(?m) ^ hasMotor(?v, ?m) -> MotorizedVehicle(?v) 
+<tt>Vehicle(?v) ^ Motor(?m) ^ hasMotor(?v, ?m) -> MotorizedVehicle(?v)</tt>
 
 which classifies a vehicle as a motorized vehicle if it has a motor. Clearly, this rule will classify any individual of class <tt>Vehicle</tt> as a <tt>MotorizedVehicle</tt> if it has an associated <tt>hasMotor</tt> property with an individual of class <tt>Motor</tt> as a value. 
 
@@ -344,7 +341,7 @@ Current OWL reasoners that support SWRL, such as, for example, [http://pellet.ow
 
 However, if built-ins are used that [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid8JR bind their arguments] then rules may become undecidable. Consider, for example, the following rule: 
 
-Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:add(?newage, ?age, 1) -> hasAge(?d, ?newage) 
+<tt>Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:add(?newage, ?age, 1) -> hasAge(?d, ?newage)</tt>
 
 At first sight, this rule appears to increment a driver's age by one. However, [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9L7 as discussed above], SWRL's inference is monotonic so instead than modifying a driver's age this rule generates an infinite number of ages for a driver, each age one greater than the previous age. Inference with this rule will never terminate. 
 
@@ -354,7 +351,7 @@ By default, named OWL entities (i.e., classes, properties, and individuals) are 
 
 Assume, for example, the the class <tt>Driver</tt> has a selected annotation property value of 'a Driver'. The previous rule could then be written: 
 
-'a Driver'(?d) ^ hasAge(?d, ?age) ... 
+<tt>'a Driver'(?d) ^ hasAge(?d, ?age) ...</tt>
 
 The approach is the same when referring to both properties and individuals using annotation values. 
 
@@ -365,23 +362,27 @@ The appropriate user-visible annotation value is typically specified per entity 
 === How do I debug SWRL Rules?  ===
 
 SWRL rule bases can be difficult to debug because exploring the potentially complex dependencies between rules can be cumbersome.
-In the SWRLTab, [http://protege.cim3.net/cgi-bin/wiki.pl?SQWRL SQWRL] can be used to facilitate this type of debugging.
+
+In the SWRLAPI, [XXX?SQWRL SQWRL] can be used to facilitate this type of debugging.
+
 Because SQWRL is based on SWRL and effectively uses a SWRL rule antecedent as a retrieval specification for a query, it can be used to examine the values of variables used in a rule. 
 
 For example, the rule: 
 
-* Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p) 
+<tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)</tt> 
 
 can be easily turned in to a SQWRL query by replacing its consequent: 
 
-* Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> sqwrl:select(?p, ?age) 
+<tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> sqwrl:select(?p, ?age)</tt>
 
 These queries can then be executed in the SQWRLQueryTab.
+
 The [XXX?SWRLEditorFAQ SWRL Editor] has a rule clone function that can be used to generate copies of rules to be converted to queries. 
 
 Another alternative is to simply add a <tt>sqwrl:select</tt> clause at the end of a rule: 
 
-* Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p) ^ sqwrl:select(?p, ?age) 
+<tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p) ^ sqwrl:select(?p, ?age)</tt>
 
 This query can again be executed in the SQWRLQueryTab.
+
 The addition of SQWRL operators to a rule consequent has no effect on the semantics of the rule. 
