@@ -51,7 +51,7 @@ The SWRLAPI is open source and all source code is available for download from it
 
 == Building  ==
 
-Detailed information on building the SWRLTab can be found [XXX here]. 
+Detailed information on building the SWRLAPI can be found [XXX here]. 
 
 == Author  ==
 
