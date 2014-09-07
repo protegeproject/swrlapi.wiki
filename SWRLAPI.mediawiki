@@ -1,4 +1,4 @@
-The SWRLAPI is a development environment for working with [XXX?SWRLLanguageFAQ SWRL] rules. It includes graphical tools for editing and executing SWRL rules and provides and array of Java APIs for working with SWRL rules. A SWRL-based OWL query language called SQWRL is also provided. 
+The SWRLAPI is a development environment for working with [http://www.w3.org/Submission/SWRL/ SWRL] rules. It includes graphical tools for editing and executing SWRL rules and provides and array of Java APIs for working with SWRL rules. A SWRL-based OWL query language called SQWRL is also provided. 
 
 An introduction to the SWRL language can be found [XXX?SWRLLanguageFAQ here]. An introduction to SQWRL can be found [XXX?SQWRL here]. 
 
