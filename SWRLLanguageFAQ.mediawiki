@@ -36,7 +36,7 @@ SWRL provides seven types of atoms:
 * Built-in atoms 
 * Data Range atoms 
 
-=== What is a Class atom?  ===
+==== What is a Class atom?  ====
 
 A class atom consists of an OWL named class or class expression and a single argument representing an OWL individual. Examples include: 
 
@@ -51,7 +51,7 @@ A simple example rule using class atoms to declare that all individual of type <
 
 Of course, this statement can also be made directly in OWL. 
 
-=== What is an Individual Property atom?  ===
+==== What is an Individual Property atom?  ====
 
 An individual property atom consists of an OWL object property and two arguments representing OWL individuals. Examples include: 
 
@@ -67,7 +67,7 @@ Intuitively, the concept of person and male can be captured using an OWL class c
 
 This rules associates the <tt>hasBrother</tt> property with all OWL individuals with one or more male siblings and assigning its value to those siblings. 
 
-=== What is a Data Valued Property atom?  ===
+==== What is a Data Valued Property atom?  ====
 
 A data valued property atom consists of an OWL data property and two arguments, the first representing an OWL individual, and the second a data value. Examples include: 
 
@@ -90,7 +90,7 @@ Named individuals in an ontology can also be referred to directly. For example, 
 
 It is important to note that this rule works with a known individual called <tt>Fred</tt> in an ontology. One can not create a new individual using rules of this form. 
 
-=== What is a Different Individuals atom?  ===
+==== What is a Different Individuals atom?  ====
 
 A different individuals atom consists of the ''differentFrom'' symbol and two arguments representing OWL individuals. Examples include: 
 
@@ -101,7 +101,7 @@ Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> an
 
 See [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9KT below] for an explanation of how this atom can be used in rules. 
 
-=== What is a Same Individual atom?  ===
+==== What is a Same Individual atom?  ====
 
 A same individual atom consists of the ''sameAs'' symbol and two arguments representing OWL individuals.  Examples include: 
 
@@ -110,9 +110,9 @@ A same individual atom consists of the ''sameAs'' symbol and two arguments repre
 
 Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> and <tt>Freddy</tt> are the names of OWL individuals. 
 
-See [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9KT below] for an explanation of how this atom can be used in rules. 
+See below for an explanation of how this atom can be used in rules. 
 
-=== What is a Data Range atom?  ===
+==== What is a Data Range atom?  ====
 
 A data range atom consists of a datatype name or a set of literals and a single argument representing a data value. Examples include: 
 
@@ -121,7 +121,7 @@ A data range atom consists of a datatype name or a set of literals and a single 
 
 Here, ?x is a variable representing a data value. 
 
-=== What is a Built-In Atom?  ===
+==== What is a Built-In Atom?  ====
 
 One of the most powerful features of SWRL is its ability to support user-defined built-ins. A built-in is  a predicate that takes one or more arguments and evaluates to true if the arguments satisfy the predicate. For example, an <tt>equal</tt> built-in can be defined to accept two arguments and return true if the arguments are the same. A number of [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSWRLBuiltIns core built-ins] for common mathematical and string operations are contained in the [http://www.daml.org/rules/proposal/builtins.html SWRL Built-in Submission]. 
 
