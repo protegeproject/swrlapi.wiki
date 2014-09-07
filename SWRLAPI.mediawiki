@@ -39,7 +39,7 @@ The SWRLAPI's temporal functionality is covered in the following paper:
 
 * "A Method for Representing and Querying Temporal Information in OWL" M. J. O'Connor and A. K. Das. ''Biomedical Engineering Systems and Technologies (Selected Papers)'', Springer Verlag, CCIS 127, 97-110, 2011. 
 
-The reasoners used by the SWRLTab are described here: 
+The reasoner used by the SWRLAPI is described here: 
 
 * "[http://ceur-ws.org/Vol-849/paper_31.pdf A Pair of OWL 2 RL Reasoners]" M. J. O'Connor, A.K. Das. ''OWL: Experiences and Directions ([http://webont.org/owled/2012/ OWLED]), 9th International Workshop'', Heraklion, Greece, 2012. 
 
@@ -47,7 +47,7 @@ Additional SWRL-related publications can be found [XXX?SWRLTabPublications here]
 
 == Source Code  ==
 
-The SWRLAPI is open source and all source code is available for download from GitHub. 
+The SWRLAPI is open source and all source code is available for download from its [https://github.com/protegeproject/swrlapi.git GitHub repository]. 
 
 == Building  ==
 
