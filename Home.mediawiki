@@ -2,13 +2,15 @@ The SWRLAPI is a development environment for working with the [http://en.wikiped
 
 An introduction to the SWRL language can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here]. An introduction to SQWRL can be found [https://github.com/protegeproject/swrlapi/wiki/SQWRL here]. 
 
+== Software Components ==
+
 The SWRLAPI has several software components: 
 
 * '''SWRL Editor''' The editor supports editing of SWRL rules in an OWL ontology. See the [XXX?SWRLEditorFAQ SWRL Editor FAQ] for more details. 
 
 * '''Java APIs''' The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [XXX?SWRLAPI here]. 
 
-* '''SWRL Built-in Libraries''' A number of built-in libraries are provided by the SWRLTab. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [XXX?SWRLTabBuiltInLibraries here]. 
+* '''SWRL Built-in Libraries''' A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [XXX?SWRLTabBuiltInLibraries here]. 
 
 * '''SQWRL Query Tab''' The query tab provides a graphical interface to display the results of SQWRL queries. It is documented [XXX?SQWRL here]. 
 
@@ -16,14 +18,11 @@ The SWRLAPI has several software components:
 
 * '''SWRL Temporal Ontology and Library''' The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and querying temporal information. They are documented [XXX?SWRLTabTemporal here]. 
 
-* '''SWRL Built-in Bridge''' [XXX?SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLTab has a subcomponent called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
+* '''SWRL Built-in Bridge''' [XXX?SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
 * '''SWRL Bridge''' The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [XXX?SWRLRuleEngineBridgeFAQ SWRL Rule Engine Bridge FAQ] for more details. 
 
-* '''SWRL Drools Bridge''' A bridge for the Drools rule engine is provided in the standard SWRLAPI distribution.
-It is documented [XXX?SWRLDroolsBridge here].
-A user interface called the SWRLDroolsTab is also provided to interact with this bridge.
-It is documented [XXX?SWRLDroolsBridge here]. 
+* '''SWRL Drools Bridge''' A bridge for the Drools rule engine is provided in the standard SWRLAPI distribution. It is documented [XXX?SWRLDroolsBridge here]. A user interface called the SWRLDroolsTab is also provided to interact with this bridge. It is documented [XXX?SWRLDroolsBridge here]. 
 
 == Citing in Publications  ==
 
@@ -47,15 +46,15 @@ Additional SWRL-related publications can be found [XXX?SWRLTabPublications here]
 
 == Source Code  ==
 
-The SWRLAPI is open source and all source code is available for download from its [https://github.com/protegeproject/swrlapi.git GitHub repository]. 
+The SWRLAPI is open source and all its source code is available for download from its [https://github.com/protegeproject/swrlapi.git GitHub repository]. 
 
 == Building  ==
 
-Detailed information on building the SWRLAPI can be found [XXX here]. 
+Detailed information on building the SWRLAPI can be found [SWRLAPIBuilding here]. 
 
 == Author  ==
 
-The SWRLTab was written by Martin O'Connor at [http://bmir.stanford.edu/ Stanford Center for Biomedical Informatics Research]. 
+The SWRLAPI was written by Martin O'Connor at [http://bmir.stanford.edu/ Stanford Center for Biomedical Informatics Research]. 
 
 == How can I get help?  ==
 
