@@ -1,0 +1,55 @@
+SQWRL ('''S'''emantic '''Q'''uery-Enhanced '''W'''eb '''R'''ule '''L'''anguage; pronounced ''squirrel'') is a [http://www.w3.org/Submission/SWRL/ SWRL]-based language for querying [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL] ontologies. It provides SQL-like operations to retrieve knowledge from OWL. 
+
+=== SQWRL Language Features  ===
+
+The language introduction is two parts: 
+
+* '''Core Operators''' The core language uses a SWRL rule antecedent as a pattern specification and replaces the rule consequent by selection and formatting operators. It is documented [XXX?CoreSQWRL here]. 
+
+* '''Collection Operators''' To support more advanced querying capabilities, SQWRL has a selection of collection operators that provide advanced grouping and aggregation functionality, and limited forms of negation as failure, and disjunction. These features are documented [XXX?CollectionsSQWRL here]. 
+
+This document assumes that the reader is already familiar with SWRL. An introduction can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here]. A quick introduction to SQWRL can be found in: 
+
+
+* O'Connor, M.J. and Das, A. [http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf "SQWRL: a Query Language for OWL"] OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop, Chantilly, VA, 2009. 
+
+=== Using SQWRL in Protege-OWL  ===
+
+SQWRL is defined using a library of [XXX?SWRLBuiltInFAQ SWRL built-ins] that effectively builds a query language on top of SWRL. These built-ins are defined in the [http://swrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl SQWRL Ontology]. It has the default namespace prefix <tt>sqwrl</tt>. A copy of this ontology can be found the standard Protege-OWL repositories, or can be imported through the 'Import Ontology' option in Protege-OWL's Metadata tab. 
+
+A graphical interface called the [XXX?SQWRLQueryTab SQWRLQueryTab] provides an interactive way of editing and executing SQWRL queries. Users wishing to work with the results of SQWRL queries at the API level can use the SWRLAPI. 
+
+=== Accessing the Results of Queries  ===
+
+There are two mechanisms provided by the SWRLTab for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the SQWRLQueryTab that supports interactive querying and results display within the SWRLTab. 
+
+=== Queries and Rules  ===
+
+SQWRL queries can operate in conjunction with SWRL and can thus be used to retrieve knowledge inferred by SWRL rules. 
+
+Assume, for example, the following rule that classifies persons older than 17 as adults: 
+
+<tt><Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) 
+&#8594; Adult(?p)</tt>
+
+A query to list all the adults in an ontology can be written: 
+
+<tt>Adult(?p) &#8594; sqwrl:select(?p)</tt> 
+
+=== Interoperation with other Built-In Libraries  ===
+
+SQWRL queries can freely use other built-in libraries. For example, to retrieve the name of all males in an ontology and prepend the title "Mr." to each name, the [XXX?CoreSWRLBuiltIns Core SWRL Built-in] <tt>stringConcat</tt> can be used as follows: 
+
+<tt>Person(?p) ^ Male(?p) ^ hasName(?p, ?name) ^ swrlb:stringConcat(?fullname, "Mr. ", ?name) &#8594; sqwrl:select(?fullname)</tt>
+
+The list of built-in libraries provided by the SWRLTab can be found [XXX?SWRLTabBuiltInLibraries here]. Users may also develop their own built-in libraries for use in SQWRL queries using the SWRLTab's [XXX?SWRLBuiltInBridge built-in bridge] mechanism. 
+
+The ability to freely define and use built-ins in a query provides a means of continuously expanding the power of the query language. 
+
+=== Semantics of SQWRL  ===
+
+SQWRL queries operate on known individuals in the currently loaded OWL ontology. It is very important to note that SQWRL provides no way of accessing the information it accumulates from within a rule so query results cannot be written back to the ontology. There is no way, for example, to insert the result of a computed aggregate count back into the ontology. Such a mechanism could invalidate OWL's [http://en.wikipedia.org/wiki/Open_World_Assumption open world assumption] and lead to [http://en.wikipedia.org/wiki/Non-monotonic_logic nonmonotonicity]. 
+
+While SQWRL's operators are implemented as SWRL built-ins, they do not operate like standard built-ins. Unlike most built-ins, they do not evaluate their arguments and return <tt>true</tt> if the arguments satisfy some predicate. Instead, they always return true and act as accumulators and build up table-based data structures ''outside'' of an ontology. However, they are side-effect free in terms of this ontology - they do not perform any ontology modifications. Crucially, they do not violate SWRL's semantics. 
+
+Unlike OWL and SWRL, SQWRL adopts the unique name assumption when querying. 
