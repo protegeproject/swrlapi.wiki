@@ -21,7 +21,7 @@ A graphical interface called the [XXX?SQWRLQueryTab SQWRLQueryTab] provides an i
 
 === Accessing the Results of Queries  ===
 
-There are two mechanisms provided by the SWRLTab for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the SQWRLQueryTab that supports interactive querying and results display within the SWRLTab. 
+There are two mechanisms provided by the SWRLTab for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the [XXX SQWRLQueryTab] that supports interactive querying and results display within the SWRLTab. 
 
 === Queries and Rules  ===
 
@@ -29,8 +29,7 @@ SQWRL queries can operate in conjunction with SWRL and can thus be used to retri
 
 Assume, for example, the following rule that classifies persons older than 17 as adults: 
 
-<tt><Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) 
-&#8594; Adult(?p)</tt>
+<tt><Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)</tt>
 
 A query to list all the adults in an ontology can be written: 
 
