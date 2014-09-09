@@ -36,12 +36,7 @@ This clause is then followed by a ''collection operation clause'' that contains 
 
 In outline, a SQWRL query with collections operators will look as follows: 
 
-<code>
-<SWRL Pattern Specification> &#730;
-<Collection Construction Clause> &#730;
-<Collection Operation Clause>
-&#8594; <Select Clause> 
-</code>
+''SWRL Pattern Specification'' &#730; ''Collection Construction Clause'' &#730; ''Collection Operation Clause'' &#8594; ''Select Clause''
 
 The collection construction clause can only contain SQWRL collection construction operators, such as <tt>sqwrl:makeSet</tt> and <tt>sqwrl:makeBag</tt>.
 
@@ -82,11 +77,11 @@ This additional expressivity is supplied by collections that are partitioned by 
 
 A built-in called <tt>sqwrl:groupBy</tt> provides this functionality. The general form of this grouping is: 
 
-<tt><pre>sqwrl:makeSet(<set>, <element>) ^ sqwrl:groupBy(<set>, <group>)</pre></tt>
+<pre>sqwrl:makeSet(<set>, <element>) ^ sqwrl:groupBy(<set>, <group>)</pre>
 
 or 
 
-<tt><pre>sqwrl:makeBag(<bag>, <element>) ^ sqwrl:groupBy(<bag>, <group>)</pre></tt>
+<pre>sqwrl:makeBag(<bag>, <element>) ^ sqwrl:groupBy(<bag>, <group>)</pre>
 
 This group can contain one or more entities.
 The first argument to the <tt>sqwrl:groupBy</tt> built-in is the collection and the second and (optional) subsequent arguments are the entities to group by.
