@@ -1,18 +1,13 @@
 Because of OWL and SWRL's [http://en.wikipedia.org/wiki/Open_world_assumption open world assumption], certain queries on OWL ontologies can be difficult to express.
 Many types of questions require closure operations for correct formulation. 
-
 The [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSQWRL core SQWRL operators] support some degree of closure when querying, and do so without violating OWL's open world assumption.
 For example, queries like ''List all patients in an ontology and the number of drugs that they are on'' [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSQWRL#nidB2G can be expressed fairly directly].
 Similarly, a query like ''List the average age of all patients'' [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSQWRL#nidB2G can also be expressed]. 
 
 However, queries with more complex closure requirements can not be expressed using the core operators.
-For example, the query ''List all patients in an ontology that are on more than two drugs'' is not expressible. 
+For example, the query ''List all patients in an ontology that are on more than two drugs'' is not expressible. Basically, while the core operators support basic closure operations, no further operations can be performed on the results of these operators. Queries with negation or complex aggregation functionality are similarly not expressible using the core operators. 
 
-Basically, while the core operators support basic closure operations, no further operations can be performed on the results of these operators. Queries with negation or complex aggregation functionality are similarly not expressible using the core operators. 
-
-SQWRL provides collections to support the closure operations necessary for these functionalities. 
-
-Note that SQWRL collections cannot be used in SWRL rules as their use would violate OWL's [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9KT open world assumption]. 
+SQWRL provides collections to support the closure operations necessary for these functionalities. Note that SQWRL collections cannot be used in SWRL rules as their use would violate OWL's [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ#Does_SWRL_adopt_the_Open_World_Assumption open world assumption]. 
 
 == Basic Collections ==
 
@@ -22,19 +17,13 @@ As might be inferred, sets do not allow duplicate elements whereas bags do.
 
 A built-in called <tt>sqwrl:makeSet</tt> is provided to construct a set. Its basic form is: 
 
-<tt>
-sqwrl:makeSet(<set>, <element>) 
-</tt>
+<pre>sqwrl:makeSet(<set>, <element>)</pre>
 
-The first argument of this set construction operator specifies the set to be constructed and the second specifies the element to be added to the set.
-This built-in will construct a single set for a particular query and will place the supplied element into the set.
-If a variable is specified in the element position then all bindings for that variable in a query will be inserted into the set. 
+The first argument of this set construction operator specifies the set to be constructed and the second specifies the element to be added to the set. This built-in will construct a single set for a particular query and will place the supplied element into the set. If a variable is specified in the element position then all bindings for that variable in a query will be inserted into the set. 
 
 A built-in called <tt>sqwrl:makeBag</tt> is provided to construct a bag. Its basic form is: 
 
-<tt>
-sqwrl:makeBag(<bag>, <element>) 
-</tt>
+<pre>sqwrl:makeBag(<bag>, <element>)</pre>
 
 The scope of each collection is limited to the query that contains it. 
 
@@ -42,17 +31,17 @@ Collection operators, such as, for example, <tt>sqwrl:size</tt>, can then be app
 The results of these operators can be used by built-ins in the query thus allowing access to the results of the closure operation. 
 
 Two new SQWRL clauses are provided to contain these collection construction and manipulation operators.
-The ''collection construction clause'' comes after a standard SWRL pattern specification and is separated from it using the . character.
-This clause is then followed by a ''collection operation clause'' that contains built-ins that operate on the collections, which is again separated from it by the RING character. 
+The ''collection construction clause'' comes after a standard SWRL pattern specification and is separated from it using the &#730; character.
+This clause is then followed by a ''collection operation clause'' that contains built-ins that operate on the collections, which is again separated from it by the &#730; character. 
 
 In outline, a SQWRL query with collections operators will look as follows: 
 
-<tt>
-<SWRL Pattern Specification> RING
-<Collection Construction Clause> RING
+<code>
+<SWRL Pattern Specification> &#730;
+<Collection Construction Clause> &#730;
 <Collection Operation Clause>
 &#8594; <Select Clause> 
-</tt>
+</code>
 
 The collection construction clause can only contain SQWRL collection construction operators, such as <tt>sqwrl:makeSet</tt> and <tt>sqwrl:makeBag</tt>.
 
@@ -62,9 +51,7 @@ It may not contain any other SWRL atom types.
 
 Using this approach, a SQWRL query to, say, list the number of persons in an ontology can be written: 
 
-<tt>
-Person(?p) RING sqwrl:makeSet(?s, ?p) RING sqwrl:size(?size, ?s) &#8594; sqwrl:select(?size) 
-</tt>
+<tt>Person(?p) &#730; sqwrl:makeSet(?s, ?p) &#730; sqwrl:size(?size, ?s) &#8594; sqwrl:select(?size)</tt>
 
 SQWRL also provides standard operators such as <tt>sqwrl:union</tt>, <tt>sqwrl:difference</tt>, <tt>sqwrl:intersection</tt> and so on.
 
@@ -82,7 +69,7 @@ As mentioned, the language restricts the atoms that are processed in the second 
 That is, the first phase of query execution is analogous to standard rule execution.
 The second phase consists of operations on the collections constructed as a result of that execution. 
 
-The introduction of the new RING separator character does not prevent the use of the standard SWRL serialization for SQWRL queries that use it: the character itself does not have to be saved and its display position can be inferred by tools when reading serialized queries.
+The introduction of the new &#730; separator character does not prevent the use of the standard SWRL serialization for SQWRL queries that use it: the character itself does not have to be saved and its display position can be inferred by tools when reading serialized queries.
 
 The ability to use the standard serialization mechanism means that queries can be stored in OWL ontologies along with rules, and can be shared between OWL tools even if those tools do not support the language. 
 
@@ -95,15 +82,11 @@ This additional expressivity is supplied by collections that are partitioned by 
 
 A built-in called <tt>sqwrl:groupBy</tt> provides this functionality. The general form of this grouping is: 
 
-<tt>
-sqwrl:makeSet(<set>, <element>) ^ sqwrl:groupBy(<set>, <group>) 
-</tt>
+<tt><pre>sqwrl:makeSet(<set>, <element>) ^ sqwrl:groupBy(<set>, <group>)</pre></tt>
 
 or 
 
-<tt>
-sqwrl:makeBag(<bag>, <element>) ^ sqwrl:groupBy(<bag>, <group>) 
-</tt>
+<tt><pre>sqwrl:makeBag(<bag>, <element>) ^ sqwrl:groupBy(<bag>, <group>)</pre></tt>
 
 This group can contain one or more entities.
 The first argument to the <tt>sqwrl:groupBy</tt> built-in is the collection and the second and (optional) subsequent arguments are the entities to group by.
@@ -112,16 +95,15 @@ Only one grouping can be applied to each collection. This grouping mechanism is 
 Using this grouping mechanism, the construction of a set of drugs for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasDrug(?p,?d) RING sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) 
+Patient(?p) ^ hasDrug(?p,?d) &#730; sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) 
 </tt>
 
 Here, a new set is built for each patient matched in the query and all the drugs for each patient are added to their set. 
 
 Using this grouped set, the query to list all patients on more than two drugs can then be written: 
 
-<tt>
-Patient(?p) ^ hasDrug(?p,?d) RING
-sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) RING
+<tt>Patient(?p) ^ hasDrug(?p,?d) &#730;
+sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) &#730;
 sqwrl:size(?n, ?s) ^ swrlb:greaterThan(?n, 2)
 &#8594; sqwrl:select(?p) 
 </tt>
@@ -135,7 +117,7 @@ More complex groupings will require multiple grouping entities.
 For example, to build bags that contain the doses of each drug taken by each patient where each drug is stored in a treatment together with its dose the bags must be grouped by both patients and treatments: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) RING
+Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
 sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) 
 </tt>
 
@@ -144,8 +126,8 @@ Here, bags will be constructed for each patient and drug combination and the all
 Using this approach, a query to return the number of doses of each drug taken by each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) RING
+Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
 sqwrl:size(?n, ?b)
 &#8594; sqwrl:select(?p, ?d, ?n) 
 </tt>
@@ -183,8 +165,8 @@ More complex queries can be constructed by combining SQWRL's grouping mechanism 
 For example, a query to return the average dose of each drug taken by each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) RING
+Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
 sqwrl:avg(?avg, ?b)
 &#8594; sqwrl:select(?p, ?d, ?avg) 
 </tt>
@@ -215,10 +197,10 @@ Any number of collections can be used in the same query.
 For example, a query to list the average doses of drugs taken by patients that are on more than two drugs and where none of those drugs is a beta blocker or an anti-hypertensive can be written: 
 
 <tt>
-Patient(?p) ^ hasDrug(?p,?drug) ^ hasDose(?drug,?dose) ^ BetaBlocker(?bb) ^ AntiHypertensive(?ahtn) RING
+Patient(?p) ^ hasDrug(?p,?drug) ^ hasDose(?drug,?dose) ^ BetaBlocker(?bb) ^ AntiHypertensive(?ahtn) &#730;
 sqwrl:makeSet(?s1, ?dose) ^ sqwrl:groupBy(?s1, ?p, ?drug) ^
 sqwrl:makeSet(?s2, ?drug) ^ sqwrl:groupBy(?s2, ?p) ^
-sqwrl:makeSet(?s3, ?bb, ?ahtn) RING
+sqwrl:makeSet(?s3, ?bb, ?ahtn) &#730;
 sqwrl:avg(?avg, ?s1) ^ sqwrl:size(?n, ?s2) ^ swrlb:greaterThan(?n, 2) ^
 sqwrl:intersection(?s4, ?s2, ?s3) ^ sqwrl:isEmpty(?s4)
 &#8594; sqwrl:select(?p, ?drug, ?avg)  
@@ -235,8 +217,8 @@ The <tt>sqwrl:element</tt> built-in can be used to determine if a particular ele
 For example, a query to find patients that have more than two treatments and at least one of those is a DDI treatment can be written: 
 
 <tt>
-Patient(?p) ^ hasDrug(?p,?d) RING
-sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) RING
+Patient(?p) ^ hasDrug(?p,?d) &#730;
+sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) &#730;
 sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
 sqwrl:element(DDI, ?sd)
 &#8594; sqwrl:select(?p) 
@@ -246,7 +228,7 @@ A similar query to list the drugs taken by patients with more than two treatment
 
 <tt>
 Patient(?p) ^ hasDrug(?p,?d) RING
-sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) RING
+sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) &#730;
 sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
 sqwrl:element(?e, ?sd)
 &#8594; sqwrl:select(?p, ?e) 
@@ -261,8 +243,8 @@ By default, collections are unordered. However, if all the elements in a collect
 For example, using the <tt>sqwrl:least</tt> built-in, a query to return the lowest DDI dose for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:least(?leastDose, ?b) ^ swrlb:equal(?leastDose, ?dose)
 &#8594; sqwrl:select(?p, ?leastDose) 
 </tt>
@@ -275,8 +257,8 @@ A built-in called <tt>sqwrl:nth</tt> allows the selection of an arbitrary result
 Using this operator, a query to, for example, return the third lowest DDI doses for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:nth(?third, ?b, 3) ^ swrlb:equal(?third, ?dose)
 &#8594; sqwrl:select(?p, ?third) 
 </tt>
@@ -286,8 +268,8 @@ A variant called <tt>sqwrl:nthLast</tt> can be used to select relative to the en
 Using this operator, a query to, for example, return the third highest DDI doses for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:nthLast(?thirdLast, ?b, 3) ^ swrlb:equal(?thirdLast, ?dose)
 &#8594; sqwrl:select(?p, ?thirdLast) 
 </tt>
@@ -301,8 +283,8 @@ A bound argument can also be supplied in the element position.
 For example, a query to retrieve all patients that have a lowest dose of 3.0 can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:least(3.0, ?b)
 &#8594; sqwrl:select(?p) 
 </tt>
@@ -332,8 +314,8 @@ It supports the selection of collection of a specified size starting at an arbit
 Using this operator, a query to calculate the average of the third through the fifth lowest DDI doses for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:nth(?thirdToFifthB, ?b, 3, 2) ^ swrlb:avg(?avg, ?thirdToFifthB)
 &#8594; sqwrl:select(?p, ?avg) 
 </tt>
@@ -346,8 +328,8 @@ These are  <tt>sqwrl:leastN</tt> and <tt>sqwrl:greatestN</tt>, respectively.
 For example, a query to get the average of the lowest three DDI doses for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:leastN(?lowest3DosesB, ?b, 3) ^ swrlb:avg(?avg, ?lowest3DosesB)
 &#8594; sqwrl:select(?p, ?avg) 
 </tt>
@@ -396,9 +378,9 @@ For example, a query to retrieve all patients that have the same two lowest dose
 <tt>
 Person(?p) ^
 hasTreatment(?p, ?trDDI) ^ hasDrug(?trDDI, DDI) ^ hasDose(?trDDI, ?doseDDI) ^
-hasTreatment(?p, ?trAZT) ^ hasDrug(?trAZT, AZT) ^ hasDose(?trAZT, ?doseAZT) RING
+hasTreatment(?p, ?trAZT) ^ hasDrug(?trAZT, AZT) ^ hasDose(?trAZT, ?doseAZT) &#730;
 sqwrl:makeBag(?bDDI, ?doseDDI) ^ sqwrl:groupBy(?bDDI, ?p) ^
-sqwrl:makeBag(?bAZT, ?doseAZT) ^ sqwrl:groupBy(?bAZT, ?p) RING
+sqwrl:makeBag(?bAZT, ?doseAZT) ^ sqwrl:groupBy(?bAZT, ?p) &#730;
 sqwrl:leastN(?lowest2DosesB, ?bDDI, 2) ^ sqwrl:leastN(?lowest2DosesB, ?bAZT, 2)
 &#8594; sqwrl:select(?p, ?e) 
 </tt>
@@ -414,8 +396,8 @@ For example, a built-in called <tt>sqwrl:notNth</tt> provides the negative form 
 Using it, a query to return, for example, all but the third lowest DDI doses for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:notNth(?notThirdB, ?b, 3) ^ swrlb:contains(?notThirdB, ?e)
 &#8594; sqwrl:select(?p, ?e) 
 </tt>
@@ -427,8 +409,8 @@ SQWRL also supports the operators <tt>sqwrl:notGreatestN</tt>, <tt>sqwrl:notLeas
 Using the negative form of <tt>sqwrl:notGreatestN</tt>, a query to return all DDI doses ''except'' the lowest three doses for each patient can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) RING
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
 sqwrl:notLeastN(?notLeast3DosesC, ?b, 3) ^ swrlb:contains(?notLeast3DosesC, ?e)
 &#8594; sqwrl:select(?p, ?e) 
 </tt>
@@ -442,9 +424,9 @@ SQWRL provides a number of operators to compare collections. The basic operator 
 Using this operator, a query to return patients that are on exactly the drugs DDI and AZT (and no other known drugs) can be written: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) &#730;
 sqwrl:makeSet(?pds, ?d) ^ sqwrl:groupBy(?pds, ?p) ^
-sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) RING
+sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) &#730;
 sqwrl:equal(?pds, ?ds)
 &#8594; sqwrl:select(?p) 
 </tt>
@@ -456,9 +438,9 @@ A <tt>sqwrl:contains</tt> operator can be used to see if one collection contains
 Using this operator, the above query can be modified to return patients that are drugs DDI and AZT (and possibly other drugs) as follows: 
 
 <tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) RING
+Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) &#730;
 sqwrl:makeSet(?pds, ?d) ^ sqwrl:groupBy(?pds, ?p) ^
-sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) RING
+sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) &#730;
 sqwrl:contains(?pds, ?ds)
 &#8594; sqwrl:select(?p) 
 </tt>
@@ -499,8 +481,8 @@ For example, in an ontology with a class <tt>Drug</tt> and various subclasses, i
 of type beta-blocker can be written: 
 
 <tt>
-Drug(?d) ^ BetaBlocker(?bbd) RING
-sqwrl:makeSet(?s1, ?d) ^ sqwrl:makeSet(?s2, ?bbd) RING
+Drug(?d) ^ BetaBlocker(?bbd) &#730;
+sqwrl:makeSet(?s1, ?d) ^ sqwrl:makeSet(?s2, ?bbd) &#730;
 sqwrl:difference(?s3, ?s1, ?s2) ^ sqwrl:size(?n, ?s3)
 &#8594; sqwrl:select(?n)
 </tt>
@@ -516,8 +498,8 @@ Disjunction can be supported using the set union operator.
 For example, a query to list the number of beta-blocker or anti-hypertensive drugs can be written: 
 
 <tt>
-AntiHypertensive(?htnd) ^ BetaBlocker(?bbd) RING
-sqwrl:makeSet(?s1, ?htnd) ^ sqwrl:makeSet(?s2, ?bbd) RING
+AntiHypertensive(?htnd) ^ BetaBlocker(?bbd) &#730;
+sqwrl:makeSet(?s1, ?htnd) ^ sqwrl:makeSet(?s2, ?bbd) &#730;
 sqwrl:union(?s3, ?s1, ?s2) ^ sqwrl:size(?n, ?s3)
 &#8594; sqwrl:select(?n)  
 </tt>
