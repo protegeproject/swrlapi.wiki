@@ -1,8 +1,8 @@
 Because of OWL and SWRL's [http://en.wikipedia.org/wiki/Open_world_assumption open world assumption], certain queries on OWL ontologies can be difficult to express.
 Many types of questions require closure operations for correct formulation. 
-The [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSQWRL core SQWRL operators] support some degree of closure when querying, and do so without violating OWL's open world assumption.
-For example, queries like ''List all patients in an ontology and the number of drugs that they are on'' [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSQWRL#nidB2G can be expressed fairly directly].
-Similarly, a query like ''List the average age of all patients'' [http://protege.cim3.net/cgi-bin/wiki.pl?CoreSQWRL#nidB2G can also be expressed]. 
+The [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore core SQWRL operators] support some degree of closure when querying, and do so without violating OWL's open world assumption.
+For example, queries like ''List all patients in an ontology and the number of drugs that they are on'' [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore#Grouping can be expressed fairly directly].
+Similarly, a query like ''List the average age of all patients'' [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore#Grouping can also be expressed]. 
 
 However, queries with more complex closure requirements can not be expressed using the core operators.
 For example, the query ''List all patients in an ontology that are on more than two drugs'' is not expressible. Basically, while the core operators support basic closure operations, no further operations can be performed on the results of these operators. Queries with negation or complex aggregation functionality are similarly not expressible using the core operators. 
