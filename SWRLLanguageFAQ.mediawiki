@@ -1,5 +1,3 @@
-=== What is SWRL?  ===
-
 The Semantic Web Rule Language (SWRL) is an expressive [http://www.w3.org/TR/owl-ref/ OWL]-based rule language. SWRL allows users to write rules that can be expressed in terms of OWL concepts to provide more powerful deductive reasoning capabilities than OWL alone. Semantically, SWRL is built on the same description logic foundation as OWL and provides similar strong formal guarantees when performing inference. 
 
 This FAQ assumes that the reader is already familiar with OWL. A good introduction to OWL can be found [http://www.co-ode.org/resources/tutorials/ProtegeOWLTutorial.pdf here]. This FAQ uses the presentation syntax that is supported by the [https://github.com/protegeproject/swrlapi SWRLAPI]. This syntax is described [XXX?SWRLTabSyntax here]. Other SWRL implementations may chose an alternate presentation syntax. 
@@ -43,6 +41,7 @@ SWRL provides seven types of atoms:
 A class atom consists of an OWL named class or class expression and a single argument representing an OWL individual. Examples include: 
 
 <tt>Person(?p)</tt>
+
 <tt>Man(Fred)</tt> 
 
 Here, <tt>Person</tt> and <tt>Man</tt> are OWL named classes, ?p is a variable representing an OWL individual, and <tt>Fred</tt> is the name of an OWL individual. 
@@ -58,6 +57,7 @@ Of course, this statement can also be made directly in OWL.
 An individual property atom consists of an OWL object property and two arguments representing OWL individuals. Examples include: 
 
 <tt>hasBrother(?x, ?y)</tt> 
+
 <tt>hasSibling(Fred, ?y)</tt>
 
 Here, <tt>hasBrother</tt> and <tt>hasSibling</tt> are OWL object properties, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> is the name of an OWL individual. 
@@ -74,8 +74,11 @@ This rules associates the <tt>hasBrother</tt> property with all OWL individuals 
 A data valued property atom consists of an OWL data property and two arguments, the first representing an OWL individual, and the second a data value. Examples include: 
 
 <tt>hasAge(?x, ?age)</tt>
+
 <tt>hasHeight(Fred, ?h)</tt> 
+
 <tt>hasAge(?x, 232)</tt> 
+
 <tt>hasName(?x, "Fred")</tt> 
 
 Here, <tt>hasHeight</tt>, <tt>hasAge</tt>, and <tt>hasName</tt> are OWL data properties, ?x is a variable representing an OWL individual, <tt>Fred</tt> is the name of an OWL individual, and ?h and ?age are variables representing data values. 
@@ -97,6 +100,7 @@ It is important to note that this rule works with a known individual called <tt>
 A different individuals atom consists of the ''differentFrom'' symbol and two arguments representing OWL individuals. Examples include: 
 
 <tt>differentFrom(?x, ?y)</tt>
+
 <tt>differentFrom(Fred, Joe)</tt>
 
 Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> and <tt>Joe</tt> are the names of OWL individuals. 
@@ -108,6 +112,7 @@ See below for an explanation of how this atom can be used in rules.
 A same individual atom consists of the ''sameAs'' symbol and two arguments representing OWL individuals.  Examples include: 
 
 <tt>sameAs(?x, ?y)</tt>
+
 <tt>sameAs(Fred, Freddy)</tt>
 
 Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> and <tt>Freddy</tt> are the names of OWL individuals. 
@@ -119,6 +124,7 @@ See below for an explanation of how this atom can be used in rules.
 A data range atom consists of a datatype name or a set of literals and a single argument representing a data value. Examples include: 
 
 <tt>xsd:int(?x)</tt>
+
 <tt>[3, 4, 5](?x)</tt>
 
 Here, <tt>?x</tt> is a variable representing a data value. 
