@@ -8,4 +8,4 @@ They include:
 
 * '''SWRL Built-in Bridge''' [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The [XXX?SWRLBuiltInBridge built-in bridge API] provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
-* '''SWRL Bridge''' The bridge provides the infrastructure necessary to incorporate rule engines into Protege-OWL to execute SWRL rules. See the [XXX?SWRLRuleEngineBridgeFAQ SWRL Rule Engine Bridge FAQ] for more details.   Currently, an implementations for the Drools rule engine is available in the SWRLAPI.
+* '''SWRL Rule Engine Bridge''' The bridge provides the infrastructure necessary to incorporate rule engines into Protege-OWL to execute SWRL rules. See the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineBridge here] for more details.   Currently, an implementations for the Drools rule engine is available in the SWRLAPI.
