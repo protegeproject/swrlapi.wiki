@@ -10,7 +10,7 @@ A number of built-in libraries are provided by the [https://github.com/protegepr
 * '''Temporal Built-Ins Library''' Defines a set of built-ins that can be used to perform temporal operations. It is documented [XXX?SWRLTemporalBuiltIns here]. 
 
 
-* '''Mathematical Expressions Built-Ins Library''' Defines built-ins that can be used to evaluate complex mathematical expressions in SWRL rules. It is documented [XXX?SWRLTabMathematicalBuiltIns here]. 
+* '''Mathematical Expressions Built-Ins Library''' Defines built-ins that can be used to evaluate complex mathematical expressions in SWRL rules. It is documented [https://github.com/protegeproject/swrlapi/wiki/MathematicalBuiltInLibrary here]. 
 
 
 * '''Extensions Built-ins Library''' Defines some experimental built-ins that can be used to increase the expressivity of SWRL. It is documented [https://github.com/protegeproject/swrlapi/wiki/ExtensionsBuiltInLibrary here]. 
