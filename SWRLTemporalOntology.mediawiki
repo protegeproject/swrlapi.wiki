@@ -1,5 +1,5 @@
 The SWRL Temporal Ontology is a core component of the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]'s [https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal temporal subsystem].
-It defines a temporal model that can be used to model complex interval-based temporal information in OWL ontologies. It also defines a library of SWRL built-ins to perform temporal operations on information described using this ontology. The use of this library with this temporal ontology is described [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInLibrary here]. 
+It defines a [https://github.com/protegeproject/swrlapi/wiki/ValidTimeTemporalModel valid-time temporal model] that can be used to model complex interval-based temporal information in OWL ontologies. It also defines a library of SWRL built-ins to perform temporal operations on information described using this ontology. The use of this library with this temporal ontology is described [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInLibrary here]. 
 
 This ontology has the default prefix <tt>temporal</tt>. A copy of it can be found [http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl here].
 
