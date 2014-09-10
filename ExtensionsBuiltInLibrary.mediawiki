@@ -1,0 +1,13 @@
+The SWRL Extensions built-in library is one of the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI Built-in Libraries]. It contains experimental convenience methods. It allows users to, for example, directly create new individuals in a rule. 
+
+The built-ins in this library are defined by the [http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl SWRLX Ontology]. The default prefix is <tt>swrlx</tt>. 
+
+The following are the methods defined by this library: 
+
+* '''makeOWLThing'''   This built-in provides a controlled way of creating OWL individuals in a rule. It takes two or more arguments. The first argument should be an unbound variable; an OWL individual created by the built-in will be bound to this variable. The second and subsequent arguments represent a pattern. For each set of values matching this pattern the built-in will create an OWL individual of type <tt>OWL:Thing</tt> and bind it to the first argument. So, for example, the built-in atom <tt>swrlx:makeOWLThing(?x, ?y)</tt> will cause an individual to be created and bound to <tt>?x</tt> for every value of variable <tt>?y</tt> matched in a rule; the built-in atom <tt>swrlx:makeOWLThing(?x, ?y, ?z)</tt> will cause an individual to be created and bound to <tt>?x</tt> for all value combinations of <tt>?y</tt> and <tt>?z</tt> in a rule. If the first argument is already bound when the built-in is called, this method returns <tt>true</tt> and no individual is created. This method effectively allows the more direct introduction of existentials in SWRL rules. While SWRL does theoretically allow the use of existentials with OWL's <tt>owl:someValuesFrom</tt> restriction (cf. Section 2.1 of the [http://www.w3.org/Submission/SWRL/ SWRL Submission]), existential formulations using this restriction are far from convenient. However, while not convenient, existential created in this way are theoretically safe. In contrast, existentials created using this built-in will be beyond the immediate reach of OWL classifiers. They should probably not be stored permanently in an OWL ontology. 
+
+== Examples  ==
+
+For every individual of class <tt>Person</tt> in an ontology create an individual of class <tt>Patient</tt> and move the values of a person's <tt>hasSSN</tt> property to the associated patient's <tt>hasPID</tt> property: 
+
+<tt>Person(?person) ^ hasSSN(?person, ?ssn) ^ swrlx:makeOWLThing(?patient, ?person) &#8594; Patient(?patient) ^ hasPID(?patient, ?ssn)<tt> 
