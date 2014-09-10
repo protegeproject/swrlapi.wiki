@@ -12,7 +12,7 @@ The SWRLTab Plugin is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]
 
 === SWRL Built-in Libraries === 
 
-A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. 
+[https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL Built-Ins] are user-defined methods that can be used in SWRL rules. A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. 
 
 === OWL 2 RL Reasoner === 
 
