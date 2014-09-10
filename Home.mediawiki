@@ -24,7 +24,7 @@ The SWRLAPI includes an implementation of the [https://github.com/protegeproject
 
 === SWRL Temporal Ontology and Library ===
 
-The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and querying temporal information. They are documented [XXX?SWRLTabTemporal here]. 
+The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and querying temporal information. They are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal here]. 
 
 === SWRL Built-in Bridge === 
 
