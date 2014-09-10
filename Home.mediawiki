@@ -28,7 +28,7 @@ The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and qu
 
 === SWRLAPI Drools Engine === 
 
-A SWRL engine built using the [https://www.drools.org Drools] rule engine is provided in the standard SWRLAPI distribution. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRLDroolsTab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here]. 
+A SWRL engine built using the [https://www.drools.org Drools] rule engine is provided in the standard SWRLAPI distribution. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRL Drools Tab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here]. 
 
 === Java APIs ===
 
