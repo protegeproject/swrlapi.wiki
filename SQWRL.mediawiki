@@ -4,24 +4,23 @@ SQWRL ('''S'''emantic '''Q'''uery-Enhanced '''W'''eb '''R'''ule '''L'''anguage; 
 
 The language introduction is two parts: 
 
-* '''Core Operators''' The core language uses a SWRL rule antecedent as a pattern specification and replaces the rule consequent by selection and formatting operators. It is documented [XXX?CoreSQWRL here]. 
+* '''Core Operators''' The core language uses a SWRL rule antecedent as a pattern specification and replaces the rule consequent by selection and formatting operators. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore here]. 
 
-* '''Collection Operators''' To support more advanced querying capabilities, SQWRL has a selection of collection operators that provide advanced grouping and aggregation functionality, and limited forms of negation as failure, and disjunction. These features are documented [XXX?CollectionsSQWRL here]. 
+* '''Collection Operators''' To support more advanced querying capabilities, SQWRL has a selection of collection operators that provide advanced grouping and aggregation functionality, and limited forms of negation as failure, and disjunction. These features are documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLCollections here]. 
 
 This document assumes that the reader is already familiar with SWRL. An introduction can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here]. A quick introduction to SQWRL can be found in: 
 
-
 * O'Connor, M.J. and Das, A. [http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf "SQWRL: a Query Language for OWL"] OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop, Chantilly, VA, 2009. 
 
-=== Using SQWRL in Protege-OWL  ===
+=== Using SQWRL in the SWRLAPI  ===
 
-SQWRL is defined using a library of [XXX?SWRLBuiltInFAQ SWRL built-ins] that effectively builds a query language on top of SWRL. These built-ins are defined in the [http://swrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl SQWRL Ontology]. It has the default namespace prefix <tt>sqwrl</tt>. A copy of this ontology can be found the standard Protege-OWL repositories, or can be imported through the 'Import Ontology' option in Protege-OWL's Metadata tab. 
+SQWRL is defined using a library of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] that effectively builds a query language on top of SWRL. These built-ins are defined in the [http://swrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl SQWRL Ontology]. It has the default namespace prefix <tt>sqwrl</tt>. A copy of this ontology can be found the standard Protege-OWL repositories, or can be imported through the 'Import Ontology' option in Protege-OWL's Metadata tab. 
 
 A graphical interface called the [XXX?SQWRLQueryTab SQWRLQueryTab] provides an interactive way of editing and executing SQWRL queries. Users wishing to work with the results of SQWRL queries at the API level can use the SWRLAPI. 
 
 === Accessing the Results of Queries  ===
 
-There are two mechanisms provided by the SWRLTab for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the [XXX SQWRLQueryTab] that supports interactive querying and results display within the SWRLTab. 
+There are two mechanisms provided by the SWRLAPI for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the [XXX SQWRLQueryTab] that supports interactive querying and results display within the SWRLTab. 
 
 === Queries and Rules  ===
 
@@ -29,7 +28,7 @@ SQWRL queries can operate in conjunction with SWRL and can thus be used to retri
 
 Assume, for example, the following rule that classifies persons older than 17 as adults: 
 
-<tt><Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)</tt>
+<tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)</tt>
 
 A query to list all the adults in an ontology can be written: 
 
@@ -37,11 +36,11 @@ A query to list all the adults in an ontology can be written:
 
 === Interoperation with other Built-In Libraries  ===
 
-SQWRL queries can freely use other built-in libraries. For example, to retrieve the name of all males in an ontology and prepend the title "Mr." to each name, the [XXX?CoreSWRLBuiltIns Core SWRL Built-in] <tt>stringConcat</tt> can be used as follows: 
+SQWRL queries can freely use other built-in libraries. For example, to retrieve the name of all males in an ontology and prepend the title "Mr." to each name, the [https://github.com/protegeproject/swrlapi/wiki/CoreBuiltInLibrary Core SWRL Built-in] <tt>stringConcat</tt> can be used as follows: 
 
 <tt>Person(?p) ^ Male(?p) ^ hasName(?p, ?name) ^ swrlb:stringConcat(?fullname, "Mr. ", ?name) &#8594; sqwrl:select(?fullname)</tt>
 
-The list of built-in libraries provided by the SWRLTab can be found [XXX?SWRLTabBuiltInLibraries here]. Users may also develop their own built-in libraries for use in SQWRL queries using the SWRLTab's [XXX?SWRLBuiltInBridge built-in bridge] mechanism. 
+The list of built-in libraries provided by the SWRLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. Users may also develop their own built-in libraries for use in SQWRL queries using the SWRLTab's [XXX?SWRLBuiltInBridge built-in bridge] mechanism. 
 
 The ability to freely define and use built-ins in a query provides a means of continuously expanding the power of the query language. 
 
