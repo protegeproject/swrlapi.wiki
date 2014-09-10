@@ -10,7 +10,7 @@ The SWRLAPI has several software components:
 
 * '''Java APIs''' The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [XXX?SWRLAPI here]. 
 
-* '''SWRL Built-in Libraries''' A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [XXX?SWRLTabBuiltInLibraries here]. 
+* '''SWRL Built-in Libraries''' A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. 
 
 * '''SWRLTab''' The SWRLTab is a SWRLAPI-based environment that provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications. It is documented [https://github.com/protegeproject/swrltab/wiki here].
 
