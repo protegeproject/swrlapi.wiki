@@ -1,4 +1,4 @@
-This page gives a brief introduction to  the valid-time temporal model. An introduction to some of the standard terms used when modeling time can be found [http://protege.cim3.net/cgi-bin/wiki.pl?ModelingTime here]. 
+This page gives a brief introduction to  the valid-time temporal model. An introduction to some of the standard terms used when modeling time can be found [https://github.com/protegeproject/swrlapi/wiki/ModellingTime here]. 
 
 = Valid-Time Temporal Model  =
 
