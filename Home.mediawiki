@@ -28,7 +28,7 @@ The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and qu
 
 === SWRL Built-in Bridge === 
 
-[XXX?SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
+[https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
 === SWRLAPI Drools Engine === 
 
