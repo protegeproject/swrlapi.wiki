@@ -1,0 +1,70 @@
+The [http://www.w3.org/TR/owl-overview/ OWL 2 W3C Recommendation] is described in a series of documents, which contain both a high level overview of the OWL 2 DL language and it formal specification.
+[http://www.w3.org/TR/owl-profiles/ One of these documents] contains a description of several so-called language ''profiles''.
+These profiles are restricted subsets of OWL DL that trade some expressivity to provide more desirable computational guarantees.
+These profiles restrict the types of OWL axioms that can be used in an ontology and place syntactic restrictions on how axioms can be used.
+Many real world ontologies do not use the full set of features provides by OWL 2 DL and often fall into one or more of these profiles. 
+
+Three profiles are provided. These are: [http://www.w3.org/TR/owl-profiles/#OWL_2_EL OWL 2 EL], which is designed for ontologies that contain a large number of classes or properties; [http://www.w3.org/TR/owl-profiles/#OWL_2_QL OWL 2 QL], which is aimed primarily at query answering; and [http://www.w3.org/TR/owl-profiles/#OWL_2_RL OWL 2 RL], which is aimed at application that require quite a bit of the expressivity provided by OWL 2 DL but also require scalable reasoning. 
+
+== OWL 2 RL ==
+
+A notable feature of the OWL 2 RL is that the profile is designed to be implementable using a rule-based reasoner. The specification document contains a set of first order implication rules of rules that can be used to implement such a reasoner. The rules are described in terms of an RDF serialization of an OWL ontology. In the document, the rules are divided into seven tables and each rule is given a unique name. For example, a rule called <tt>eq-sym</tt> that describes the symmetric property of the <tt>owl:sameAs</tt> axiom is written: 
+
+<tt>
+T(?x, owl:sameAs, ?y) -> T(?y, owl:sameAs, ?x) 
+</tt>
+
+Based on their functionality, rules are subdivided into eight groups.
+Each group is presented as a table in the specification (numbered 3 to 9).
+For example, table 5 contains rules relating to reasoning with OWL object and data properties. 
+
+Reasoning with the OWL 2 RL profile is polynomial with respect to the size of the ontology. 
+
+== OWL 2 RL in the SWRLAPI SWRLTab  ==
+
+The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] supports an OWL 2 RL-based reasoner. This reasoner is written using the [https://www.drools.org Drools rule engine]. These reasoners are also used for SQWRL query execution. 
+
+As mentioned above, reasoning in OWL 2 RL can be implemented using a set of implication rules.
+These rules are divided into seven tables (numbered 3 to 9) in the specification document and each rule is given a unique name. 
+
+=== Controlling OWL 2 RL Rules via the Graphical Interface  ===
+
+The SWRLTAPI provides a graphical interface that allow control of these reasoners. This interface is accessible in the the [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab SWRL Drools Tab], and the [SQWRLQueryTab XXX].
+
+Each provides a subtab that allows control of the OWL 2 RL inference process by allowing the selective enabling and disabling of the rules or tables of rules.
+This interface also provides a control tab to indicate if rule tables are active or inactive.
+
+The following is an example of this interface as displayed in the SWRL Drools Tab. 
+
+
+The interface contains subtabs for tables 4 to 9, which represent six of the seven OWL 2 RL rule tables.
+Table 3 is omitted because it contains unnamed low-level list processing that can not meaningfully be disabled. All rules in table 7, which relate to literal reasoning, are also permanently on.
+
+These subtabs list these rule names,
+indicate their support status, and allow supported rules to be enabled or disabled. A check next to each rule indicates whether that rule is enabled or disabled. Greyed-out rules are either permanently enabled or currently unsupported and cannot be toggled. 
+
+
+=== Controlling OWL 2 RL Rules via the API  ===
+
+Control of OWL 2 RL rules is also provided at the Java API level via the [XXX SWRL Rule Engine API] and the [XXX SQWRL Query Engine API]. 
+
+Each provides the method <tt>getOWL2RLController</tt>, which returns a controller. This controller provides an API for switching on and off rules or tables of OWL 2 RL rules. 
+
+<tt>
+TODO
+SWRLRuleEngine ruleEngine = P3SWRLRuleEngineFactory.create(owlModel);
+OWL2RLController controller = ruleEngine.getOWL2RLController();
+
+controller.enableTables(OWL2RLNames.Table.Table4);
+controller.enableRules(OWL2RLNames.Rule.PRP_AP);
+ 
+</tt>
+
+The method <tt>reset</tt> must be called on the rule engine after these settings are changed so that the rule engine reflects the updates. 
+
+=== Saving the OWL 2 RL Rule Selections  ===
+
+The SWRLAPI can also save the OWL 2 RL rule settings for a particular ontology.
+These settings are saved as annotation properties in that ontology. 
+
+If you wish to save these settings, the [http://swrl.stanford.edu/ontologies/3.3/swrla.owl SWRL Annotations Ontology] must be imported by the ontology.
