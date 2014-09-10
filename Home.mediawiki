@@ -6,27 +6,45 @@ An introduction to the SWRL language can be found [https://github.com/protegepro
 
 The SWRLAPI has several software components: 
 
-* '''SWRL Editor''' The editor supports editing of SWRL rules in an OWL ontology. See the [XXX?SWRLEditorFAQ SWRL Editor FAQ] for more details. 
+=== SWRLTab Protege Plugin === 
 
-* '''Java APIs''' The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [XXX?SWRLAPI here]. 
+The SWRLTab Plugin is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]-based plugin that provides a set of graphical interfaces for managing SWRL rules in [http://protege.stanford.edu Protege Desktop Ontology Editor]. It is documented [https://github.com/protegeproject/swrltab-plugin/wiki here].
 
-* '''SWRL Built-in Libraries''' A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. 
+=== SWRL Built-in Libraries === 
 
-* '''SWRLTab''' The SWRLTab is a SWRLAPI-based environment that provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications. It is documented [https://github.com/protegeproject/swrltab/wiki here].
+A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. 
 
-* '''SWRLTab Plugin''' The SWRLTab Plugin is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]-based plugin that provides a set of graphical interfaces for managing SWRL rules in [http://protege.stanford.edu Protege Desktop Ontology Editor]. It is documented [https://github.com/protegeproject/swrltab-plugin/wiki here].
+=== OWL 2 RL Reasoner === 
 
-* '''SQWRL Query Tab''' The query tab provides a graphical interface to display the results of SQWRL queries. It is documented [XXX?SQWRL here]. 
+The SWRLAPI provides an implementation of an [http://www.w3.org/TR/owl2-profiles/#OWL_2_RL OWL 2 RL] reasoner, written using the [https://www.drools.org Drools] rule engine. It is documented [https://github.com/protegeproject/swrlapi/wiki/OWL2RLTab here].
 
-* '''SQWRL Query API''' This API provides a JDBC-like Java interface to retrieve the result of SQWRL queries. It is documented [XXX?SQWRLQueryAPI here]. 
+=== SQWRL ===
 
-* '''SWRL Temporal Ontology and Library''' The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and querying temporal information. They are documented [XXX?SWRLTabTemporal here]. 
+The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface, called the [XXX SQWRL Query Tab] to display the results of SQWRL queries. It also provides a JDBC-like Java interface to retrieve the result of SQWRL queries. This API is documented [XXX?SQWRLQueryAPI here]. 
 
-* '''SWRL Built-in Bridge''' [XXX?SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
+=== SWRL Temporal Ontology and Library ===
 
-* '''SWRL Bridge''' The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [XXX?SWRLRuleEngineBridgeFAQ SWRL Rule Engine Bridge FAQ] for more details. 
+The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and querying temporal information. They are documented [XXX?SWRLTabTemporal here]. 
 
-* '''SWRLAPI Drools Engine''' A SWRL engine built using the [https://www.drools.org Drools] rule engine is provided in the standard SWRLAPI distribution. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRLDroolsTab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here]. 
+=== SWRL Built-in Bridge === 
+
+[XXX?SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
+
+=== SWRLAPI Drools Engine === 
+
+A SWRL engine built using the [https://www.drools.org Drools] rule engine is provided in the standard SWRLAPI distribution. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRLDroolsTab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here]. 
+
+=== Java APIs ===
+
+The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [XXX?SWRLAPI here]. 
+
+=== SWRL Bridge === 
+
+The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [XXX?SWRLRuleEngineBridgeFAQ SWRL Rule Engine Bridge FAQ] for more details. 
+
+=== SWRLTab Standalone Tool ===
+
+The SWRLTab is a SWRLAPI-based environment that provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications. It is documented [https://github.com/protegeproject/swrltab/wiki here]. 
 
 == Citing in Publications  ==
 
@@ -36,7 +54,7 @@ To cite general use of the SWRLAPI in a publication, use the following paper:
 
 SQWRL can be cited as follows: 
 
-* "SQWRL: a Query Language for OWL" M. J. O'Connor and A. K. Das. ''OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop'', Chantilly, VA, 2009. 
+* "[http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf SQWRL: a Query Language for OWL]" M. J. O'Connor and A. K. Das. ''OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop'', Chantilly, VA, 2009. 
 
 The SWRLAPI's temporal functionality is covered in the following paper: 
 
@@ -63,4 +81,3 @@ The SWRLAPI was written by Martin O'Connor at [http://bmir.stanford.edu/ Stanfor
 == How can I get help?  ==
 
 Questions and comments on the SWRLAPI should be sent to the Protege mailing list (protege-user at lists dot stanford dot edu). This list is monitored by the developers of the SWRLAPI. 
-
