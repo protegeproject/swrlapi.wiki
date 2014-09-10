@@ -1,0 +1,12 @@
+
+This library provides a set of standard built-ins designed to be used in SWRL rules. This set includes basic mathematical operators and routines for string and date manipulations. The built-ins in this library are defined by [http://www.daml.org/rules/proposal/swrlb.owl Core SWRL Built-in Ontology]. The built-ins are described [http://www.daml.org/2004/04/swrl/builtins here]. 
+
+All the mathematical built-ins are implemented for the standard numeric types. All Boolean and string built-ins are also implemented. 
+
+The string built-ins <tt>substringBefore</tt> and <tt>substringAfter</tt> differ slightly from the Submission in that they do not support the optional third argument described the the W3C document [http://www.w3.org/TR/xpath-functions/#func-substring-before XQuery 1.0 and XPath 2.0 Functions and Operators]. 
+
+Similarly, the implementation of the <tt>tokenize</tt> built-in does not support the optional third argument described in the W3C document; it also has a more restricted second argument pattern specification (which corresponds to the pattern supported by the core Java [http://java.sun.com/j2se/1.5.0/docs/api/java/util/StringTokenizer.html StringTokenizer] class). 
+
+All the temporal built-ins are implemented. The SWRLAPI also provides a [XXX?SWRLTemporalBuiltIns temporal built-in library] that may be easier to use in many situations. 
+
+The built-ins for list and URI processing are not implemented. 
