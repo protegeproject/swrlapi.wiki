@@ -12,6 +12,10 @@ The SWRLAPI has several software components:
 
 * '''SWRL Built-in Libraries''' A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [XXX?SWRLTabBuiltInLibraries here]. 
 
+* '''SWRLTab''' The SWRLTab is a SWRLAPI-based environment that provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications. It is documented [https://github.com/protegeproject/swrltab/wiki here].
+
+* '''SWRLTab Plugin''' The SWRLTab Plugin is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]-based plugin that provides a set of graphical interfaces for managing SWRL rules in [http://protege.stanford.edu Protege Desktop Ontology Editor]. It is documented [https://github.com/protegeproject/swrltab-plugin/wiki here].
+
 * '''SQWRL Query Tab''' The query tab provides a graphical interface to display the results of SQWRL queries. It is documented [XXX?SQWRL here]. 
 
 * '''SQWRL Query API''' This API provides a JDBC-like Java interface to retrieve the result of SQWRL queries. It is documented [XXX?SQWRLQueryAPI here]. 
@@ -22,7 +26,7 @@ The SWRLAPI has several software components:
 
 * '''SWRL Bridge''' The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [XXX?SWRLRuleEngineBridgeFAQ SWRL Rule Engine Bridge FAQ] for more details. 
 
-* '''SWRL Drools Bridge''' A bridge for the Drools rule engine is provided in the standard SWRLAPI distribution. It is documented [XXX?SWRLDroolsBridge here]. A user interface called the SWRLDroolsTab is also provided to interact with this bridge. It is documented [XXX?SWRLDroolsBridge here]. 
+* '''SWRLAPI Drools Engine''' A SWRL engine built using the [https://www.drools.org Drools] rule engine is provided in the standard SWRLAPI distribution. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRLDroolsTab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here]. 
 
 == Citing in Publications  ==
 
@@ -59,5 +63,4 @@ The SWRLAPI was written by Martin O'Connor at [http://bmir.stanford.edu/ Stanfor
 == How can I get help?  ==
 
 Questions and comments on the SWRLAPI should be sent to the Protege mailing list (protege-user at lists dot stanford dot edu). This list is monitored by the developers of the SWRLAPI. 
-
 
