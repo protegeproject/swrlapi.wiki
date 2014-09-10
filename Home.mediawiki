@@ -36,7 +36,7 @@ A SWRL engine built using the [https://www.drools.org Drools] rule engine is pro
 
 === Java APIs ===
 
-The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [XXX?SWRLAPI here]. 
+The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPILibraries here]. 
 
 === SWRL Bridge === 
 
