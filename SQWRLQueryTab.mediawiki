@@ -1,0 +1,21 @@
+The SQWRL Query Tab is a graphical interface provided by the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] to support interactive execution of [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL queries]. It provides a convenient way to visualize the results of queries on an OWL ontology. Users wishing to work with the results of SQWRL queries at the API level can use the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API]. 
+
+=== Activation  ===
+
+The SQWRL Query Tab is available in both the [https://github.com/protegeproject/swrltab-plugin/wiki Protege SWRLTab Plugin] and the [https://github.com/protegeproject/swrltab/wiki standalone SWRLTab]. It
+is accessed from within the [XXX SWRL Editor].
+
+The XXX SWRL Editor displays an access icon for the SQWRL Query Tab. This icon, labelled "SQ", is be displayed on the top right of the SWRL rules table. The query tab is activated by pressing this icon. 
+
+When activated, the SQWRL Query Tab will be displayed in a window under the SWRL Editor. It contains a window that can be used to display the results of SQWRL queries. 
+
+Pressing the "SQ" icon again will hide the tab and deactivate the query tab. Note that when the tab is deactivated, all of its state will be lost. 
+
+=== Interacting with the SQWRL Query Tab  ===
+
+The SQWRL Query Tab has a control tab that can be used to control the execution of SQWRL queries. A rule can be selected from the rule table in the SWRL Editor and the "Run" button pressed to execute ''all'' the SQWRL queries. If the selected query generates results, the results will appear in a new sub-tab. 
+
+Users can navigate to that sub-tab to review the results displayed in tabular form. This sub-tab has buttons to re-run the rule base and update the display, or to close the tab. A save option is also provided to save the results to a file in comma separated value format. 
+
+Executing queries in the SQWRL Query Tab does not modify the loaded OWL ontology. 
+
