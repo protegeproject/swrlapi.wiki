@@ -20,7 +20,7 @@ The SWRLAPI provides an implementation of an [http://www.w3.org/TR/owl2-profiles
 
 === SQWRL ===
 
-The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface, called the [XXX SQWRL Query Tab] to display the results of SQWRL queries. It also provides a JDBC-like Java interface to retrieve the result of SQWRL queries. This API is documented [XXX?SQWRLQueryAPI here]. 
+The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface, called the [XXX SQWRL Query Tab] to display the results of SQWRL queries. It also provides a JDBC-like Java interface to retrieve the result of SQWRL queries. This API is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
 
 === SWRL Temporal Ontology and Library ===
 
