@@ -16,11 +16,11 @@ This document assumes that the reader is already familiar with SWRL. An introduc
 
 SQWRL is defined using a library of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] that effectively builds a query language on top of SWRL. These built-ins are defined in the [http://swrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl SQWRL Ontology]. It has the default namespace prefix <tt>sqwrl</tt>. A copy of this ontology can be found the standard Protege-OWL repositories, or can be imported through the 'Import Ontology' option in Protege-OWL's Metadata tab. 
 
-A graphical interface called the [XXX?SQWRLQueryTab SQWRLQueryTab] provides an interactive way of editing and executing SQWRL queries. Users wishing to work with the results of SQWRL queries at the API level can use the SWRLAPI. 
+A graphical interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRLQueryTab] provides an interactive way of editing and executing SQWRL queries. Users wishing to work with the results of SQWRL queries at the API level can use the SWRLAPI. 
 
 === Accessing the Results of Queries  ===
 
-There are two mechanisms provided by the SWRLAPI for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API], which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the [XXX SQWRLQueryTab] that supports interactive querying and results display within the SWRLTab. 
+There are two mechanisms provided by the SWRLAPI for accessing the results of queries: (1) a Java API that provides a JDBC-like interface, called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API], which can be used to retrieve query results in Java applications; and (2) a graphical user interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] that supports interactive querying and results display within the SWRLTab. 
 
 === Queries and Rules  ===
 
