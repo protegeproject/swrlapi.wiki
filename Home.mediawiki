@@ -36,7 +36,7 @@ The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These ar
 
 === SWRL Built-in Bridge === 
 
-[https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
+[https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
 
 === SWRL Rule Engine Bridge === 
