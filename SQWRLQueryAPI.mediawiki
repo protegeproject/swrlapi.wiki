@@ -1,0 +1,97 @@
+The SQWRL Query API is a subsystem of [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides a JDBC-like Java interface to retrieve the result of [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] queries.  
+
+SQWRL queries effectively return a two dimensional table containing the results of the query. Say, for example, we have an OWL ontology containing a class <tt>Person</tt> with associated properties <tt>hasName</tt> and <tt>hasSalary</tt> and also a SQWRL query named "Query-1" that uses this information to query the names and salaries for all persons in an ontology: 
+
+<tt>Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) &#8594; sqwrl:select(?name, ?salary)</tt>
+
+If this query generates a result it will return a table with two columns and a row for each name/salary pair matched by the query. 
+
+The loaded OWL ontology is not modified when queries are executed using this API. 
+
+== Creating a SQWRL Query Engine  ==
+
+We can run create a SQWRL query engine and run SQWRL queries on an ontology using the  <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SQWRLQueryEngineFactory</tt> class. 
+
+ OWLModel owlModel = ... // Create using normal Protege-OWL mechanisms
+ SQWRLQueryEngine queryEngine = P3SQWRLQueryEngineFactory.create(owlModel);
+
+== Creating and Running SQWRL Queries  ==
+
+A named query can be generated using the query engine's <tt>createSQWRLQuery</tt> method. 
+
+<tt>
+queryEngine.createSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
+</tt>
+
+Once created, the query can be referred to by name and executed using the <tt>runSQWRLQuery</tt> method: 
+
+<tt>
+SQWRLResult result = queryEngine.runSQWRLQuery("Query-1");
+</tt>
+
+If the named query does not return any results, this method will return <tt>null</tt>. If an errors occurs during execution of this method, a <tt>SQWRLException</tt> will be thrown. 
+
+A query can also be generated and executed in one step using the <tt>runSQWRLQuery</tt> method with a second parameter containing the query text: 
+
+<tt>
+SQWRLResult result = queryEngine.runSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
+</tt>
+
+Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [XXX?SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
+
+== Processing SQWRL Query Results  ==
+
+The interface <tt>SQWRLResult</tt> defines methods for processing query results. As mentioned, results for a particular query can be retrieved from the query engine by using the method <tt>getSQWRLResult</tt> on a query engine. 
+
+A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are four main types of values that can be returned by a SQWRL query: (1) a <tt>SQWRLLiteralValue</tt>, representing values of OWL data properties; (2) an <tt>IndividualValue</tt>, <tt>PropertyValue</tt>, representing OWL properties. 
+
+Rows in a <tt>SQWRLResult</tt> object can be iterated through using the <tt>hasNext</tt> and <tt>next</tt> methods. The contents of each column in a row can then be retrieved using appropriate accessor method for  each result type. The methods for the four main types are: <tt>getLiteralValue</tt>, <tt>getObjectValue</tt>, <tt>getClassValue</tt>, and <tt>getPropertyValue</tt>. Either column names or indexes can be supplied to these methods. Associated method that can be used to determine the types of elements are also provided by the <tt>Result</tt> interface. 
+
+For example, to process the results of the previous query, we can write: 
+
+ while (result.hasNext()) {
+  SQWRLLiteralValue nameValue = result.getLiteralValue("?name");
+  SQWRLLiteralValue salaryValue = result.getLiteralValue("?salary");
+  System.out.println("Name: " + nameValue.getString());
+  System.out.println("Salary: " + salaryValue.getInt());
+  result.next();
+ }
+
+If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>OWLLiteralException</tt>, which is a sub exception of <tt>SQWRLException</tt>. So, for example, the previous query processing code can safely be shortened to 
+
+ while (result.hasNext()) {
+  System.out.println("Name: " + result.getLiteralValue("?name").getString());
+  System.out.println("Salary: " + result.getLiteralValue("?salary").getInt()); 
+  result.next();
+ }
+
+A <tt>OWLLiteralException</tt> will be thrown if an invalid conversion is attempted during result process. 
+
+== Processing Result Columns  ==
+
+The SQWRL [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore#Result_Columns columnNames] operator can also be used to assign user-defined names to columns in a query result. We can thus rewrite the previous query to supply these names: 
+
+<tt>Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) &#8594; sqwrl:select(?name, ?salary) ^ sqwrl:columnNames("Name", "Salary")</tt>
+
+The code to access these columns can then be rewritten as: 
+
+ System.out.println("Name: " + result.getLiteralValue("Name").getString());
+ System.out.println("Salary: " + result.getLiteralValue("Salary").getInt());
+
+== Complete Example  ==
+
+So, a complete example to create a query and execute it using a SQWRL query engine can be written as follows: 
+
+ OWLModel owlModel = ... // Create using normal Protege-OWL mechanisms.
+ SQWRLQueryEngine queryEngine = P3SWRLQueryEngineFactory.create(owlModel);
+ Result result = queryEngine.runSQWRLQuery("Query-1", Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) -> sqwrl:select(?name, ?salary)");
+ 
+ while (result.hasNext()) {
+  System.out.println("Name: " + result.getLiteralValue("?name").getString());
+  System.out.println("Salary: " + result.getLiteralValue("?salary").getInt());
+  result.next();
+  }
+
+A <tt>reset</tt> method is provided by the <tt>SQWRLResult</tt> class that can be called if the user wishes to process a result more than once. 
+
+Executing queries using this API does not modify the underlying OWL ontology: query results are maintained inside the query engine only. As mentioned in the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL language FAQ], SQWRL queries can run in conjunction with SWRL rules. Any inferences made by those rules are also stored in the query engine and are not saved in the underlying ontology. SQWRL queries, however, can access this inferred knowledge. 
