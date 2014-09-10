@@ -8,7 +8,7 @@ The built-ins in this library have two usage modes:
 
 * '''Basic Mode''' In this mode the built-ins work with temporal information specified by XML Schema [http://www.w3.org/TR/xmlschema-2/#date date] and [http://www.w3.org/TR/xmlschema-2/#dateTime dateTime] types. Details of this mode can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInsBasic here]. 
 
-* '''Advanced Mode''' In this mode the built-ins work with temporal information described using an interval-based temporal model. This mode is defined by a temporal model and SWRL built-ins defined in the [https://github.com/protegeproject/swrlapi/wiki/ValidTimeTemporalModel SWRL Temporal Ontology]. Details of this mode can be found [XXX?SWRLTemporalBuiltInsAdvanced here]. 
+* '''Advanced Mode''' In this mode the built-ins work with temporal information described using an interval-based temporal model. This mode is defined by a temporal model and SWRL built-ins defined in the [https://github.com/protegeproject/swrlapi/wiki/ValidTimeTemporalModel SWRL Temporal Ontology]. Details of this mode can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltinsAdvanced here]. 
 
 An overview of the temporal functionality provided by the SWRLTab can be found in: 
 
