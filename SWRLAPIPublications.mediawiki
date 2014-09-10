@@ -6,7 +6,7 @@ SQWRL can be cited as follows:
 
 * "[http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf SQWRL: a Query Language for OWL]" M. J. O'Connor and A. K. Das. ''OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop'', Chantilly, VA, 2009. 
 
-The SWRLTab's temporal functionality is covered in the following paper: 
+The SWRLAPI's temporal functionality is covered in the following paper: 
 
 * "A Method for Representing and Querying Temporal Information in OWL" M. J. O'Connor and A. K. Das. ''Biomedical Engineering Systems and Technologies (Selected Papers)'', Springer Verlag, CCIS 127, 97-110, 2011. 
 
@@ -14,13 +14,13 @@ The OWL 2 RL reasoner used by the SWRLAPI is described here:
 
 * "[http://ceur-ws.org/Vol-849/paper_31.pdf A Pair of OWL 2 RL Reasoners]" M. J. O'Connor, A.K. Das. ''OWL: Experiences and Directions ([http://webont.org/owled/2012/ OWLED]), 9th International Workshop'', Heraklion, Greece, 2012. 
 
-Papers describing use of specific SWRL components in Protege-OWL may find a more targeted publication to cite in the publication list below. 
+Papers describing use of specific SWRLAPI components may find a more targeted publication to cite in the publication list below. 
 
 * "Clustering Rule Bases using Ontology-based Similarity Measures" S. Hassanpour, M. J. O'Connor, A. K. Das. ''Journal of Web Semantics'', 25:1-8, 2014. 
 
 * "A Semantic-Based Method for Extracting Concept Definitions from Scientific Publications: Evaluation in the Autism Phenotype Domain." S. Hassanpour, M. J. O'Connor, A. K. Das. ''Journal of Biomedical Semantics'', 4:(14), 2013. 
 
-* "[http://ceur-ws.org/Vol-849/paper_31.pdf A Pair of OWL 2 RL Reasoners]" M. J. O'Connor, A.K. Das. ''OWL: Experiences and Directions ([http://webont.org/owled/2012/ OWLED]), 9th International Workshop'', Heraklion, Greece, 2012. This paper describes the implementation of the OWL 2 RL reasoners used by the SWRLTab. 
+* "[http://ceur-ws.org/Vol-849/paper_31.pdf A Pair of OWL 2 RL Reasoners]" M. J. O'Connor, A.K. Das. ''OWL: Experiences and Directions ([http://webont.org/owled/2012/ OWLED]), 9th International Workshop'', Heraklion, Greece, 2012. This paper describes the implementation of the OWL 2 RL reasoner used by the SWRLAPI. 
 
 * "Adaptive System for Collaborative Online Laboratories" C. Gravier, M. J. O'Connor, J. Fayolle, J. Lardon. ''IEEE Intelligent Systems'', 27(4), 2012. This work describes the use of SWRL to specify and execute a variety of collaborative strategies in online laboratories. 
 
