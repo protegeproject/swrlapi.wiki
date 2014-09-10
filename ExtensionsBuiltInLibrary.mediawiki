@@ -10,4 +10,4 @@ The following are the methods defined by this library:
 
 For every individual of class <tt>Person</tt> in an ontology create an individual of class <tt>Patient</tt> and move the values of a person's <tt>hasSSN</tt> property to the associated patient's <tt>hasPID</tt> property: 
 
-<tt>Person(?person) ^ hasSSN(?person, ?ssn) ^ swrlx:makeOWLThing(?patient, ?person) &#8594; Patient(?patient) ^ hasPID(?patient, ?ssn)<tt> 
+<tt>Person(?person) ^ hasSSN(?person, ?ssn) ^ swrlx:makeOWLThing(?patient, ?person) &#8594; Patient(?patient) ^ hasPID(?patient, ?ssn)</tt> 
