@@ -1,0 +1,60 @@
+The SWRL Temporal Ontology is a core component of the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]'s[https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal temporal subsystem].
+It defines a temporal model that can be used to model complex interval-based temporal information in OWL ontologies. It also defines a library of SWRL built-ins to perform temporal operations on information described using this ontology. The use of this library with this temporal ontology is described [XXX?SWRLTemporalBuiltIns here]. 
+
+This ontology has the default prefix <tt>temporal</tt>. A copy of it can be found [http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl here].
+
+An introduction to this ontology and an explanation of how can be used to perform temporal reasoning is covered in the following paper: 
+
+* "A Method for Representing and Querying Temporal Information in OWL" M. J. O'Connor and A. K. Das. ''Biomedical Engineering Systems and Technologies (Selected Papers)'', Springer Verlag, CCIS 127, 97-110, 2011. 
+
+= SWRL Temporal Ontology  =
+
+The SWRL Temporal Ontology defines OWL entities that can be used to represent an interval-based temporal information in OWL.
+This ontology defines a temporal model that provides the formal underpinning for this representation.
+This model is based on the valid-time temporal model, a commonly-used model to represent temporal information in many systems. 
+
+The valid-time temporal model provides an approach for consistently representing temporal information. In this model, a piece of information - which is often referred to as a ''fact'' or a ''proposition'' - can be associated with instants or intervals denoting the time or times that the fact is held to be true. Such facts have a value and one or more ''valid times''. In other words, every temporal fact holds information denoting the facts's ''valid-time''. Conceptually, this representation means that every temporal fact is held to be true or ''valid'' during the time or times associated with this fact. No conclusions can be made about the fact for time periods outside of its valid-time.
+More information about the valid-time temporal model can be found [http://protege.cim3.net/cgi-bin/wiki.pl?ValidTimeTemporalModel here]. 
+
+The SWRL Temporal Ontology provides OWL entities for representing all the entities defined by this model, including  propositions, valid-times (both instants and intervals), granularity, and duration. 
+
+=== Representing Granularity  ===
+
+A granularity is specified using a class called <tt>temporal:Granularity</tt>, which has instances <tt>Years</tt>, <tt>Months</tt>, <tt>Days</tt>, <tt>Hours</tt>, <tt>Minutes</tt>, <tt>Seconds</tt>, and <tt>Milliseconds</tt>. 
+
+=== Representing Durations  ===
+
+Durations are represented by the class <tt>temporal:Duration</tt>, which has a functional integer property <tt>hasCount</tt> and a functional granularity property with a range of <tt>temporal:Granulairty</tt>. 
+
+=== Representing Valid Times  ===
+
+Valid-times are represented using the class <tt>ValidTime</tt>. Each valid-time class has a <tt>temporal:hasGranularity</tt> property that specifies the accuracy of the temporal information associated with it. The range of this property is temporal:Granularity. 
+
+Two subclasses of this class are defined in the temporal ontology to represent instants and intervals. These classes are called <tt>temporal:ValidInstant</tt> and <tt>temporal:ValidPeriod</tt>, respectively. 
+
+The <tt>temporal:ValidInstant</tt> class is used to represent instants. It has a <tt>temporal:hasTime</tt> data valued property containing an [http://www.w3.org/TR/xmlschema-2/#dateTime XML Schema dateTime]. 
+
+The <tt>temoral:ValidPeriod</tt> class is used to model intervals. It has <tt>temporal:hasStart</tt> and <tt>temporal:hasFinish</tt> XML Schema dateTime properties. 
+
+One possible use of <tt>ValidInstant</tt> and <tt>ValidPeriod</tt> classes is to take an existing OWL class and adding a property with a range of one of these two classes. The choice of class depends on whether one wishes to model an activity that occurs at a single instant in time or one that takes place over an interval of time. Also, if the activity occurs only once the property will be functional, whereas an activity that may repeat will use a non-functional property. 
+
+Say, for example, we would like to work with blood pressure measurements and have an existing class called <tt>BloodPressureMeasurement</tt> that contains properties for both the systolic and diastolic components of a measurement. Blood pressures are typically recorded as instantaneous measurements so the <tt>ValidInstant</tt> class would be the appropriate property range choice here. A useful name for this property could be <tt>hasValidTimes</tt>. By using this class all instances of the <tt>BloodPressureMeasurement</tt> class can now use the <tt>hasTime</tt> and <tt>hasGranularity</tt> properties associated with the valid time property, which will allow them to consistently record the temporal information associated with the measurement. Similarly, if we would like to work with prescriptions using an existing class called <tt>Prescriptions</tt>, we might chose to use the <tt>ValidPeriod</tt> class as the range of a property called <tt>hasValidPeriod</tt>. 
+
+=== Representing Facts or Propositions  ===
+
+A more elegant us of valid-times is to associate them with a class representing a fact or proposition and to use that class directly to model entities with temporal extent. In the SWRL Temporal Ontology this class is called <tt>temporal:ExtendedProposition</tt>. It can be used to represent entities that can extend over time. 
+
+This class has a property called <tt>temporal:hasValidTimes</tt> with a range of <tt>temporal:ValidTime</tt> that holds the propositions valid-times. Instances of the extended proposition class will have either instants or intervals as values of this property. 
+
+Say, for example, we would like to take our earlier blood pressure measurements class and model it as an extended proposition. We can take the <tt>BloodPressureMeasurement</tt> class and make it a subclass of the <tt>temporal:ExtendedProposition}</tt> class. Instances of this class will now be able to use the <tt>temporal:hasValidTimes</tt> property to store their valid instants. Similarly, if we would like to work with these prescriptions class, we can again subclass the <tt>temporal:ExtendedProposition</tt> class and store 
+
+One of the advantages of subclassing the extended proposition class is that the existing ontology does not have to be modified and can be used as is. 
+
+Representing temporal entities using the extended proposition class also clarifies the distinction between temporal and non temporal entities in an ontology. It also provides a consistent mechanism for representing all temporal information. 
+
+A significant additional advantage is that one all temporal information is represented consistently, it can then be manipulated consistently. To this end we have provided a SWRL built-in library called the [XXX?SWRLTemporalBuiltInsAdvanced SWRL Temporal Built-in Library] that supports an array of temporal operations on entities defined using the classes in the SWRL Temporal Ontology. 
+
+=== Temporal Built-Ins  ===
+
+The ontology also contains a set of SWRL built-ins than can be used to reason with temporal information defined using its temporal model.
+These built-ins are described [XXX?SWRLTemporalBuiltIns here]. 
