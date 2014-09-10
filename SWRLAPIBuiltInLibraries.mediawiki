@@ -12,4 +12,4 @@ A number of built-in libraries are provided by the [https://github.com/protegepr
 
 * '''Extensions Built-ins Library''' Defines some experimental built-ins that can be used to increase the expressivity of SWRL. It is documented [https://github.com/protegeproject/swrlapi/wiki/ExtensionsBuiltInLibrary here]. 
 
-New SWRL built-in libraries can be defined by developers using the [SWRL BuiltIn Bridge XXX]. 
+New SWRL built-in libraries can be defined by developers using the [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge SWRL BuiltIn Bridge]. 
