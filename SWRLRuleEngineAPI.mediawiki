@@ -1,0 +1,58 @@
+The SWRL Rule Engine API is a [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTab SWRLTab] library for creating and manipulating SWRL rule engines. 
+
+A factory class called <tt>P3SWRLRuleEngineFactory</tt> is provided to create instances of a rule engine. In general, each instantiation of a rule engine is supplied with an <tt>OWLModel</tt> object containing an OWL ontology (which presumably contains SWRL rules). For example, a rule engine can be created using this factory as follows: 
+
+ OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms.
+ SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(swrlapiOWLOntology);
+
+An exception called <tt>SWRLRuleEngineException</tt> will be thrown if an error occurs on rule engine creation. 
+
+The create an instance of a specific rule engine, say, for example, one named "Drools", one can do the following: 
+
+ OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms.
+ SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine("Drools", swrlapiOWLOntology);
+
+Any number of bridges may be instantiated in a single process (of the same or different types). However, if more than one bridge is attached to the same OWL model, inconsistencies may occur if they both try to modify the model. In general, more than one bridge should not be attached to a single model if bridge-initiated updates are made to the model. 
+
+Once a rule engine has been created, it can be used to execute SWRL rules and to pass any inferred information back to the OWL model. The <tt>SWRLRuleEngine</tt> interface provides the following methods to control this process: 
+
+* <tt>reset()</tt> - Clear all knowledge from the rule engine. 
+
+* <tt>importSWRLRulesAndOWLKnowledge()</tt> - Import all SWRL rules and relevant OWL knowledge from the OWL model into the rule engine. All existing rules and knowledge will first be cleared and the associated rule engine will be reset. 
+
+* <tt>run()</tt> - Invoke the rule engine. 
+
+* <tt>writeInferredKnowledge2OWL()</tt> - Transfer any information asserted by a rule engine to the OWL model. 
+
+* <tt>infer()</tt> - Load rules and knowledge from OWL into the rule engine, run the rule engine, and write any inferred knowledge back to OWL. Basically this method is a wrapper around the four preceding methods. 
+
+None of these methods has a return value and all methods throw <tt>SWRLRuleEngineException</tt>. 
+
+The public interface to a SWRL rule engine is designed to be the same irrespective of the particular rule engine implementation. Users of a SWRL rule engine may not necessarily know or care about the underlying rule engine being used. 
+
+The [https://github.com/owlcs/owlapi OWLAPI] can be used to programmatically create SWRL rules for use with a rule engine. The SWRLAPI also provides a parser to parse a textual representation of a SWRL rule. Using this parser, a rule (which is represented by a class called <tt>SWRLAPIRule</tt> can be created as follows: 
+
+<tt>
+SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)"); 
+</tt>
+
+A <tt>SWRLParseException</tt> will be thrown if the rule text is not valid. 
+
+A variant of this method also accepts a rule name: 
+
+<tt>
+SWRLAPIRule rule = parser.parse("IsAdult-Rule", "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)");
+</tt> 
+
+It will throw an exception if the rule name is invalid. 
+
+So, to create a rule and execute it using a SWRL rule engine one can do the following: 
+
+ OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms.
+ SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(swrlapiOWLOntology);
+ SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+ 
+ ruleEngine.infer();
