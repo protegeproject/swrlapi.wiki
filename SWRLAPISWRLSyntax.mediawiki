@@ -1,0 +1,203 @@
+This FAQ describes the presentation syntax for SWRL supported by the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]. A general introduction to the SWRL language can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here].
+=== How are conjunction and implication symbols represented?  ===
+
+The conjunction symbol is represented by the "^" character. The implication symbol can be entered using the "->" character pair. 
+
+=== How are rule variables represented?  ===
+
+A variable is written as an identifier preceded by a "?" character. Example variables are: 
+
+<tt>?x</tt>
+
+<tt>?a-variable</tt>
+
+<tt>?x2</tt>
+
+In the SWRLAPI, a variable name may not be the same as the name of an OWL class, property, individual or datatype in the same ontology. 
+
+Only variables that occur in the antecedent of a rule may occur in the consequent (a condition usually referred to as "safety"). 
+
+A variable is scoped to its rule only so variable names are only required to be unique per rule. So two variable with the same name in different rules will not be related. 
+
+=== How are OWL classes, properties, and individuals referred to?  ===
+
+By default, OWL classes, properties, and individuals are referred to directly using their underlying OWL name (as stored in the <tt>rdf:ID</tt> or <tt>rdf:About</tt> attributes in OWL's RDF serialization, for example). 
+
+Example classes are: 
+
+<tt>Person</tt>
+
+<tt>Male</tt>
+
+Properties could be: 
+
+<tt>hasBrother</tt>
+
+<tt>hasSibling</tt> 
+
+Example individuals are: 
+
+<tt>Fred</tt>
+
+<tt>Mary</tt>
+
+In many OWL ontologies, however, the underlying OWL name is not meaningful and instead the value of an annotation property (e.g., <tt>rdf:label</tt>) contains a user-friendly name for a particular entity. These annotation values can be used in rules by enclosing them in single quotes. 
+
+Assume, for example, the the class <tt>Person</tt> has a selected annotation property value of 'a Person'. The <tt>Person</tt> class would then be referred to in rules as follows: 
+
+<tt>'a Person'</tt>
+
+The approach is the same when referring to both properties and individuals using annotation values. 
+
+A description of how to specify annotation values for OWL entities in Protege-OWL can be found [http://protegewiki.stanford.edu/index.php/HidingIdentifiers here]. 
+
+=== How are literals represented?  ===
+
+Numeric literals are simply typed as is. Basic types such as integers, longs, floats and doubles are supported in addition to a selection of XML Schema datatypes. The Boolean values true and false are represented using the values "true" and "false". Case is not significant for Boolean values. All other literals must be enclosed in quotation marks. Example literals include: 
+
+<tt>34</tt>
+
+<tt>4.45</tt>
+
+<tt>-34</tt>
+
+<tt>True</tt>
+
+<tt>false</tt>
+
+<tt>""</tt>
+
+<tt>"a literal"</tt>
+
+Literals may also be qualified by their XML Schema datatypes. All such datatypes must be preceded by the namespace qualifier <tt>xsd:</tt>. 
+
+Example datatypes include: 
+
+<tt>xsd:unsignedInt</tt>
+
+<tt>xsd:string</tt> 
+
+Not all XML Schema datatypes are currently supported. The supported types are xsd:int, xsd:short, xsd:long, xsd:boolean, xsd:float, xsd:double, xsd:string, xsd:time, xsd:anyURI, xsd:base64Binary, xsd:xsd:byte, xsd:duration, xsd:dateTime, and xsd:date. 
+
+A literal can be qualified by a datatype by enclosing the literal in quotes and following it by the the character pair "^^" and the datatype name. Example qualified literals include: 
+
+<tt>"34"^^"xsd:unsignedInt"</tt>
+
+<tt>"a literal"^^"xsd:string"</tt>
+
+=== How are class atoms represented?  ===
+
+Class atoms are constructed from an OWL class name followed by one variable or individual name in parenthesis. Example class atoms are: 
+
+<tt>Man(?x)</tt>
+
+<tt>Woman(Mary)</tt>
+
+If used in the antecedent of a rule, a class atom is used to determine if the variable or individual parameter is a member of the specified OWL class. If used in a rule consequent, it is used to classify individuals to be members of the specified class. 
+
+The [http://www.w3.org/Submission/SWRL/ SWRL Submission] also allows arbitrary OWL expressions to be used instead of a class name in class atoms. The SWRL Editor does not currently support use of these expressions. 
+
+=== How are SWRL individual property atoms represented?  ===
+
+Individual property atoms are constructed from an OWL object property name followed by two arguments in parenthesis. Each parameter is either a variable or individual name. An example individual property atom is: 
+
+<tt>hasChild(?x, ?y)</tt>
+
+Other example individual property atoms are: 
+
+<tt>hasParent(Fred, ?x2)</tt>
+
+<tt>hasNephew(?x1, ?x3)</tt>
+
+=== How are SWRL datavalued property atoms represented?  ===
+
+Datavalued property atoms are represented in the same way as individual property atoms. They are constructed from a OWL datatype property name followed by two arguments in parenthesis. The second argument is either a variable representing a data value or a literal value itself. Example data valued property atoms are: 
+
+<tt>hasAge(Mary, 10)</tt>
+
+<tt>hasName(?x1, ?x2)</tt>
+
+<tt>hasName(?x1, "Freddy")</tt>
+
+=== How are SWRL different individuals and same individual atoms represented?  ===
+
+These atoms are constructed from the tokens <tt>differentFrom</tt> and <tt>sameAs</tt> followed by two arguments in parenthesis. Example atoms are: 
+
+<tt>sameAs(?x, ?y)</tt>
+
+<tt>differentFrom(?x, Mary)</tt>
+
+For example, a rule that indicates that individuals are cooperators if they are co-authors on a paper can be written as follows: 
+
+<tt>Publication(?a) ^ hasAuthor(?x, ?y) ^ hasAuthor(?x, ?z) ^ differentFrom(?y, ?z) -> cooperatedWith(?y, ?z)<tt>
+
+=== How are SWRL built-ins represented?  ===
+
+SWRL built-ins are predicates that accept one or more data valued arguments. A number of core built-ins for mathematical and string operations are contained in the [http://www.daml.org/rules/proposal/builtins.html SWRL Built-in Proposal]. These built-ins are defined in the file <tt>swrlb.owl</tt>, which has the namespace <tt>http://www.w3.org/2003/11/swrlb</tt>. 
+
+By convention, all core SWRL built-ins are preceded by the namespace qualifier <tt>swrlb</tt>. 
+
+Example built-in atoms include: 
+
+<tt>swrlb:lessThan(?x, 10)</tt> 
+
+<tt>swrlb:equals(?x, ?y)</tt> 
+
+An example SWRL rule using a built-in to indicate that a person with an age of greater than 17 is an adult is: 
+
+<tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)</tt>
+
+When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of greater than 17 as members of the class <tt>Adult</tt>. 
+
+The SWRLAPI implementation of SWRL also supports the use of OWL class names, property names, individual names, and XSD types as built-in arguments. The SWRL Submission allows only data values in this position. Example atoms are: 
+
+<tt>tbox:isClass(Car)</tt>
+
+<tt>tbox:isProperty(?p)</tt>
+
+<tt>tbox:isFunctional(?p)</tt>
+
+<tt>tbox:isDirectSubPropertyOf(?sp, ?p)</tt>
+
+The SWRLAPI has a subcomponent called the [SWRL BuiltIn Bridge XXX] that provides a mechanism to define Java implementations of SWRL built-ins. 
+
+=== How are OWL Class Descriptions Represented?  ===
+
+OWL class descriptions as represented by writing the OWL class description in parenthesis followed by a single individual argument. 
+
+For example, a rule that classifies an individuals as a parent if it is a member of a class with a <tt>hasChild</tt> property defined on it with a minimum cardinality is one can be written as follows: 
+
+<tt>(hasChild >= 1)(?x) -> Parent(?x)</tt> 
+
+''In the current release of the SWRLAPI, OWL class descriptions are not supported.'' 
+
+=== How are data range atom represented?  ===
+
+Data range atoms have two forms: (1) a datatype name followed by a variable or literal in parenthesis, and (2) a list of brackets-enclosed comma-separated literals followed by a variable or literal in parenthesis. 
+
+An example of the first form would be: 
+
+<tt>xsd:unsignedInt(?x)</tt>
+
+which asserts that variable <tt>x</tt> must be an unsigned integer. 
+
+Other examples are: 
+
+<tt>xsd:unsignedInt(234)</tt>
+
+<tt>xsd:string(?y)</tt>
+
+<tt>xsd:normalizedString("a string")</tt>
+
+An example of the second form of a data range atom is: 
+
+<tt>[3, 4, 5](?x)</tt>
+
+which asserts that variable <tt>x</tt> must be one of 3, 4, or 5. 
+
+Another example of this form would be: 
+
+<tt>["red", "green", "blue"](?x)</tt>
+
+which asserts that variable <tt>x</tt> must be one of the strings "red", "green" or "blue". 
+
