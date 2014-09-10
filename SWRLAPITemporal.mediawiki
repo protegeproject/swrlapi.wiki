@@ -7,7 +7,7 @@ More information about the valid-time temporal model can be found [https://githu
 
 Using this model, the SWRLAPI provides the following two main components for working with temporal information in OWL: 
 
-* '''SWRL Temporal Ontology''' The [http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl SWRL Temporal Ontology] defines a representation of this valid-time temporal model in OWL. Information about this ontology can be found [XXX?SWRLTemporalOntology here]. 
+* '''SWRL Temporal Ontology''' The [http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl SWRL Temporal Ontology] defines a representation of this valid-time temporal model in OWL. Information about this ontology can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalOntology here]. 
 
 * '''SWRL Temporal Built-ins''' The SWRL Temporal Ontology also defines a library of SWRL built-ins to perform temporal operations on information described using this ontology. The use of this library with this temporal ontology is described [XXX?SWRLTemporalBuiltIns here]. 
 
