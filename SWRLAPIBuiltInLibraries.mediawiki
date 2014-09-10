@@ -1,0 +1,18 @@
+A number of built-in libraries are provided by the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]. These include: 
+
+
+* '''Core SWRL Built-Ins Library''' Contains implementations for the core built-ins defined by the [http://www.w3.org/Submission/SWRL/ SWRL Submission]. It is documented [XXX?CoreSWRLBuiltIns here]. 
+
+
+* '''SQWRL Built-In Library''' Contains a set of built-ins that extend SWRL to SQWRL. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRL here]. 
+
+
+* '''Temporal Built-Ins Library''' Defines a set of built-ins that can be used to perform temporal operations. It is documented [XXX?SWRLTemporalBuiltIns here]. 
+
+
+* '''Mathematical Expressions Built-Ins Library''' Defines built-ins that can be used to evaluate complex mathematical expressions in SWRL rules. It is documented [XXX?SWRLTabMathematicalBuiltIns here]. 
+
+
+* '''Extensions Built-ins Library''' Defines some experimental built-ins that can be used to increase the expressivity of SWRL. It is documented [XXX?SWRLExtensionsBuiltIns here]. 
+
+New SWRL built-in libraries can be defined by developers using the [SWRL BuiltIn Bridge XXX]. 
