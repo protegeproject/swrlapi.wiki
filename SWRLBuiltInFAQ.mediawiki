@@ -16,7 +16,7 @@ Yes. SWRL supports the definition of user-defined built-ins and allows those bui
 
 === How are SWRL built-ins defined in the SWRLAPI?  ===
 
-The SWRLAPI has a subcomponent called the [XXX?SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
+The SWRLAPI has a subcomponent called the [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
 === Does the SWRLAPI include implementations for the Core SWRL built-ins?  ===
 
