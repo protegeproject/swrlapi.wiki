@@ -1,0 +1,342 @@
+The SWRL Built-in Bridge is a component of the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides mechanisms to define Java implementations of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins], to dynamically load these implementations, and to invoke them from a rule engine. 
+
+=== SWRL Built-Ins  ===
+
+SWRL provides a very powerful extension mechanism that allows user-defined methods to be used in rules. These methods are called [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ built-ins] and are predicates that accept one or more arguments. A number of core built-ins are defined in the [http://www.daml.org/2004/04/swrl/builtins.html SWRL Submission]. This core set includes basic mathematical operators and built-ins for string and date manipulations. 
+
+An example use of a core SWRL mathematical built-in called <tt>swrlb:greaterThanOrEqual</tt> to indicate that a person with an age of 18 or greater is an adult is: 
+
+<tt>
+Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThanOrEqual(?age, 18) &#8594; Adult(?p) 
+</tt>
+
+When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of 18 or greater as members of the class <tt>Adult</tt>. The <tt>swrlb</tt> qualifier before the built-in name indicates the alias of the namespace containing the built-in definition. In this case, it indicates that the built-in comes from the core SWRL built-in ontology. 
+
+Users can also define their own built-in libraries. Example libraries could include built-ins for currency conversion, and statistical, temporal or spatial operations. Again, these user-defined built-ins can be used directly in SWRL rules. 
+
+=== Defining Built-Ins in OWL  ===
+
+SWRL built-in are defined as individuals of the class <tt>swrl:Builtin</tt>, which is defined in the [http://swrl.stanford.edu/ontologies/swrl.owl SWRL Ontology]. A new built-in is described as an instance of this class with its name set to the name of the built-in. In general, a set of related built-ins are defined in a single OWL file. For example, a user-defined set of temporal built-ins could be defined in a file called <tt>MyTemporal.owl</tt>. A specific built-in, such as, say, <tt>before</tt>, would then be defined in this file as an individual named <tt>before</tt>, which would be an instance of the class <tt>Builtin</tt>. 
+
+To use these user-defined built-ins in SWRL rules, the OWL ontolgy containing their definitions must be imported. An imported built-in library is usually given a user-friendly alias. For example, the built-ins defined in <tt>MyTemporal.owl</tt> could be given the namespace <tt>http://mydomain.com/ontologies/MyTemporal.owl</tt> with the alias <tt>temporal</tt>, which can be used to qualify their use in SWRL rules. So, the <tt>before</tt> built-in in this library would then be referred to in a rule as <tt>temporal:before</tt>. 
+
+=== Defining Built-Ins in Java  ===
+
+The built-in bridge provides a mechanism for defining and dynamically loading built-in implementation written in Java. Users wishing to provide implementations for a library of built-in methods must first define a Java class that contains definitions for all the built-ins in the library. 
+
+The bridge is expecting this built-in implementation class to be called <tt>SWRLBuiltInLibraryImpl</tt>. This class must extend the abstract base class <tt>AbstractSWRLBuiltInLibrary</tt>. This base class expects its subclasses to define a zero argument constructor that passes a library name to its superclass constructor, and also to define the method <tt>reset</tt>. The reset method does not take any arguments. This method is called when the library is first loaded and each time an associated rule engine bridge is reset. If a library does not maintain any state, it can leave its <tt>reset</tt> body implementation empty. 
+
+The package name of the <tt>SWRLBuiltInLibraryImpl</tt> class should be the namespace qualifier of the built-in library appended to the Java package name <tt>org.swrlapi.builtins</tt>. For example, the core SWRL built-in <tt>swrlb:greaterThan</tt> should be defined as a method called <tt>greaterThan</tt> in the class <tt>SWRLBuiltInLibraryImpl</tt> which should be located in the Java package <tt>org.swrlapi.builtins.builtins.swrlb</tt>. 
+
+This implementation class could look something like the following: 
+
+ package org.swrlapi.builtins.swrlb;
+ 
+ import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
+ import org.swrlapi.builtins.exceptions.SWRLBuiltInException;
+
+  public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
+  {
+   public SWRLBuiltInLibraryImpl() { super("SWRLCoreBuiltIns"); }
+   public void reset() { ... }
+   ....
+   // Built-in method definitions here
+   ....
+  }
+
+Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> class should have a signature of the form: 
+
+<tt>
+public boolean ''builtInName''(List<BuiltInArgument> arguments) throws BuiltInException 
+</tt>
+
+The single arguments parameter is a list containing one or more <tt>SWRLBuiltInArgument</tt> objects. The most common types of arguments that can be passed to built-in methods are (1) <tt>SWRLIndividualBuiltInArgument</tt> objects, (2) <tt>SWRLLiteralValueBuiltInArgument</tt> objects, (3) <tt>SWRLClassBuiltInArgument</tt> objects, and (4) <tt>SWRLObjectPropertyBuiltInArgument</tt> objects, and (5) <tt>SWRLDataPropertyBuiltInArgument</tt> objects.
+
+<tt>SWRLIndividualBuiltInArgument</tt> objects contain the name of an OWL individual; <tt>SWRLLiteralValueBuiltInArgument</tt> objects contain OWL literals, such as integers or strings; and <tt>SWRLClassBuiltInArgument</tt>, <tt>SWRLObjectPropertyArgument</tt> and <tt>SWRLDataPropertyArgument</tt> objects contain OWL class and property names, respectively. 
+
+Each built-in class must declare the exception <tt>SWRLBuiltInException</tt>. This abstract class has concrete subclasses for the four possible exceptions that can be thrown by a built-in implementation: 
+
+# <tt>SWRLInvalidBuiltInArgumentNumberException</tt> - used to indicate that an incorrect number of arguments have been passed to the built-in. 
+
+# <tt>SWRLInvalidBuiltInArgumentException</tt> - used used to indicate that an argument of an incorrect type has been passed to the built-in. 
+
+# <tt>SWRLLiteralException</tt> - used to indicate that literal argument is invalid. 
+
+# <tt>SWRLBuiltInNotImplementedException</tt> - used to indicate that a built-in (or variants of it for a particular argument type) has not been implemented. 
+
+The SWRL built-in specification states that a built-in should evaluate to <tt>false</tt> if it is supplied with invalid arguments. So, strictly speaking, a built-in should not throw an exception if it is supplied with invalid arguments but should simply return <tt>false</tt>. However, debugging of rule bases could be difficult if this approach were adopted. Built-in implementors are free to not throw exceptions and adopt the more formally correct semantics by simply returning <tt>false</tt> on any error conditions. 
+
+Here is an example Java method defining a built-in called <tt>stringEqualIgnoreCase</tt> from the core SWRL built-in library: 
+
+ 
+ public boolean stringEqualIgnoreCase(List<BuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int argument1Number = 0, argument2Number = 1, numberOfArguments = 2;
+ 
+  checkNumberOfArgumentsEqualTo(numberOfArguments, arguments.size());
+ 
+  String argument1 = getArgumentAsAString(argument1Number, arguments);
+  String argument2 = getArgumentAsAString(argument2Number, arguments);
+ 
+  return argument1.equalsIgnoreCase(argument2);
+ }
+
+This method illustrates the use of a utility methods defined in <tt>AbstractSWRLBuiltInLibrary</tt> that can be used to process arguments and generate appropriate exceptions. This class is documented below.
+
+=== Loading a Built-in Implementation Class at Runtime  ===
+
+To allow the SWRLAPI to find a built-in implementation class at run time, it must first be placed in a JAR file, and then this JAR file must be places in the appication's class path. The bridge employs a lazy loading mechanism: When a built-in from a particular implementation class is invoked for the first time, the bridge loads the implementation class using Java's class loader. Any subsequent invocations of built-ins from the class will be routed directly to the loaded class. 
+
+=== Argument Processing in Built-ins  ===
+
+Built-in implementations can operate directly on the objects that are passed in their argument lists. However, the <tt>AbstractSWRLBuiltInLibrary</tt> class provided an array of methods to facilitate easier built-in argument processing. It includes methods for checking the number and types of arguments and for getting the values of arguments as basic Java types. It will also generate appropriate exceptions that will automatically identify the offending argument and the names of the invoking rules and built-in. For example, the <tt>checkNumberOfArgumentsEqualTo</tt> method will generate the exception <tt>InvalidBuiltInArgumentNumberException</tt> if the specified number of arguments are not passed it. 
+
+A group of methods named <tt>getArgumentAsA''Type''</tt> are provided to convert arguments to a basic Java types.  For example, the <tt>getArgumentAsALong</tt> method can be used to extract a long value from a supplied argument object and will throw an <tt>InvalidBuiltInArgumentException</tt> if the argument can not be converted to a long. These methods are permissive and try to perform all valid type conversions. So, for example, if a short in passed as an argument, the <tt>getArgumentAsALong</tt> method will return it as a long. The <tt>getArgumentAsAString</tt> built-in is the most general and will return a string for any argument type. If an invalid conversion is attempted a <tt>SWRLLiteralException</tt> is thrown. 
+
+A group of methods named <tt>checkThatArgumentIsA''Type''</tt> can be used to check that the supplied argument is exactly of the type specified and will throw exceptions if it is not.  Related methods that perform a check without throwing an exception are named <tt>isArgumentA''Type''</tt>. There is also a group a method named <tt>checkThatAllArgumentsAre''Type''s</tt> that can be used to determine if all arguments are of a particular type. 
+
+Three additional useful methods are <tt>getArgumentAsAClassName</tt>, <tt>getArgumentAsAPropertyName</tt> and <tt>getArgumentAsAnIndivdualName</tt>, which can be used to process OWL class, property, and individual arguments. These methods also have associated check methods. 
+
+=== Assigning Values to Built-In Arguments  ===
+
+Built-ins can also assign (or bind) values to arguments but only if those arguments are unbound. For example, the SWRL atom <tt>swrlb:add(?x, 2, 3)</tt> uses the core SWRL built-in <tt>add</tt> method to add two integer literals. When this built-in is invoked by a rule engine and <tt>?x</tt> is unbound, the rule engine is expecting that the built-in will assign a value to <tt>?x</tt>. The bridge indicates to built-ins that an argument is unbound and that they are expected to assign a value to it by passing <tt>null</tt> as that argument value. 
+
+The built-in method is responsible for assigning values to unbound argument. It should construct an object of the appropriate type with the bound value and set the appropriate bound argument position in its argument list. The assigned value will be passed back to the bridge and ultimately sent back to the rule engine. The four main types of objects that can be returned from a built-in are <tt>SWRLClassBuiltInArgument</tt>, <tt>SWRLObjectPropertyBuiltInArgument</tt>, <tt>SWRLDataPropertyBuiltInArgument</tt>, <tt>SWRLIndividualBuiltInArgument</tt>, and <tt>SWRLLiteralBuiltInArgument</tt>, all of which are subinterfaces of <tt>SWRLBuiltInArgument</tt>. These classes have factory methods defined in the<tt>AbstractSWRLBuiltInLibrary</tt> class. 
+
+Of course, not all built-ins will assign values to parameters or may only assign values to some of their arguments. If a built-in is incorrectly passed an unbound argument when it is not expecting any or is passed an unbound argument in an unexpected position it should throw an <tt>InvalidBuiltInArgumentException</tt>. Also, assignments to bound built-in arguments are ignored and do not change any corresponding value in the ontology. 
+
+Here is an example showing an implementation of the <tt>stringConcat</tt> method in the core SWRL built-in library. In this implementation the method deals with assignment of unbound first arguments only and will throw an exception if unbound arguments are passed in any other positions. 
+
+ 
+ public boolean stringConcat(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int resultArgumentNumber = 0, minimumNumberOfArguments = 2;
+  String operationResult = "";
+  boolean result;
+ 
+  checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
+  checkForUnboundNonFirstArguments(arguments);
+ 
+  // Exception thrown by getArgumentAsAString if argument is not a string.
+  for (int argumentNumber = 1; argumentNumber < arguments.size(); argumentNumber++) {
+   operationResult = operationResult.concat(getArgumentAsAString(argumentNumber, arguments));
+  }
+ 
+  if (isUnboundArgument(resultArgumentNumber, arguments)) {
+   // Bind the result to the first parameter.
+   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
+   result = true;
+  } else {
+   String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
+   result = argument1.equals(operationResult);
+  }
+  return result;
+ }
+
+A built-in method that successfully assigns a value to an argument should return <tt>true</tt>. If a method returns <tt>true</tt> yet has not assigned all unbound arguments passed to it the built-in bridge will generate an exception. If the method returns <tt>false</tt> no assignments are expected; any assignments it may have performed will effectively be ignored. 
+
+There is no type information for unbound arguments so attempts to use the accessor methods to retrieve an unbound argument as a particular type or to check that it is of that type  will cause an <tt>SWRLInvalidBuiltInArgumentException</tt> to be generated. 
+
+Unbound arguments can potentially occur in any positions. For example, the SWRL atom <tt>swrlb:add(7, ?x, 1, 3)</tt> is satisfiable if the value 3 is bound to the variable <tt>x</tt>. An implementation of the <tt>add</tt> built-in can decide to assign a value to  this argument if invoked. However, supporting arbitrary position argument binding for built-ins may prove cumbersome and implementors may decide to restrict unbound arguments positioning. 
+
+=== Assigning Multiple Values to Built-In Arguments  ===
+
+Unbound arguments may have more than one valid binding that satisfies the built-in. For example, the built-in invocation <tt>swrlb:abs(7, ?x)</tt> could be satisfied by both 7 and -7 as bindings for the variable <tt>x</tt>. A class called <tt>SWRLMultiBuiltInArgument</tt> is provided to return arguments in this multiple-value situation. A multi-argument holds a list of <tt>SWRLBuiltInArgument</tt> objects. Arguments can be added to a multi-argument using the <tt>addArgument</tt> call. 
+
+The following is an example of an integer implementation of the <tt>swrlb:abs</tt> built-in that returns a multi-argument. 
+
+ 
+ public boolean abs(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int argument1Number = 0, argument2Number = 1, numberOfArguments = 2;
+  boolean result, isFirstArgumentUnbound, isSecondArgumentUnbound;
+  int firstArgument, secondArgument;
+ 
+  checkNumberOfArgumentsEqualTo(numberOfArguments, arguments.size());
+  isFirstArgumentUnbound = isUnboundArgument(argument1Number, arguments);
+  isSecondArgumentUnbound = isUnboundArgument(argument2Number, arguments);
+ 
+  if (!isFirstArgumentUnbound && isSecondArgumentUnbound) {
+   MultiArgument multiArgument = createMultiArgument();
+ 
+   firstArgument = getArgumentAsAnInteger(argument1Number, arguments);
+ 
+   multiArgument.addArgument(createDataValueArgument(firstArgument));
+   multiArgument.addArgument(createDataValueArgument(-firstArgument));
+
+   arguments.get(argument2Number).setResult(multiArgument);
+ 
+   result = !multiArgument.hasNoArguments();
+  } else ... // Deal with other cases
+ 
+  return result;
+ }
+ 
+An exception will be thrown if an empty multi-argument is passed back from  a built-in that returns <tt>true</tt>. 
+
+Some combinations of unbound arguments may have an infinite number of possible bindings. For example, in the built-in invocation <tt>swrlb:add(15, 4, 5, ?x, ?y)</tt> with <tt>x</tt> and <tt>y</tt> unbound, there are an infinite number of bindings pairs that will satisfy this predicate (e.g., (1, 5), (0, 6), (-1, 7)). A built-in can signal its detection of this situation by throwing the <tt>SWRLInfiniteBindingBuiltInException</tt>. 
+
+Some built-in implementation should not allow any unbound arguments because these infinite binding possibilities occur in all or most unbound argument cases. For example, the built-in  <tt>swrlb:greaterThan</tt> has an infinite number of possible bindings for any unbound argument. Supporting binding in this built-in would make little sense. 
+
+=== Standardized Processing of Unbound Arguments  ===
+
+Many built-in repeat the same pattern when processing potentially unbound arguments.
+They must first check if the relevant argument is unbound and if it is they will process the other bound arguments to calculate a result for that argument and then assign it.
+If the argument is bound, the built-in will process the other bound arguments and test the result for equality with the bound relevant argument. 
+
+For example, here is a built-in that takes two arguments, converts the second to a lower case, and (1) if the first argument is unbound, binds the result to the first argument, and returns <tt>true</tt>, or (2) if the first argument is bound, determines if the second argument is equal to this argument, and returns <tt>true</tt> if it is, and <tt>false</tt> otherwise. 
+
+ 
+ public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
+  String operationResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
+ 
+  if (isUnboundArgument(resultArgumentNumber, arguments)) {
+   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
+   return true;
+  } else {
+   String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
+   return argument1.equals(operationResult);
+  }
+ }
+
+The <tt>AbstractSWRLBuiltInLibrary</tt> provides a set of convenience methods to handle this pattern.
+These methods are named <tt>processResultArgument</tt> and take a variety of result argument types.
+Each method takes three arguments.
+
+The first the the argument list passed to the built-in, the second is the number of the result argument, and the final argument is a result argument of a particular type. Standard types such as strings, integers, floats, and so on are supported. These methods examine the result argument and (1) bind it to the result argument if it is unbound, or (2) if it is bound, compare its value to the passed result value. 
+
+Here, for example, is the above <tt>toLowerCase</tt> built-in implemented using the string result variant of these methods: 
+
+ 
+ public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
+  String operationResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
+ 
+  return processResultArgument(arguments, resultArgumentNumber, operationResult);
+ }
+
+=== Accessing the Names of Argument Variables in Built-Ins  ===
+
+Some built-ins may wish to be able to access the names of variables passed as arguments. An example invocation of a built-in of this type could look something like <tt>eval(?r, "x + y", ?x, ?y)</tt>, where the built-in takes the values of variables <tt>x</tt> and <tt>y</tt>, inserts them into the mathematical formula, and then binds the result the the variable <tt>r</tt>. In this case the built-in implementation must be able to retrieve both the name and value of these variable arguments. The <tt>SWRLBuiltInArgument</tt> class has a method called <tt>isVariable</tt> to determine if an argument corresponds to a variable value; if it does, a method called <tt>getVariableName</tt> can be used to retrieve the variable name. 
+
+The following example shows an implementation of a built-in that uses this mechanism. It returns <tt>true</tt> if the first argument is equal to the mathematical expression specified in the second argument, which may use the values and variable names
+specified by the optional subsequent arguments. If the first argument is unbound, it binds it to the result of the expression. It uses the [https://sourceforge.net/projects/jep/ Java Math Expression Parser library] to perform the calculation. 
+
+ 
+ public boolean eval(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int resultArgumentNumber = 0, expressionArgumentNumber = 1, minumumNumberOfArguments = 2;
+  String expression;
+  double operationResult;
+  boolean result;
+ 
+  checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
+ 
+  expression = getArgumentAsAString(expressionArgumentNumber, arguments); // Get the expression
+ 
+  if (arguments.size() > minumumNumberOfArguments) { // We have variable arguments
+   List<SWRLBuiltInArgument> variableArguments = arguments.subList(minumumNumberOfArguments, arguments.size());
+ 
+   checkForUnboundArguments(variableArguments, "unexpected unbound expression argument");
+   checkForNonVariableArguments(variableArguments, "unexpected non variable argument");
+ 
+   for (SWRLBuiltInArgument argument : variableArguments) { // Find the variable name and value of each argument
+    String variableName = argument.getVariableName(); // We will have already checked that they are all variables
+    double variableValue = getArgumentAsADouble(argument);
+    getJEP().addVariable(variableName, variableValue);
+   }
+  }
+ 
+  // Perform the computation
+ 
+  getJEP().parseExpression(expression);
+  if (getJEP().hasError()) 
+   throw new SWRLBuiltInException("exception parsing expression '" + expression + "': " + getJEP().getErrorInfo());
+  operationResult = getJEP().getValue();
+  if (getJEP().hasError()) 
+   throw new SWRLBuiltInException("exception parsing expression '" + expression + "': " + getJEP().getErrorInfo());
+ 
+  // Evaluate the result and assign result to first argument if necessary
+ 
+   if (isUnboundArgument(resultArgumentNumber, arguments)) {
+    arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
+    result = true;
+   } else {
+   result = operationResult == getArgumentAsADouble(resultArgumentNumber, arguments);
+  }
+ 
+  return result;
+ }
+
+=== Exception Handling in Built-Ins  ===
+
+Java runtime exceptions thrown by a built-in are automatically caught and rethrown by the built-in bridge. In addition to providing the offending exception type information and explanatory text, the rethrown exception will automatically identify the name of the built-in that generated the exception and the containing rule name. 
+
+As shown above, most exceptions relating to built-in arguments are generated automatically when using the argument processing methods in the <tt>AbstractSWRLBuiltInLibrary</tt> class. However, if the implementor wishes to supply method-specific text for exceptions relating to an individual argument, they should throw the <tt>SWRLInvalidBuiltInArgumentException</tt> exception and supply it with that text. 
+
+The <tt>SWRLBuiltInException</tt> class can be used for any other exceptions thrown by a method's implementor. 
+
+The following built-in shows the use of the implementor-thrown exceptions <tt>SWRLBuiltInMethodException</tt> and <tt>SWRLInvalidBuiltInArgumentException</tt>.
+The method is expecting a single string argument containing the name of a car and determines if it is manufactured in Japan. 
+
+ 
+ public boolean isJapaneseCar(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ {
+  final int carArgumentNumber = 0, numberOfArguments = 1;
+  CarServer server = new CarServer();
+  String carName;
+  boolean result;
+ 
+  checkNumberOfArgumentsEqualTo(numberOfArguments, arguments.size());
+ 
+  // Will throw InvalidBuiltInArgumentException if argument is unbound or is not a string.
+  carName = getArgumentAsAString(carArgumentNumber, arguments);
+ 
+  try {
+   server.connect();
+  } catch (CarServerException e) {
+  // Example of implementor-thrown SWRLBuiltInException
+  throw new SWRLBuiltInException("Error connecting to car server: " + e.getMessage());
+ }
+ 
+ // Example of implementor-thrown InvalidBuiltInArgumentException
+ if (!server.isValidCarModel(carName))
+  throw new InvalidBuiltInArgumentException(carArgumentNumber, "Car name " + carName + " is invalid.");
+ 
+  result = server.isCarOrigin(carName, "Japan");
+ 
+  server.disconnect();
+  
+  return result;
+ }
+
+=== Accessing the Ontology associated with the invoking Bridge from Built-in Methods  ===
+
+An method called <tt>getInvokingBridge</tt> is provided by the base <tt>SWRLBuiltInLibrary</tt> class, which is subclassed by all built-in libraries. This bridge has a method called <tt>getOWLDataFactory</tt> that can be used to retrieve an OWL data factory associated with the bridge. 
+
+=== Invoking a Built-in Method from a Rule Engine  ===
+
+A built-in method can be invoked by a rule engine through the <tt>SWRLRuleEngineBridge</tt> class. This class has a method called <tt>invokeSWRLBuiltIn</tt> that takes the name of a built-in and a list of <tt>SWRLBuiltInArgument</tt> objects for that built-in. It returns a boolean value that holds the result of the built-in invocation. The built-name passed to the invoke method must be of the form <tt><builtInLibraryAlias>:<builtInName></tt>. For example, the add method in the core SWRL built-in library would be referred to as <tt>swrlb:add</tt>. 
+
+The invoke method itself can directly throw three possible exceptions: (1) <tt>SWRLInvalidBuiltInNameException</tt>, which is used to indicate that a supplied built-in name is not a valid name for a SWRL built-in, i.e., no OWL individual of class <tt>BuiltIn</tt> with the name of the built-in exists in the OWL model supplied to the bridge; (2) <tt>SWRLUnresolvedBuiltInException</tt>, which indicates that no Java implementation method for the built-in could be found in any of the dynamically loaded built-in libraries; and (3) <tt>SWRLInvalidBuiltInLibraryImplementationClass</tt>, which indicates that the Java implementation class found for the built-in did not correctly implement the interface <tt>SWRLBuiltInLibrary</tt>. 
+
+If a correct implementation is found for the supplied built-in, it is invoked and is supplied with the argument list passed to the invoke method. As discussed above, a built-in implementation can throws four possible exceptions (which are also subclasses of the <tt>SWRLBuiltInException</tt> class). If an exception is throw, it is passed directly back to the caller. If the method executes successfully, its (boolean) return value is passed back from the invoke method. 
+
+It is worth noting that there may be considerable overhead to invoking built-in implementations from inside a rule engine. In addition to marshalling and demarshalling built-in arguments, the process of invoking external methods from inside a rule engine during rule evaluation can dramatically slow its execution. This overhead may not be large if the rule engine is Java-based, but for non Java-based engines it may be significant. In general, if a particular built-in is expected to be used a lot, native rule engine implementations of them should be developed. 
+
+=== Sharing Built-in Libraries  ===
+
+Multiple bridges can share the same library within a single process. Hence, a built-in implementation should not assume that all calls are coming from the same bridge. The bridge does ensure that only one thread is executing a built-in in a particular library at any time. Multiple invocations can take place in different libraries simultaneously, however. 
+
+The base <tt>SWRLBuiltInLibrary</tt> class provides the  method <tt>getInvokingBridge</tt> that can be used to determine the invoking bridge. It also provides the methods <tt>getInvokingRuleName</tt> and <tt>getInvokingBuiltInIndex</tt>, which provide the name of the invoking rule and a unique-pre-rule index of the invoking built-in. 
+
+The bridge also guarantees that the library <tt>reset</tt> method is not called when a built-in is being executed in that library. The <tt>getInvokingBridge</tt> method can be called within the reset method to determine which bridge invoked it. If a library maintains per-bridge state, it can use this method to partition that state appropriately so that a reset from a single bridge does not affect all bridges. 
+
+=== Built-In Invocation during Rule Processing  ===
+
+During rule evaluation there is no absolute guarantee that antecedent built-ins are invoked only once for each unique argument pattern, though SWRL implementations should attempt to ensure that this is the case. In some cases, an antecedent built-in may be invoked multiple times with identical arguments. This repeated invocation may create inefficiencies: if a built-in performs a time-consuming calculation, it may repeat those calculations unnecessarily. The method <tt>createInvocationPattern</tt> in the <tt>AbstractSWRLBuiltInLibrary</tt> class can be used to help keep track of such invocations. This method uses the information returned by the <tt>SWRLBuiltInLibrary</tt> calls <tt>getInvokingBridge</tt>, <tt>getInvokingRuleName</tt> and <tt>getInvokingBuiltInIndex</tt> in addition to the arguments passed to the built-in to generate a unique string for every built-in invocation. These strings can be stored by the associated library and used to keep track of repeated invocations. 
+
+This problem does not arise with consequent built-ins where invocation is controlled by rule firing. 
