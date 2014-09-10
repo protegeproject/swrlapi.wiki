@@ -1,0 +1,53 @@
+The [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInLibrary SWRL Temporal Built-In Library] is one of the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI's built-in libraries]. It defines a set of built-ins that can be used in SWRL rules to perform temporal operations. This library supports both basic and advanced modes for working with temporal information. This document describes the use these temporal built-ins in the advanced mode. Details of the basic mode can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInsBasic here]. 
+
+= Advanced Mode  =
+
+In this mode the temporal built-ins in this library work with temporal information specified by a valid-time temporal model. It operates on temporal information encoded using this model and determines if this information satisfies the relevant temporal predicate at a particular granularity. Details of this temporal model can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalOntology here]. 
+
+The following built-ins are defined in this library: 
+
+=== '''duration'''  ===
+
+A predicate that is satisfied if the first duration argument is equal to the difference between two timestamps at the granularity specified by the final argument. The timestamps are specified as either a mixture of two <tt>temporal:ValidInstant</tt> or XML Schema <tt>dateTime</tt> arguments or as a single <tt>temporal:ValidPeriod</tt> argument. If the duration argument is unbound, it is assigned to the time difference between the two timestamps at the granularity specified by the final argument. A granularity argument is required for this built-in. 
+
+=== '''durationLessThan''',  '''durationEqualTo''', '''durationGreaterThan'''  ===
+
+This predicate is satisfied if the the first duration argument is less than, equal to, or greater than the difference between two timestamps at the granularity specified by the final argument. The timestamps are specified as either a mixture of two <tt>temporal:ValidInstant</tt> or XML Schema <tt>dateTime</tt> arguments or as a single <tt>temopral:ValidPeriod</tt> argument. All arguments must be bound and a granularity argument is required for this built-in. 
+
+=== '''equals''',  '''before''', '''after''', '''meets''', '''metBy''', '''overlaps''', '''overlappedBy''', '''contains''', '''during''', '''starts''', '''startedBy''', '''finishes''', '''finishedBy'''  ===
+
+These built-ins implement the standard [http://portal.acm.org/citation.cfm?id=358434&dl=ACM&coll=portal Allen temporal operators]. They take two or three arguments. The first two arguments representing either instants or intervals and apply the relevant temporal operation to those arguments. A final optional argument specifies the granularity of the operation. If no granularity is specified, either the finest granularity of any instant or period argument is used, or, if there are no instants or periods arguments, the finest granularity supported by the library (i.e., milliseconds) is used. 
+
+=== '''notEquals''',  '''notBefore''', '''notAfter''', '''notMeets''', '''notMetBy''', '''notOverlaps''', '''notOverlappedBy''', '''notContains''', '''notDuring''', '''notStarts''', '''notStartedBy''', '''notFinishes''', '''notFinishedBy'''  ===
+
+These built-ins simply implement the inverse of the standard Allen operators. 
+
+=== '''notDurationLessThan''',  '''notDurationEqualTo''', '''notDurationGreaterThan'''  ===
+
+These built-ins simply implement the inverse of their namesake duration operators. 
+
+=== '''add'''  ===
+
+This built-in returns true if the first timestamp argument is equal to the second timestamps argument plus the third count argument at the granularity specified by the fourth argument. The timestamps are specified as either a <tt>temporal:ValidInstant</tt> or XML Schema <tt>dateTime</tt> arguments. If the first argument is unbound, it is assigned the result of the addition. A granularity argument is required for this built-in. E.g., <tt>temporal:add(?t, "1999-11-01T10:00", 4, temporal:Years)</tt>. A negative count argument can be used to perform subtraction. 
+
+In addition to operating on interval-based arguments, XML Schema <tt>date</tt> and <tt>dateTime</tt> arguments can also be intermixed in some built-ins. 
+
+=== Examples  ===
+
+Assume we have two <tt>temporal:ValidInstant</tt> individuals named <tt>i1</tt>, and <tt>i2</tt>. The instants have time values <tt>2003-12-01T12:00:00.000</tt> and <tt>2003-12-22T02:00:00.000</tt> and both are accurate to a granularity of days. Assume also that we have three <tt>temopral:ValidPeriod</tt> individuals <tt>p1</tt>, <tt>p2</tt>, and <tt>p3</tt>. The periods represent intervals <tt>(2001-12-22T000:00:00.000</tt>, <tt>2003-12-25T00:00:00.000)</tt>, <tt>(2001-12-26T02:00:00.000</tt>, <tt>2001-12-26T04:00:00.000)</tt>, and <tt>(2003-12-01T12:00:23.000</tt>, <tt>2004-02-00T02:01:00.000)</tt>, with a recorded granularity of days, hours, and seconds, respectively. 
+
+The following are some example uses of the built-ins defined in this library, all of which evaluate to <tt>true</tt>. 
+
+<tt>temporal:duration(2, p1, temporal:Years)</tt>
+
+<tt>temporal:before(i1, i2)</tt>
+
+<tt>temporal:equal(i1, i2, temporal:Months)</tt>
+
+<tt>temporal:meets(p1, p2, temporal:Days)</tt>
+
+<tt>temporal:before(i1, p3)</tt>
+
+<tt>temporal:before(i1, "2005-12-12")</tt>
+
+<tt>temporal:contains(p1, p2, temporal:Days)</tt>
