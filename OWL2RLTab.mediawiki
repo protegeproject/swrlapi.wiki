@@ -29,7 +29,7 @@ These rules are divided into seven tables (numbered 3 to 9) in the specification
 
 === Controlling OWL 2 RL Rules via the Graphical Interface  ===
 
-The SWRLTAPI provides a graphical interface that allow control of these reasoners. This interface is accessible in the the [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab SWRL Drools Tab], and the [SQWRLQueryTab XXX].
+The SWRLTAPI provides a graphical interface that allow control of these reasoners. This interface is accessible in the the [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab SWRL Drools Tab], and the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab].
 
 Each provides a subtab that allows control of the OWL 2 RL inference process by allowing the selective enabling and disabling of the rules or tables of rules.
 This interface also provides a control tab to indicate if rule tables are active or inactive.
@@ -43,23 +43,19 @@ Table 3 is omitted because it contains unnamed low-level list processing that ca
 These subtabs list these rule names,
 indicate their support status, and allow supported rules to be enabled or disabled. A check next to each rule indicates whether that rule is enabled or disabled. Greyed-out rules are either permanently enabled or currently unsupported and cannot be toggled. 
 
-
 === Controlling OWL 2 RL Rules via the API  ===
 
-Control of OWL 2 RL rules is also provided at the Java API level via the [XXX SWRL Rule Engine API] and the [XXX SQWRL Query Engine API]. 
+Control of OWL 2 RL rules is also provided at the Java API level via the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API] and the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API]. 
 
 Each provides the method <tt>getOWL2RLController</tt>, which returns a controller. This controller provides an API for switching on and off rules or tables of OWL 2 RL rules. 
 
-<tt>
-TODO
-SWRLRuleEngine ruleEngine = P3SWRLRuleEngineFactory.create(owlModel);
-OWL2RLController controller = ruleEngine.getOWL2RLController();
-
-controller.enableTables(OWL2RLNames.Table.Table4);
-controller.enableRules(OWL2RLNames.Rule.PRP_AP);
  
-</tt>
-
+ SWRLRuleEngine ruleEngine = P3SWRLRuleEngineFactory.create(owlModel);
+ OWL2RLController controller = ruleEngine.getOWL2RLController();
+ 
+ controller.enableTables(OWL2RLNames.Table.Table4);
+ controller.enableRules(OWL2RLNames.Rule.PRP_AP);
+ 
 The method <tt>reset</tt> must be called on the rule engine after these settings are changed so that the rule engine reflects the updates. 
 
 === Saving the OWL 2 RL Rule Selections  ===
