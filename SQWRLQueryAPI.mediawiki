@@ -6,21 +6,20 @@ SQWRL queries effectively return a two dimensional table containing the results 
 
 If this query generates a result it will return a table with two columns and a row for each name/salary pair matched by the query. 
 
-The loaded OWL ontology is not modified when queries are executed using this API. 
+The active OWL ontology is not modified when queries are executed using this API. 
 
 == Creating a SQWRL Query Engine  ==
 
 We can run create a SQWRL query engine and run SQWRL queries on an ontology using the  <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SQWRLQueryEngineFactory</tt> class. 
 
- OWLModel owlModel = ... // Create using normal Protege-OWL mechanisms
- SQWRLQueryEngine queryEngine = P3SQWRLQueryEngineFactory.create(owlModel);
+ SQWRLQueryEngine queryEngine = SWRLAPIFactory.create(owlModel);
 
 == Creating and Running SQWRL Queries  ==
 
 A named query can be generated using the query engine's <tt>createSQWRLQuery</tt> method. 
 
 <tt>
-queryEngine.createSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
+queryEngine.createSQWRLQuery("Query-2", "Person(?p) -> sqwrl:select(?p)");
 </tt>
 
 Once created, the query can be referred to by name and executed using the <tt>runSQWRLQuery</tt> method: 
@@ -43,29 +42,29 @@ Note that when a query is executed, the enabled SWRL rules in the ontology are a
 
 The interface <tt>SQWRLResult</tt> defines methods for processing query results. As mentioned, results for a particular query can be retrieved from the query engine by using the method <tt>getSQWRLResult</tt> on a query engine. 
 
-A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are four main types of values that can be returned by a SQWRL query: (1) a <tt>SQWRLLiteralValue</tt>, representing values of OWL data properties; (2) an <tt>IndividualValue</tt>, <tt>PropertyValue</tt>, representing OWL properties. 
+A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are sever types of values that can be returned by a SQWRL query: (1) a <tt>SQWRLLiteralValue</tt>, representing values of OWL data properties; (2) an\ <tt>SQWRLClassResultValue</tt>, a <tt>SQWRLIndividualResultValue</tt>, <tt>SQWRLObjectPropertyResultValue</tt>, a <tt>SQWRLDataPropertyResultValue</tt>, and a <tt>SQWRLAnnotationPropertyResultValue</tt>.
 
-Rows in a <tt>SQWRLResult</tt> object can be iterated through using the <tt>hasNext</tt> and <tt>next</tt> methods. The contents of each column in a row can then be retrieved using appropriate accessor method for  each result type. The methods for the four main types are: <tt>getLiteralValue</tt>, <tt>getObjectValue</tt>, <tt>getClassValue</tt>, and <tt>getPropertyValue</tt>. Either column names or indexes can be supplied to these methods. Associated method that can be used to determine the types of elements are also provided by the <tt>Result</tt> interface. 
+Rows in a <tt>SQWRLResult</tt> object can be iterated through using the <tt>next</tt> method. The contents of each column in a row can then be retrieved using appropriate accessor method for  each result type. The methods  are: <tt>getLiteral</tt>, <tt>getClassValue</tt>, <tt>getObjectPropertyValue</tt>, <tt>getDataPropertyValue</tt>, and <tt>getAnnotationPropertyValue</tt>. Either column names or indexes can be supplied to these methods. Associated methods that can be used to determine the types of elements are also provided by the <tt>SQWRLResult</tt> interface. 
 
 For example, to process the results of the previous query, we can write: 
 
- while (result.hasNext()) {
-  SQWRLLiteralValue nameValue = result.getLiteralValue("?name");
-  SQWRLLiteralValue salaryValue = result.getLiteralValue("?salary");
+ while (hasNext()) {
+  SQWRLLiteralResultValue nameValue = result.getLiteral("name");
+  SQWRLLiteralResultValue salaryValue = result.getLiteral("salary");
   System.out.println("Name: " + nameValue.getString());
   System.out.println("Salary: " + salaryValue.getInt());
   result.next();
  }
 
-If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>OWLLiteralException</tt>, which is a sub exception of <tt>SQWRLException</tt>. So, for example, the previous query processing code can safely be shortened to 
+If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>SQWRLLiteralException</tt>, which is a sub exception of <tt>SQWRLException</tt>. So, for example, the previous query processing code can safely be shortened to 
 
- while (result.hasNext()) {
-  System.out.println("Name: " + result.getLiteralValue("?name").getString());
-  System.out.println("Salary: " + result.getLiteralValue("?salary").getInt()); 
+ while (result.next()) {
+  System.out.println("Name: " + result.getLiteral("name").getString());
+  System.out.println("Salary: " + result.getLiteral("salary").getInt()); 
   result.next();
  }
 
-A <tt>OWLLiteralException</tt> will be thrown if an invalid conversion is attempted during result process. 
+A <tt>SQWRLLiteralException</tt> will be thrown if an invalid conversion is attempted during result process. 
 
 == Processing Result Columns  ==
 
@@ -82,15 +81,13 @@ The code to access these columns can then be rewritten as:
 
 So, a complete example to create a query and execute it using a SQWRL query engine can be written as follows: 
 
- OWLModel owlModel = ... // Create using normal Protege-OWL mechanisms.
- SQWRLQueryEngine queryEngine = P3SWRLQueryEngineFactory.create(owlModel);
- Result result = queryEngine.runSQWRLQuery("Query-1", Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) -> sqwrl:select(?name, ?salary)");
+ SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
+ SQWRLResult result = queryEngine.runSQWRLQuery("Query-1", Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) -> sqwrl:select(?name, ?salary)");
  
- while (result.hasNext()) {
-  System.out.println("Name: " + result.getLiteralValue("?name").getString());
-  System.out.println("Salary: " + result.getLiteralValue("?salary").getInt());
-  result.next();
-  }
+ while (result.next()) {
+  System.out.println("Name: " + result.getLiteral("name").getString());
+  System.out.println("Salary: " + result.getLiteral("salary").getInt());
+ }
 
 A <tt>reset</tt> method is provided by the <tt>SQWRLResult</tt> class that can be called if the user wishes to process a result more than once. 
 
