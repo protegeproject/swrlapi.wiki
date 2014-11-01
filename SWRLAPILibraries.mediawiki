@@ -1,6 +1,6 @@
 The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collection of Java APIs. These APIs can be used by developers who wish to work with SWRL rules in their applications. 
 
-They include: 
+The APIs include: 
 
 * '''SWRL Rule Engine API''' SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL RuleEngine API].
 
