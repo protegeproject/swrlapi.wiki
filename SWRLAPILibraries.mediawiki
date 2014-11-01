@@ -2,9 +2,9 @@ The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collecti
 
 They include: 
 
-* '''SWRL Rule Engine API''' SWRL rule engines can be managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL RuleEngine API]. This API provides mechanisms to create programmatically SWRL rule engines and to interact with them. 
+* '''SWRL Rule Engine API''' SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL RuleEngine API].
 
-* '''SQWRL Query API''' This API provides a JDBC-like Java interface to retrieve the result of SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
+* '''SQWRL Query API''' This API provides a JDBC-like Java interface to execute SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
 
 * '''SWRL Built-in Bridge''' [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge API] provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
