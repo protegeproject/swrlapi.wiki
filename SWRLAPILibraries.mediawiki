@@ -2,7 +2,7 @@ The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collecti
 
 The APIs include: 
 
-* '''SWRL Rule Engine API''' SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL RuleEngine API].
+* '''SWRL Rule Engine API''' SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API].
 
 * '''SQWRL Query API''' This API provides a JDBC-like Java interface to execute SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
 
