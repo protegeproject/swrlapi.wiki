@@ -1,4 +1,4 @@
-The SQWRL Query API is a subsystem of [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides a JDBC-like Java interface to retrieve the result of [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] queries.  
+The SQWRL Query API is a subsystem of [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides a JDBC-like Java interface to execute [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] queries and to process the results of SQWRL queries.  
 
 SQWRL queries effectively return a two dimensional table containing the results of the query. Say, for example, we have an OWL ontology containing a class <tt>Person</tt> with associated properties <tt>hasName</tt> and <tt>hasSalary</tt> and also a SQWRL query named "Query-1" that uses this information to query the names and salaries for all persons in an ontology: 
 
