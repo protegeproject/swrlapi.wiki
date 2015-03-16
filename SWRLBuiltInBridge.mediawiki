@@ -69,7 +69,8 @@ The SWRL built-in specification states that a built-in should evaluate to <tt>fa
 Here is an example Java method defining a built-in called <tt>stringEqualIgnoreCase</tt> from the core SWRL built-in library: 
 
  
- public boolean stringEqualIgnoreCase(List<BuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean stringEqualIgnoreCase(List<BuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int argument1Number = 0, argument2Number = 1, numberOfArguments = 2;
  
@@ -108,7 +109,8 @@ Of course, not all built-ins will assign values to parameters or may only assign
 Here is an example showing an implementation of the <tt>stringConcat</tt> method in the core SWRL built-in library. In this implementation the method deals with assignment of unbound first arguments only and will throw an exception if unbound arguments are passed in any other positions. 
 
  
- public boolean stringConcat(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean stringConcat(List<SWRLBuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, minimumNumberOfArguments = 2;
   String operationResult = "";
@@ -146,7 +148,8 @@ Unbound arguments may have more than one valid binding that satisfies the built-
 The following is an example of an integer implementation of the <tt>swrlb:abs</tt> built-in that returns a multi-argument. 
 
  
- public boolean abs(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean abs(List<SWRLBuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int argument1Number = 0, argument2Number = 1, numberOfArguments = 2;
   boolean result, isFirstArgumentUnbound, isSecondArgumentUnbound;
@@ -187,7 +190,8 @@ If the argument is bound, the built-in will process the other bound arguments an
 For example, here is a built-in that takes two arguments, converts the second to a lower case, and (1) if the first argument is unbound, binds the result to the first argument, and returns <tt>true</tt>, or (2) if the first argument is bound, determines if the second argument is equal to this argument, and returns <tt>true</tt> if it is, and <tt>false</tt> otherwise. 
 
  
- public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
   String operationResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
@@ -210,7 +214,8 @@ The first the the argument list passed to the built-in, the second is the number
 Here, for example, is the above <tt>toLowerCase</tt> built-in implemented using the string result variant of these methods: 
 
  
- public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
   String operationResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
@@ -226,7 +231,8 @@ The following example shows an implementation of a built-in that uses this mecha
 specified by the optional subsequent arguments. If the first argument is unbound, it binds it to the result of the expression. It uses the [https://sourceforge.net/projects/jep/ Java Math Expression Parser library] to perform the calculation. 
 
  
- public boolean eval(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean eval(List<SWRLBuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, expressionArgumentNumber = 1, minumumNumberOfArguments = 2;
   String expression;
@@ -283,7 +289,8 @@ The following built-in shows the use of the implementor-thrown exceptions <tt>SW
 The method is expecting a single string argument containing the name of a car and determines if it is manufactured in Japan. 
 
  
- public boolean isJapaneseCar(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
+ public boolean isJapaneseCar(List<SWRLBuiltInArgument> arguments) 
+   throws SWRLBuiltInException
  {
   final int carArgumentNumber = 0, numberOfArguments = 1;
   CarServer server = new CarServer();
