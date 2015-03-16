@@ -114,7 +114,6 @@ Here is an example showing an implementation of the <tt>stringConcat</tt> method
  {
   final int resultArgumentNumber = 0, minimumNumberOfArguments = 2;
   String operationResult = "";
-  boolean result;
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
   checkForUnboundNonFirstArguments(arguments);
@@ -127,12 +126,11 @@ Here is an example showing an implementation of the <tt>stringConcat</tt> method
   if (isUnboundArgument(resultArgumentNumber, arguments)) {
    // Bind the result to the first parameter.
    arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
-   result = true;
+   return true;
   } else {
    String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
-   result = argument1.equals(operationResult);
+   return argument1.equals(operationResult);
   }
-  return result;
  }
 
 A built-in method that successfully assigns a value to an argument should return <tt>true</tt>. If a method returns <tt>true</tt> yet has not assigned all unbound arguments passed to it the built-in bridge will generate an exception. If the method returns <tt>false</tt> no assignments are expected; any assignments it may have performed will effectively be ignored. 
@@ -234,13 +232,11 @@ specified by the optional subsequent arguments. If the first argument is unbound
    throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, expressionArgumentNumber = 1, minumumNumberOfArguments = 2;
-  String expression;
   double operationResult;
-  boolean result;
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
  
-  expression = getArgumentAsAString(expressionArgumentNumber, arguments); // Get the expression
+  String expression = getArgumentAsAString(expressionArgumentNumber, arguments); // Get the expression
  
   if (arguments.size() > minumumNumberOfArguments) { // We have variable arguments
    List<SWRLBuiltInArgument> variableArguments = arguments.subList(minumumNumberOfArguments, arguments.size());
@@ -268,12 +264,10 @@ specified by the optional subsequent arguments. If the first argument is unbound
  
    if (isUnboundArgument(resultArgumentNumber, arguments)) {
     arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
-    result = true;
+    return true;
    } else {
-   result = operationResult == getArgumentAsADouble(resultArgumentNumber, arguments);
+    return (operationResult == getArgumentAsADouble(resultArgumentNumber, arguments));
   }
- 
-  return result;
  }
 
 === Exception Handling in Built-Ins  ===
