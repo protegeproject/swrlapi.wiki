@@ -287,28 +287,27 @@ The method is expecting a single string argument containing the name of a car an
  {
   final int carArgNumber = 0, numberOfArguments = 1;
   CarServer server = new CarServer();
-  String carName;
   boolean result;
  
   checkNumberOfArgumentsEqualTo(numberOfArguments, arguments.size());
  
-  // Will throw InvalidBuiltInArgumentException if argument is unbound or is not a string.
-  carName = getArgumentAsAString(carArgNumber, arguments);
+  // Throws InvalidBuiltInArgumentException if argument is unbound or is not a string.
+  String carName = getArgumentAsAString(carArgNumber, arguments);
  
   try {
    server.connect();
-  } catch (CarServerException e) {
-  // Example of implementor-thrown SWRLBuiltInException
-  throw new SWRLBuiltInException("Error connecting to car server: " + e.getMessage());
- }
- 
- // Example of implementor-thrown InvalidBuiltInArgumentException
- if (!server.isValidCarModel(carName))
-  throw new InvalidBuiltInArgumentException(carArgNumber, 
+   // Example of implementor-thrown InvalidBuiltInArgumentException
+   if (!server.isValidCarModel(carName))
+    throw new InvalidBuiltInArgumentException(carArgNumber, 
               "Car name " + carName + " is invalid.");
  
-  result = server.isCarOrigin(carName, "Japan");
-  server.disconnect();
+    result = server.isCarOrigin(carName, "Japan");
+  } catch (CarServerException e) {
+   // Example of implementor-thrown SWRLBuiltInException
+   throw new SWRLBuiltInException("Error connecting to car server: " + e.getMessage());
+  } finally {
+    server.disconnect();
+  }
   return result;
  }
 
