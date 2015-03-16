@@ -294,7 +294,7 @@ The method is expecting a single string argument containing the name of a car an
   String carName = getArgumentAsAString(carArgNumber, arguments);
 
   CarServer server = new CarServer();
- 
+
   try {
    server.connect();
    // Example of implementor-thrown InvalidBuiltInArgumentException
