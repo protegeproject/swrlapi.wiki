@@ -113,23 +113,23 @@ Here is an example showing an implementation of the <tt>stringConcat</tt> method
    throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, minimumNumberOfArguments = 2;
-  String operationResult = "";
+  String opResult = "";
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
   checkForUnboundNonFirstArguments(arguments);
  
   // Exception thrown by getArgumentAsAString if argument is not a string.
   for (int argumentNumber = 1; argumentNumber < arguments.size(); argumentNumber++) {
-   operationResult = operationResult.concat(getArgumentAsAString(argumentNumber, arguments));
+   opResult = opResult.concat(getArgumentAsAString(argumentNumber, arguments));
   }
  
   if (isUnboundArgument(resultArgumentNumber, arguments)) {
    // Bind the result to the first parameter.
-   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
+   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(opResult));
    return true;
   } else {
    String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
-   return argument1.equals(operationResult);
+   return argument1.equals(opResult);
   }
  }
 
@@ -191,14 +191,14 @@ For example, here is a built-in that takes two arguments, converts the second to
    throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
-  String operationResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
+  String opResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
  
   if (isUnboundArgument(resultArgumentNumber, arguments)) {
-   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
+   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(opResult));
    return true;
   } else {
    String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
-   return argument1.equals(operationResult);
+   return argument1.equals(opResult);
   }
  }
 
@@ -215,9 +215,9 @@ Here, for example, is the above <tt>toLowerCase</tt> built-in implemented using 
    throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
-  String operationResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
+  String opResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
  
-  return processResultArgument(arguments, resultArgumentNumber, operationResult);
+  return processResultArgument(arguments, resultArgumentNumber, opResult);
  }
 
 === Accessing the Names of Argument Variables in Built-Ins  ===
@@ -232,7 +232,7 @@ specified by the optional subsequent arguments. If the first argument is unbound
    throws SWRLBuiltInException
  {
   final int resultArgumentNumber = 0, expressionArgumentNumber = 1, minumumNumberOfArguments = 2;
-  double operationResult;
+  double opResult;
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
  
@@ -256,17 +256,17 @@ specified by the optional subsequent arguments. If the first argument is unbound
   getJEP().parseExpression(expression);
   if (getJEP().hasError()) 
    throw new SWRLBuiltInException("exception parsing expression '" + expression + "': " + getJEP().getErrorInfo());
-  operationResult = getJEP().getValue();
+  opResult = getJEP().getValue();
   if (getJEP().hasError()) 
    throw new SWRLBuiltInException("exception parsing expression '" + expression + "': " + getJEP().getErrorInfo());
  
   // Evaluate the result and assign result to first argument if necessary
  
    if (isUnboundArgument(resultArgumentNumber, arguments)) {
-    arguments.get(resultArgumentNumber).setResult(createDataValueArgument(operationResult));
+    arguments.get(resultArgumentNumber).setResult(createDataValueArgument(opResult));
     return true;
    } else {
-    return (operationResult == getArgumentAsADouble(resultArgumentNumber, arguments));
+    return (opResult == getArgumentAsADouble(resultArgumentNumber, arguments));
   }
  }
 
