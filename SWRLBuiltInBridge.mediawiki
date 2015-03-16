@@ -112,23 +112,23 @@ Here is an example showing an implementation of the <tt>stringConcat</tt> method
  public boolean stringConcat(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
-  final int resultArgumentNumber = 0, minimumNumberOfArguments = 2;
+  final int resultArgNumber = 0, minimumNumberOfArguments = 2;
   String opResult = "";
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
   checkForUnboundNonFirstArguments(arguments);
  
   // Exception thrown by getArgumentAsAString if argument is not a string.
-  for (int argumentNumber = 1; argumentNumber < arguments.size(); argumentNumber++) {
-   opResult = opResult.concat(getArgumentAsAString(argumentNumber, arguments));
+  for (int argNumber = 1; argNumber < arguments.size(); argNumber++) {
+   opResult = opResult.concat(getArgumentAsAString(argNumber, arguments));
   }
  
-  if (isUnboundArgument(resultArgumentNumber, arguments)) {
+  if (isUnboundArgument(resultArgNumber, arguments)) {
    // Bind the result to the first parameter.
-   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(opResult));
+   arguments.get(resultArgNumber).setResult(createDataValueArgument(opResult));
    return true;
   } else {
-   String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
+   String argument1 = getArgumentAsAString(resultArgNumber, arguments);
    return argument1.equals(opResult);
   }
  }
@@ -190,14 +190,14 @@ For example, here is a built-in that takes two arguments, converts the second to
  public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
-  final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
-  String opResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
+  final int resultArgNumber = 0, sourceArgNumber = 1;
+  String opResult = getArgumentAsAString(sourceArgNumber, arguments).toLowerCase();
  
-  if (isUnboundArgument(resultArgumentNumber, arguments)) {
-   arguments.get(resultArgumentNumber).setResult(createDataValueArgument(opResult));
+  if (isUnboundArgument(resultArgNumber, arguments)) {
+   arguments.get(resultArgtNumber).setResult(createDataValueArgument(opResult));
    return true;
   } else {
-   String argument1 = getArgumentAsAString(resultArgumentNumber, arguments);
+   String argument1 = getArgumentAsAString(resultArgNumber, arguments);
    return argument1.equals(opResult);
   }
  }
@@ -214,10 +214,10 @@ Here, for example, is the above <tt>toLowerCase</tt> built-in implemented using 
  public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
-  final int resultArgumentNumber = 0, sourceArgumentNumber = 1;
-  String opResult = getArgumentAsAString(sourceArgumentNumber, arguments).toLowerCase();
+  final int resultArgNumber = 0, sourceArgNumber = 1;
+  String opResult = getArgumentAsAString(sourceArgNumber, arguments).toLowerCase();
  
-  return processResultArgument(arguments, resultArgumentNumber, opResult);
+  return processResultArgument(arguments, resultArgNumber, opResult);
  }
 
 === Accessing the Names of Argument Variables in Built-Ins  ===
@@ -231,12 +231,12 @@ specified by the optional subsequent arguments. If the first argument is unbound
  public boolean eval(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
-  final int resultArgumentNumber = 0, expressionArgumentNumber = 1, minumumNumberOfArguments = 2;
+  final int resultArgNumber = 0, expressionArgNumber = 1, minumumNumberOfArguments = 2;
   double opResult;
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
  
-  String expression = getArgumentAsAString(expressionArgumentNumber, arguments); // Get the expression
+  String expression = getArgumentAsAString(expressionArgNumber, arguments); // Get the expression
  
   if (arguments.size() > minumumNumberOfArguments) { // We have variable arguments
    List<SWRLBuiltInArgument> variableArguments = arguments.subList(minumumNumberOfArguments, arguments.size());
@@ -262,11 +262,11 @@ specified by the optional subsequent arguments. If the first argument is unbound
  
   // Evaluate the result and assign result to first argument if necessary
  
-   if (isUnboundArgument(resultArgumentNumber, arguments)) {
-    arguments.get(resultArgumentNumber).setResult(createDataValueArgument(opResult));
+   if (isUnboundArgument(resultArgNumber, arguments)) {
+    arguments.get(resultArgNumber).setResult(createDataValueArgument(opResult));
     return true;
    } else {
-    return (opResult == getArgumentAsADouble(resultArgumentNumber, arguments));
+    return (opResult == getArgumentAsADouble(resultArgNumber, arguments));
   }
  }
 
@@ -285,7 +285,7 @@ The method is expecting a single string argument containing the name of a car an
  public boolean isJapaneseCar(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
-  final int carArgumentNumber = 0, numberOfArguments = 1;
+  final int carArgNumber = 0, numberOfArguments = 1;
   CarServer server = new CarServer();
   String carName;
   boolean result;
@@ -293,7 +293,7 @@ The method is expecting a single string argument containing the name of a car an
   checkNumberOfArgumentsEqualTo(numberOfArguments, arguments.size());
  
   // Will throw InvalidBuiltInArgumentException if argument is unbound or is not a string.
-  carName = getArgumentAsAString(carArgumentNumber, arguments);
+  carName = getArgumentAsAString(carArgNumber, arguments);
  
   try {
    server.connect();
@@ -304,12 +304,11 @@ The method is expecting a single string argument containing the name of a car an
  
  // Example of implementor-thrown InvalidBuiltInArgumentException
  if (!server.isValidCarModel(carName))
-  throw new InvalidBuiltInArgumentException(carArgumentNumber, "Car name " + carName + " is invalid.");
+  throw new InvalidBuiltInArgumentException(carArgNumber, 
+              "Car name " + carName + " is invalid.");
  
   result = server.isCarOrigin(carName, "Japan");
- 
   server.disconnect();
-  
   return result;
  }
 
