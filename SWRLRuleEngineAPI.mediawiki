@@ -2,17 +2,23 @@ The SWRL Rule Engine API is a [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTab S
 
 A factory class called <tt>P3SWRLRuleEngineFactory</tt> is provided to create instances of a rule engine. In general, each instantiation of a rule engine is supplied with an <tt>OWLModel</tt> object containing an OWL ontology (which presumably contains SWRL rules). For example, a rule engine can be created using this factory as follows: 
 
- OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms.
+ 
+ OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms
+ 
  SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
- SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(swrlapiOWLOntology);
+ 
+ SWRLRuleEngine ruleEngine = swrlapiOWLOntology.createSWRLRuleEngine();
 
 An exception called <tt>SWRLRuleEngineException</tt> will be thrown if an error occurs on rule engine creation. 
 
 The create an instance of a specific rule engine, say, for example, one named "Drools", one can do the following: 
 
- OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms.
+ 
+ OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms
+  
  SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
- SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine("Drools", swrlapiOWLOntology);
+ 
+ SWRLRuleEngine ruleEngine = swrlapiOWLOntology.createSWRLRuleEngine(DroolsFactory.getSWRLRuleEngineCreator());
 
 Any number of bridges may be instantiated in a single process (of the same or different types). However, if more than one bridge is attached to the same OWL model, inconsistencies may occur if they both try to modify the model. In general, more than one bridge should not be attached to a single model if bridge-initiated updates are made to the model. 
 
@@ -50,9 +56,13 @@ It will throw an exception if the rule name is invalid.
 
 So, to create a rule and execute it using a SWRL rule engine one can do the following: 
 
- OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms.
- SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
- SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(swrlapiOWLOntology);
+ 
+ OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms
+ 
+ SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology)
+ 
+ SWRLRuleEngine ruleEngine = swrlapiOWLOntology.createSWRLRuleEngine();
+ 
  SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
  
  ruleEngine.infer();
