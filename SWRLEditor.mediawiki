@@ -10,8 +10,6 @@ To edit a rule, either double-click on the rule or select the rule and click on 
 
 The editor will not allow an erroneous or incomplete SWRL rule to be saved. 
 
-While editing, will indicate any errors in the.
-
 === Does the SWRL Editor have auto-complete?  ===
 
 Yes. Pressing the Tab key while editing an entity name will auto-complete that name if it has a unique expansion or will incrementally bring up a selection of completions via repeat pressing of the tab key. Pressing the escape key abandons any autocompletion presented.
