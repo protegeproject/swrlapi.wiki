@@ -73,7 +73,7 @@ The SWRLAPI is open source and all its source code is available for download fro
 
 == Building  ==
 
-Detailed information on building the SWRLAPI can be found [https://github.com/protegeproject/swrltab-project/wiki here]. 
+Information on building the SWRLAPI can be found [https://github.com/protegeproject/swrltab-project here]. 
 
 == Author  ==
 
