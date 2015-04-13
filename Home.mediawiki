@@ -8,7 +8,7 @@ The SWRLAPI has several software components:
 
 === Java APIs ===
 
-The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPILibraries here]. The SWRLAPI provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications.
+The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPILibraries here]. The SWRLAPI also provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications.
 
 === SQWRL ===
 
