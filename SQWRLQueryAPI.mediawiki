@@ -40,7 +40,7 @@ A query can also be generated and executed in one step using the <tt>runSQWRLQue
 SQWRLResult result = queryEngine.runSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
 </tt>
 
-Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [XXX?SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
+Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
 
 == Processing SQWRL Query Results  ==
 
