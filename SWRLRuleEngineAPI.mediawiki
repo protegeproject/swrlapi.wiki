@@ -1,28 +1,14 @@
-The SWRL Rule Engine API is a [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTab SWRLTab] library for creating and manipulating SWRL rule engines. 
+The SWRL Rule Engine API is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] library for creating and manipulating SWRL rules. 
 
-A factory class called <tt>P3SWRLRuleEngineFactory</tt> is provided to create instances of a rule engine. In general, each instantiation of a rule engine is supplied with an <tt>OWLModel</tt> object containing an OWL ontology (which presumably contains SWRL rules). For example, a rule engine can be created using this factory as follows: 
+A factory class called <tt>SWRLAPIEngineFactory</tt> is provided to create instances of a rule engine.  We must first have an  OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface. (Instructions for creating an <tt>OWLOntology</tt> instance can be found [https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167 here].)
 
- 
- OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms
- 
- SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
- 
- SWRLRuleEngine ruleEngine = swrlapiOWLOntology.createSWRLRuleEngine();
+ OWLOntology ontology = ... // Create using OWLAPI
+   
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology, DroolsFactory.getSWRLRuleEngineCreator());
 
 An exception called <tt>SWRLRuleEngineException</tt> will be thrown if an error occurs on rule engine creation. 
 
-The create an instance of a specific rule engine, say, for example, one named "Drools", one can do the following: 
-
- 
- OWLOntology owlOntology = ... // Create using normal OWLAPI mechanisms
-  
- SWRLAPIOWLOntology swrlapiOntology = SWRLAPIFactory.createSWRLAPIOWLOntology(owlOntology);
- 
- SWRLRuleEngine ruleEngine = swrlapiOWLOntology.createSWRLRuleEngine(DroolsFactory.getSWRLRuleEngineCreator());
-
-Any number of bridges may be instantiated in a single process (of the same or different types). However, if more than one bridge is attached to the same OWL model, inconsistencies may occur if they both try to modify the model. In general, more than one bridge should not be attached to a single model if bridge-initiated updates are made to the model. 
-
-Once a rule engine has been created, it can be used to execute SWRL rules and to pass any inferred information back to the OWL model. The <tt>SWRLRuleEngine</tt> interface provides the following methods to control this process: 
+Once a rule engine has been created, it can be used to execute SWRL rules. The <tt>SWRLRuleEngine</tt> interface provides the following methods to control this process: 
 
 * <tt>reset()</tt> - Clear all knowledge from the rule engine. 
 
