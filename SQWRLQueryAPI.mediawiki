@@ -13,9 +13,10 @@ The active OWL ontology is not modified when queries are executed using this API
 
 == Creating a SQWRL Query Engine  ==
 
-We can run create a SQWRL query engine and run SQWRL queries on an ontology using the  <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SQWRLQueryEngineFactory</tt> class. 
+We can run create a SQWRL query engine and run SQWRL queries on an ontology using the  <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SWRLAPIFactory</tt> class. We must first have an  OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface. (Instructions for creating an <tt>OWLOntology</tt> instance can be found (here)[https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167].)
 
- SQWRLQueryEngine queryEngine = SWRLAPIFactory.create(owlModel);
+ OWLOntology owlOntology = ... // Created using OWLAPI
+ SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(owlOntology);
 
 == Creating and Running SQWRL Queries  ==
 
