@@ -12,13 +12,13 @@ Once a rule engine has been created, it can be used to execute SWRL rules. The <
 
 * <tt>reset()</tt> - Clear all knowledge from the rule engine. 
 
-* <tt>importAssertedKnowledge()</tt> - Import all SWRL rules and relevant asserted OWL knowledge from the associated OWL ontology into the rule engine. All existing rules and knowledge will first be cleared and the associated rule engine will be reset. 
+* <tt>importAssertedOWLAxioms()</tt> - Import all SWRL rules and relevant asserted OWL axioms from the associated OWL ontology into the rule engine. All existing rules and knowledge will first be cleared and the associated rule engine will be reset. 
 
 * <tt>run()</tt> - Invoke the rule engine. 
 
-* <tt>writeInferredKnowledge()</tt> - Transfer any information asserted by a rule engine to the associated OWL ontology. 
+* <tt>writeInferredOWLAxioms()</tt> - Transfer any OWL axioms asserted by a rule engine to the associated OWL ontology. 
 
-* <tt>infer()</tt> - Load rules and knowledge from OWL into the rule engine, run the rule engine, and write any inferred knowledge back to OWL. Basically this method is a wrapper around the four preceding methods. 
+* <tt>infer()</tt> - Load rules and knowledge from OWL into the rule engine, run the rule engine, and write any inferred knowledge back to the associated OWL ontology. Basically this method is a wrapper around the four preceding methods. 
 
 None of these methods has a return value and all methods throw <tt>SWRLRuleEngineException</tt>. 
 
