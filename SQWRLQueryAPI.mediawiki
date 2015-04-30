@@ -4,8 +4,8 @@ SQWRL queries effectively return a two dimensional table containing the results 
 
 For example, if we have an OWL ontology containing a class <tt>Person</tt> with data properties <tt>hasName</tt> and <tt>hasSalary</tt> we can write the following SQWRL query to query the names and salaries for all persons in an ontology: 
 
-<tt>Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) 
-          &#8594; sqwrl:select(?name, ?salary)</tt>
+ Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) 
+   -> sqwrl:select(?name, ?salary)</tt>
 
 If this query generates a result it will return a table with two columns and a row for each name/salary pair matched by the query. 
 
