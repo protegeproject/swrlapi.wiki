@@ -82,7 +82,9 @@ The code to access these columns can then be rewritten as:
 So, a complete example to create a query and execute it using a SQWRL query engine can be written as follows: 
  
  OWLOntology ontology = ... // Create using OWLAPI 
+ 
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
+ 
  SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
    "Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary)" +
    " -> sqwrl:select(?name, ?salary)");
