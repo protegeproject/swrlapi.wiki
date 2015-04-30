@@ -28,7 +28,8 @@ The [https://github.com/owlcs/owlapi OWLAPI] can be used to programmatically cre
  
  SWRLParser parser = ruleEngine.getSWRLParser();
   
- SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)"); 
+ SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age)" +
+                                 " ^ swrlb:greaterThan(?age, 17) -> Adult(?p)"); 
 
 A <tt>SWRLParseException</tt> will be thrown if the rule text is not valid. 
 
@@ -46,7 +47,7 @@ So, to create a rule and execute it using a SWRL rule engine one can do the foll
  
  SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
  
- SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) " + 
-                                 "^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+ SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age)" + 
+                                 " ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
  
  ruleEngine.infer();
