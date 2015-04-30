@@ -24,17 +24,17 @@ We can run create a SQWRL query engine and run SQWRL queries on an ontology usin
 
 A named query can be generated using the query engine's <tt>createSQWRLQuery</tt> method. 
 
- queryEngine.createSQWRLQuery("Query-2", "Person(?p) -> sqwrl:select(?p)");
+ queryEngine.createSQWRLQuery("Q1", "Person(?p) -> sqwrl:select(?p)");
 
 Once created, the query can be referred to by name and executed using the <tt>runSQWRLQuery</tt> method: 
 
- SQWRLResult result = queryEngine.runSQWRLQuery("Query-1");
+ SQWRLResult result = queryEngine.runSQWRLQuery("Q1");
 
 If the named query does not return any results, this method will return <tt>null</tt>. If an errors occurs during execution of this method, a <tt>SQWRLException</tt> will be thrown. 
 
 A query can also be generated and executed in one step using the <tt>runSQWRLQuery</tt> method with a second parameter containing the query text: 
 
- SQWRLResult result = queryEngine.runSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
+ SQWRLResult result = queryEngine.runSQWRLQuery("Q2", "Person(?p) -> sqwrl:select(?p)");
 
 Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
 
@@ -79,11 +79,10 @@ The code to access these columns can then be rewritten as:
 == Complete Example  ==
 
 So, a complete example to create a query and execute it using a SQWRL query engine can be written as follows: 
-
-
+ 
  OWLOntology ontology = ... // Create using OWLAPI 
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
- SQWRLResult result = queryEngine.runSQWRLQuery("Query-1", 
+ SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
    "Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) -> sqwrl:select(?name, ?salary)");
  
  while (result.next()) {
