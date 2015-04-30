@@ -28,7 +28,7 @@ SQWRL queries can operate in conjunction with SWRL and can thus be used to retri
 
 Assume, for example, the following rule that classifies persons older than 17 as adults: 
 
-Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)
+ Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)
 
 A query to list all the adults in an ontology can be written: 
 
@@ -39,8 +39,8 @@ A query to list all the adults in an ontology can be written:
 SQWRL queries can freely use other built-in libraries. For example, to retrieve the name of all males in an ontology and prepend the title "Mr." to each name, the [https://github.com/protegeproject/swrlapi/wiki/CoreBuiltInLibrary Core SWRL Built-in] <tt>swrlb:stringConcat</tt> can be used as follows: 
 
  
- Person(?p) ^ Male(?p) ^ hasName(?p, ?name) ^ swrlb:stringConcat(?fullname, "Mr. ", ?name) 
-  -> sqwrl:select(?fullname)
+ Person(?p) ^ Male(?p) ^ hasName(?p, ?name) ^ 
+  swrlb:stringConcat(?fullname, "Mr. ", ?name) -> sqwrl:select(?fullname)
 
 The list of built-in libraries provided by the SWRLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. Users may also develop their own built-in libraries for use in SQWRL queries using the SWRLTab's [XXX?SWRLBuiltInBridge built-in bridge] mechanism. 
 
