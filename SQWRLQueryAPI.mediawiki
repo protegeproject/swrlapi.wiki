@@ -5,7 +5,7 @@ SQWRL queries effectively return a two dimensional table containing the results 
 For example, if we have an OWL ontology containing a class <tt>Person</tt> with data properties <tt>hasName</tt> and <tt>hasSalary</tt> we can write the following SQWRL query to query the names and salaries for all persons in an ontology: 
 
  Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) 
-   -> sqwrl:select(?name, ?salary)</tt>
+   -> sqwrl:select(?name, ?salary)
 
 If this query generates a result it will return a table with two columns and a row for each name/salary pair matched by the query. 
 
@@ -15,30 +15,26 @@ The active OWL ontology is not modified when queries are executed using this API
 
 We can run create a SQWRL query engine and run SQWRL queries on an ontology using the  <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SWRLAPIFactory</tt> class. We must first have an  OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface. (Instructions for creating an <tt>OWLOntology</tt> instance using the OWLAPI can be found [https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167 here].)
 
+ 
  OWLOntology ontology = ... // Create using OWLAPI
+
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
 
 == Creating and Running SQWRL Queries  ==
 
 A named query can be generated using the query engine's <tt>createSQWRLQuery</tt> method. 
 
-<tt>
-queryEngine.createSQWRLQuery("Query-2", "Person(?p) -> sqwrl:select(?p)");
-</tt>
+ queryEngine.createSQWRLQuery("Query-2", "Person(?p) -> sqwrl:select(?p)");
 
 Once created, the query can be referred to by name and executed using the <tt>runSQWRLQuery</tt> method: 
 
-<tt>
-SQWRLResult result = queryEngine.runSQWRLQuery("Query-1");
-</tt>
+ SQWRLResult result = queryEngine.runSQWRLQuery("Query-1");
 
 If the named query does not return any results, this method will return <tt>null</tt>. If an errors occurs during execution of this method, a <tt>SQWRLException</tt> will be thrown. 
 
 A query can also be generated and executed in one step using the <tt>runSQWRLQuery</tt> method with a second parameter containing the query text: 
 
-<tt>
-SQWRLResult result = queryEngine.runSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
-</tt>
+ SQWRLResult result = queryEngine.runSQWRLQuery("Query-2", "Person(?p) &#8594; sqwrl:select(?p)");
 
 Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
 
@@ -72,7 +68,8 @@ A <tt>SQWRLLiteralException</tt> will be thrown if an invalid conversion is atte
 
 The SQWRL [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore#Result_Columns columnNames] operator can also be used to assign user-defined names to columns in a query result. We can thus rewrite the previous query to supply these names: 
 
-<tt>Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) &#8594; sqwrl:select(?name, ?salary) ^ sqwrl:columnNames("Name", "Salary")</tt>
+ Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) 
+  -> sqwrl:select(?name, ?salary) ^ sqwrl:columnNames("Name", "Salary")
 
 The code to access these columns can then be rewritten as: 
 
