@@ -4,19 +4,18 @@ If you are not familiar with the SWRL language you can find an introduction [htt
 
 == Software Components ==
 
-The SWRLAPI has several software components: 
+The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collection of Java APIs. These APIs can be used by developers who wish to work with SWRL rules in their applications.
 
-=== Java APIs ===
-
-The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPILibraries here]. The SWRLAPI also provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications.
-
-=== SWRL Rule Engine Bridge === 
-
-The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineBridge SWRL Rule Engine Bridge FAQ] for more details. A [https://www.drools.org Drools]-based rule engine built using this infrastructure is described here [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRL Drools Tab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here].
+The APIs include: 
 
 === SQWRL ===
 
-The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] to display the results of SQWRL queries. It also provides a JDBC-like Java interface to retrieve the result of SQWRL queries. This API is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
+* The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] to display the results of SQWRL queries. It also provides a JDBC-like Java interface to retrieve the result of SQWRL queries. This API is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
+
+* '''SWRL Rule Engine API''' SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API].
+
+* '''SQWRL Query API''' This API provides a JDBC-like Java interface to execute SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
+The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPILibraries here]. The SWRLAPI also provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications.
 
 === SWRL Built-in Libraries === 
 
@@ -35,6 +34,9 @@ The SWRLAPI provides a framework for implementing and managing an [http://www.w3
 
 [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 
+=== SWRL Rule Engine Bridge === 
+
+The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineBridge SWRL Rule Engine Bridge FAQ] for more details. A [https://www.drools.org Drools]-based rule engine built using this infrastructure is described here [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRL Drools Tab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here].
 
 == Citing in Publications  ==
 
