@@ -25,16 +25,16 @@ None of these methods has a return value and all methods throw <tt>SWRLRuleEngin
 The public interface to a SWRL rule engine is designed to be the same irrespective of the particular rule engine implementation. Users of a SWRL rule engine may not necessarily know or care about the underlying rule engine being used. 
 
 The [https://github.com/owlcs/owlapi OWLAPI] can be used to programmatically create SWRL rules for use with a rule engine. The SWRLAPI also provides a parser to parse a textual representation of a SWRL rule. Using this parser, a rule (which is represented by a class called <tt>SWRLAPIRule</tt> can be created as follows: 
-
+ 
  SWRLParser parser = ruleEngine.getSWRLParser();
   
- SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)"); 
+ SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)"); 
 
 A <tt>SWRLParseException</tt> will be thrown if the rule text is not valid. 
 
 A variant of this method also accepts a rule name: 
  
- SWRLAPIRule rule = parser.parse("IsAdult-Rule", "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) &#8594; Adult(?p)");
+ SWRLAPIRule rule = parser.parse("IsAdult-Rule", "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
 
 It will throw an exception if the rule name is invalid. 
 
