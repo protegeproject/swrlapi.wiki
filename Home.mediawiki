@@ -1,4 +1,4 @@
-The SWRLAPI is a Java API for working with the [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL]-based [http://www.w3.org/Submission/SWRL/ SWRL] rule language. It provides and array of Java APIs for working with SWRL rules and includes graphical tools for editing and executing rules. A SWRL-based OWL query language called SQWRL is also provided. 
+The SWRLAPI is a Java API for working with the [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL]-based [http://www.w3.org/Submission/SWRL/ SWRL] rule language. It provides an array of Java APIs for working with SWRL rules and includes graphical tools for editing and executing rules. A SWRL-based OWL query language called SQWRL is also provided. 
 
 If you are not familiar with the SWRL language you can find an introduction [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here]. An introduction to SQWRL can be found [https://github.com/protegeproject/swrlapi/wiki/SQWRL here]. 
 
