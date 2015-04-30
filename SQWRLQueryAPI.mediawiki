@@ -35,7 +35,7 @@ If the named query does not return any results, this method will return <tt>null
 A query can also be generated and executed in one step using the <tt>runSQWRLQuery</tt> method with a second parameter containing the query text: 
 
  SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
-                                                "Person(?p) -> sqwrl:select(?p)");
+  "Person(?p) -> sqwrl:select(?p)");
 
 Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
 
@@ -84,7 +84,8 @@ So, a complete example to create a query and execute it using a SQWRL query engi
  OWLOntology ontology = ... // Create using OWLAPI 
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
  SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
-   "Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) -> sqwrl:select(?name, ?salary)");
+   "Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary)" +
+   " -> sqwrl:select(?name, ?salary)");
  
  while (result.next()) {
   System.out.println("Name: " + result.getLiteral("name").getString());
