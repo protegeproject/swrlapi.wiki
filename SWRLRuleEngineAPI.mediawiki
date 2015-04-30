@@ -35,7 +35,7 @@ A <tt>SWRLParseException</tt> will be thrown if the rule text is not valid.
 A variant of this method also accepts a rule name: 
  
  SWRLAPIRule rule = parser.parse("IsAdult-Rule", 
-                                 "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+   "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
 
 It will throw an exception if the rule name is invalid. 
 
@@ -46,6 +46,7 @@ So, to create a rule and execute it using a SWRL rule engine one can do the foll
  
  SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
  
- SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+ SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age) " + 
+                                 "^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
  
  ruleEngine.infer();
