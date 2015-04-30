@@ -4,7 +4,7 @@ If you are not familiar with the SWRL language you can find an introduction [htt
 
 == Software Components ==
 
-The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collection of Java APIs. These APIs can be used by developers who wish to work with SWRL rules in their applications.
+The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collection of software components and Java APIs. These components and APIs can be used by developers who wish to work with SWRL rules in their applications.
 
 The APIs include: 
 
