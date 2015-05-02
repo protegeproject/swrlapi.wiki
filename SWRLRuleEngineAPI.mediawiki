@@ -1,6 +1,6 @@
 The SWRL Rule Engine API is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] library for creating and manipulating SWRL rules. 
 
-A factory class called <tt>SWRLAPIEngineFactory</tt> is provided to create instances of a rule engine.  We must first have an  OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface. (Instructions for creating an <tt>OWLOntology</tt> instance using the OWLAPI can be found [https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167 here].)
+A factory class called <tt>SWRLAPIFactory</tt> is provided to create instances of a rule engine.  We must first have an  OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface. (Instructions for creating an <tt>OWLOntology</tt> instance using the OWLAPI can be found [https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167 here].)
  
  OWLOntology ontology = ... // Create using OWLAPI
  
@@ -18,7 +18,7 @@ Once a rule engine has been created, it can be used to execute SWRL rules. The <
 
 * <tt>writeInferredOWLAxioms()</tt> - Transfer any OWL axioms asserted by a rule engine to the associated OWL ontology. 
 
-* <tt>infer()</tt> - Load rules and knowledge from OWL into the rule engine, run the rule engine, and write any inferred knowledge back to the associated OWL ontology. Basically this method is a wrapper around the four preceding methods. 
+* <tt>infer()</tt> - Load rules and knowledge from OWL into the rule engine, run the rule engine, and write any inferred knowledge back to the associated OWL ontology. BThis method is a wrapper around the four preceding methods. 
 
 None of these methods has a return value and all methods throw <tt>SWRLRuleEngineException</tt>. 
 
