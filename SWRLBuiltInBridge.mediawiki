@@ -141,7 +141,7 @@ Unbound arguments can potentially occur in any positions. For example, the SWRL 
 
 === Assigning Multiple Values to Built-In Arguments  ===
 
-Unbound arguments may have more than one valid binding that satisfies the built-in. For example, the built-in invocation <tt>swrlb:abs(7, ?x)</tt> could be satisfied by both 7 and -7 as bindings for the variable <tt>x</tt>. A class called <tt>SWRLMultiBuiltInArgument</tt> is provided to return arguments in this multiple-value situation. A multi-argument holds a list of <tt>SWRLBuiltInArgument</tt> objects. Arguments can be added to a multi-argument using the <tt>addArgument</tt> call. 
+Unbound arguments may have more than one valid binding that satisfies the built-in. For example, the built-in invocation <tt>swrlb:abs(7, ?x)</tt> could be satisfied by both 7 and -7 as bindings for the variable <tt>x</tt>. A class called <tt>SWRLMultiValueVariableBuiltInArgument</tt> is provided to return arguments in this multiple-value situation. A multi-argument holds a list of <tt>SWRLBuiltInArgument</tt> objects. Arguments can be added to a multi-argument using the <tt>addArgument</tt> call. 
 
 The following is an example of an integer implementation of the <tt>swrlb:abs</tt> built-in that returns a multi-argument. 
 
@@ -158,7 +158,8 @@ The following is an example of an integer implementation of the <tt>swrlb:abs</t
   isSecondArgumentUnbound = isUnboundArgument(argument2Number, arguments);
  
   if (!isFirstArgumentUnbound && isSecondArgumentUnbound) {
-   MultiArgument multiArgument = createMultiArgument();
+   SWRLMultiValueVariableBuiltInArgument multiArgument 
+     = createSWRLMultiValueVariableBuiltInArgument();
  
    firstArgument = getArgumentAsAnInteger(argument1Number, arguments);
  
@@ -166,10 +167,10 @@ The following is an example of an integer implementation of the <tt>swrlb:abs</t
    multiArgument.addArgument(createDataValueArgument(-firstArgument));
 
    arguments.get(argument2Number).setResult(multiArgument);
- 
+    
    result = !multiArgument.hasNoArguments();
   } else ... // Deal with other cases
-  return result;
+   return result;
  }
  
 An exception will be thrown if an empty multi-argument is passed back from  a built-in that returns <tt>true</tt>. 
