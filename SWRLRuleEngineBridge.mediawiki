@@ -28,11 +28,11 @@ Once a bridge has been created, it can be used to execute SWRL rules and to pass
 
 * <tt>reset()</tt> - Clear all knowledge from the the rule engine. 
 
-* <tt>importSWRLRulesAndOWLKnowledge()</tt> - Import all SWRL rules and relevant OWL knowledge from the OWL model into the bridge. All existing bridge rules and knowledge will first be cleared and the associated rule engine will be reset. 
+* <tt>importAssertedOWLAxioms()</tt> - Import all SWRL rules and relevant OWL knowledge from the OWL model into the bridge. All existing bridge rules and knowledge will first be cleared and the associated rule engine will be reset. 
 
 * <tt>run()</tt> - Invoke the rule engine. 
 
-* <tt>writeInferredKnowledge2OWL()</tt> - Transfer any information asserted by a rule engine to the OWL model. 
+* <tt>exportInferredOWLAxioms()</tt> - Transfer any information asserted by a rule engine to the OWL model. 
 
 * <tt>infer()</tt> - Load rules and knowledge from OWL into bridge, send them to a rule engine, run the rule engine, and write any inferred knowledge back to OWL. Basically a wrapper around the four preceding methods. 
 
