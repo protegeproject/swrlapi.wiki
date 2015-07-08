@@ -10,7 +10,7 @@ The bridge provides mechanisms to:
 
 The bridge also provides mechanisms to dynamically add graphical user interfaces allow interaction between a particular rule engine implementation and a user.  
 
-A subcomponent of the bridge called the SWRL Built-in Bridge provides mechanisms to dynamically load Java-defined implementations for [http://www.daml.org/2004/04/swrl/builtins.html SWRL built-ins]. This component is described [XXX?SWRLBuiltInBridge here]. 
+A subcomponent of the bridge called the SWRL Built-in Bridge provides mechanisms to dynamically load Java-defined implementations for [http://www.daml.org/2004/04/swrl/builtins.html SWRL built-ins]. This component is described [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge here]. 
 
 This FAQ assumes that the reader has some familiarity with the [https://github.com/owlcs/owlapi OWLAPI API] and, of course, [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ SWRL]. 
 
