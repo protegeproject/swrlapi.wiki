@@ -47,10 +47,14 @@ indicate their support status, and allow supported rules to be enabled or disabl
 
 Control of OWL 2 RL rules is also provided at the Java API level via the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API] and the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API]. 
 
-Each provides the method <tt>getOWL2RLController</tt>, which returns a controller. This controller provides an API for switching on and off rules or tables of OWL 2 RL rules. 
+Each inferface provides the method <tt>getOWL2RLController</tt>, which returns a controller. This controller provides an API for switching on and off rules or tables of OWL 2 RL rules. 
 
+The following examples shows how to create a SWRL rule engine and get an OWL 2 RL controller from it. (Instructions for creating an <tt>OWLOntology</tt> instance using the OWLAPI can be found [https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167 here].)
  
- SWRLRuleEngine ruleEngine = P3SWRLRuleEngineFactory.create(owlModel);
+ OWLOntology ontology = ... // Create using OWLAPI
+ 
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
+ 
  OWL2RLController controller = ruleEngine.getOWL2RLController();
  
  controller.enableTables(OWL2RLNames.Table.Table4);
