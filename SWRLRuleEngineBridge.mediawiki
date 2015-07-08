@@ -111,7 +111,7 @@ Some built-ins can bind multiple value to a single argument when they are invoke
 
 === Are there any example bridges?  ===
 
-Yes - there is a Drools bridge. It is described [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. 
+Yes - there is a Drools bridge. It is described [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLAPI-Drools-Engine here]. 
 
 === Can I display a GUI within the SWRLTab to interact with my own components?  ===
 
