@@ -20,6 +20,10 @@ SWRL rule engines can be created and managed using the [https://github.com/prote
 
 The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] to display the results of SQWRL queries. 
 
+=== SQWRL Query Tab ===
+
+SQWRL queries can be managed and executed using the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab].
+
 === SQWRL Query API === 
 
 This API provides a JDBC-like Java interface to execute SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
