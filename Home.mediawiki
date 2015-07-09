@@ -8,7 +8,13 @@ The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collecti
 
 These include: 
 
-=== SWRL Rule Engine API === SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API].
+=== SWRL Editor ===
+
+SWRL rules can be created and edited using the [https://github.com/protegeproject/swrlapi/wiki/SWRLEditor SWRL Editor].
+
+=== SWRL Rule Engine API === 
+
+SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API].
 
 === SQWRL ===
 
