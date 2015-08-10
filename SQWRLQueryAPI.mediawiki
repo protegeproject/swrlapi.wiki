@@ -56,14 +56,12 @@ For example, to process the results of the previous query, we can write:
   System.out.println("Salary: " + salaryValue.getInt());
  }
 
-If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>SQWRLLiteralException</tt>, which is a sub exception of <tt>SQWRLException</tt>. So, for example, the previous query processing code can safely be shortened to 
+If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>LiteralException</tt>, which is a sub exception of a <tt>SQWRLException</tt>. So, for example, the previous query processing code can safely be shortened to 
 
  while (result.next()) {
   System.out.println("Name: " + result.getLiteral("name").getString());
   System.out.println("Salary: " + result.getLiteral("salary").getInt()); 
  }
-
-A <tt>SQWRLLiteralException</tt> will be thrown if an invalid conversion is attempted during result process. 
 
 == Processing Result Columns  ==
 
@@ -94,6 +92,6 @@ So, a complete example to create a query and execute it using a SQWRL query engi
   System.out.println("Salary: " + result.getLiteral("salary").getInt());
  }
 
-A <tt>reset</tt> method is provided by the <tt>SQWRLResult</tt> class that can be called if the user wishes to process a result more than once. 
+A <tt>reset</tt> method is provided by the <tt>SQWRLResult</tt> class and can be called if the user wishes to process a result more than once. 
 
 Executing queries using this API does not modify the underlying OWL ontology: query results are maintained inside the query engine only. As mentioned in the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL language FAQ], SQWRL queries can run in conjunction with SWRL rules. Any inferences made by those rules are also stored in the query engine and are not saved in the underlying ontology. SQWRL queries, however, can access this inferred knowledge. 
