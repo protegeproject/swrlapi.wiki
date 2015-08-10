@@ -30,7 +30,7 @@ Once created, the query can be referred to by name and executed using the <tt>ru
 
  SQWRLResult result = queryEngine.runSQWRLQuery("Q1");
 
-If the named query does not return any results, this method will return <tt>null</tt>. If an errors occurs during execution of this method, a <tt>SQWRLException</tt> will be thrown. 
+If an errors occurs during execution of this method, a <tt>SQWRLException</tt> will be thrown. 
 
 A query can also be generated and executed in one step using the <tt>runSQWRLQuery</tt> method with a second parameter containing the query text: 
 
