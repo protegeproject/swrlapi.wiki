@@ -343,13 +343,13 @@ There are many other situations in which variables in SWRL rules could bind to i
 
 Clearly, DL-safety restricts the expressive power of SWRL somewhat. DL-Safe rules may produce incomplete inferences - that is, they may not generate all the deduction that are entailed by a particular ontology. However, any deductions that are reached are formally sound. It is important to note DL-safety is achieved by restricting the inferences reached by a SWRL reasoner, not by restricting the authoring of the rules themselves - DL-safe rules look exactly like normal SWRL rules. 
 
-Current OWL reasoners that support SWRL, such as, for example, [http://pellet.owldl.com/ Pellet], and [http://kaon2.semanticweb.org/ KAON2], implement DL-Safe SWRL rules only. The SWRLTab supports a form of de facto DL-Safety. The current Jess implementation [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLJessTab#nid6RH ignores most OWL axioms] when performing inference and thus effectively binds variable to known individuals only. 
+Current OWL reasoners that support SWRL, such as, for example, [http://pellet.owldl.com/ Pellet], and [http://kaon2.semanticweb.org/ KAON2], implement DL-Safe SWRL rules only. The SWRLAPI's OWL 2 RL-based implementation of SWRL is also DL-Safe.
 
 However, if built-ins are used that [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid8JR bind their arguments] then rules may become undecidable. Consider, for example, the following rule: 
 
 <tt>Driver(?d) ^ hasAge(?d, ?age) ^ swrlb:add(?newage, ?age, 1) -> hasAge(?d, ?newage)</tt>
 
-At first sight, this rule appears to increment a driver's age by one. However, [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid9L7 as discussed above], SWRL's inference is monotonic so instead than modifying a driver's age this rule generates an infinite number of ages for a driver, each age one greater than the previous age. Inference with this rule will never terminate. 
+At first sight, this rule appears to increment a driver's age by one. However, [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ#Does_SWRL_support_Nonmonotonic_Inference as discussed above], SWRL's inference is monotonic so instead than modifying a driver's age this rule generates an infinite number of ages for a driver, each age one greater than the previous age. Inference with this rule will never terminate. 
 
 === Does SWRL support the use of annotation values to refer to OWL entities?  ===
 
@@ -363,13 +363,13 @@ The approach is the same when referring to both properties and individuals using
 
 One caveat is that, unlikely OWL entity names, annotation values are not necessarily unique. Annotation values that refer to more than one OWL entity can thus not be used in rules. Either the values should be made unique (which they probably should be in any case) or the underlying entity name should be used. 
 
-The appropriate user-visible annotation value is typically specified per entity at the tool level and the tool's SWRL editor component will be responsible for supporting the display and editing of the selected annotation. If the selected annotation for an entity is later changed to an alternate one (or if the annotation is unselected and the entity name reverts to the default underlying name) the editor should present the new value. The underlying representation remains the same irrespective of what annotation is used. A description of how the SWRLTab's implementation of SWRL deals with annotation values can be found [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTabSyntax#nidALV here]. 
+The appropriate user-visible annotation value is typically specified per entity at the tool level and the tool's SWRL editor component will be responsible for supporting the display and editing of the selected annotation. If the selected annotation for an entity is later changed to an alternate one (or if the annotation is unselected and the entity name reverts to the default underlying name) the editor should present the new value. The underlying representation remains the same irrespective of what annotation is used. A description of how the SWRLTab's implementation of SWRL deals with annotation values can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax#how-are-owl-classes-properties-and-individuals-referred-to here]. 
 
 === How do I debug SWRL Rules?  ===
 
 SWRL rule bases can be difficult to debug because exploring the potentially complex dependencies between rules can be cumbersome.
 
-In the SWRLAPI, [XXX?SQWRL SQWRL] can be used to facilitate this type of debugging.
+In the SWRLAPI, [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] can be used to facilitate this type of debugging.
 
 Because SQWRL is based on SWRL and effectively uses a SWRL rule antecedent as a retrieval specification for a query, it can be used to examine the values of variables used in a rule. 
 
@@ -383,7 +383,7 @@ can be easily turned in to a SQWRL query by replacing its consequent:
 
 These queries can then be executed in the SQWRLQueryTab.
 
-The [XXX?SWRLEditorFAQ SWRL Editor] has a rule clone function that can be used to generate copies of rules to be converted to queries. 
+The [https://github.com/protegeproject/swrlapi/wiki/SWRLEditor SWRL Editor] has a rule clone function that can be used to generate copies of rules to be converted to queries. 
 
 Another alternative is to simply add a <tt>sqwrl:select</tt> clause at the end of a rule: 
 
