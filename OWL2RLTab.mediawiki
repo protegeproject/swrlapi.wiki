@@ -22,7 +22,7 @@ Reasoning with the OWL 2 RL profile is polynomial with respect to the size of th
 
 == OWL 2 RL in the SWRLAPI SWRLTab  ==
 
-The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] supports an OWL 2 RL-based reasoner. This reasoner is written using the [https://www.drools.org Drools rule engine]. These reasoners are also used for SQWRL query execution. 
+The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] supports an OWL 2 RL-based reasoner. This reasoner is written using the [https://www.drools.org Drools rule engine]. This reasoners can also be used for SQWRL query execution. 
 
 As mentioned above, reasoning in OWL 2 RL can be implemented using a set of implication rules.
 These rules are divided into seven tables (numbered 3 to 9) in the specification document and each rule is given a unique name. 
