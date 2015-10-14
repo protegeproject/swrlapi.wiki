@@ -10,7 +10,7 @@ These include:
 
 === SWRL Editor ===
 
-SWRL rules can be created and edited using the [https://github.com/protegeproject/swrlapi/wiki/SWRLEditor SWRL Editor].
+SWRL rules and SQWRL queries can be created and edited using the [https://github.com/protegeproject/swrlapi/wiki/SWRLEditor SWRL Editor].
 
 === SWRL Rule Engine API === 
 
