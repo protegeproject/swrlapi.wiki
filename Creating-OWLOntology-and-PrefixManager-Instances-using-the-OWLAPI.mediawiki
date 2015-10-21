@@ -5,11 +5,12 @@ The API provides a variety of mechanisms for creating instances of these two cla
 
 The following is an example of creating instances of these classes from a file-based OWL ontology.
   
-  File owlFile = new File("/ont/Ont1.owl");
+  File oFile = new File("/ont/Ont1.owl");
   OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
-  OWLOntology ontology = ontologyManager.loadOntologyFromOntologyDocument(owlFile);
+  OWLOntology ontology = ontologyManager.loadOntologyFromOntologyDocument(oFile);
   DefaultPrefixManager prefixManager = new DefaultPrefixManager();
-  OWLDocumentFormat format = ontology.getOWLOntologyManager().getOntologyFormat(ontology);
+  OWLDocumentFormat format 
+    = ontology.getOWLOntologyManager().getOntologyFormat(ontology);
   
   if (format.isPrefixOWLOntologyFormat())
     prefixManager.copyPrefixesFrom(format.asPrefixOWLOntologyFormat().getPrefixName2PrefixMap());
