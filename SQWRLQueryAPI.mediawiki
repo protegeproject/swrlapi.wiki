@@ -36,8 +36,8 @@ If an errors occurs during execution of this method, a <tt>SQWRLException</tt> w
 
 A query can also be generated and executed in one step using the <tt>runSQWRLQuery</tt> method with a second parameter containing the query text: 
 
- SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
-  "Person(?p) -> sqwrl:select(?p)");
+ SQWRLResult result 
+  = queryEngine.runSQWRLQuery("Q1", "Person(?p) -> sqwrl:select(?p)");
 
 Note that when a query is executed, the enabled SWRL rules in the ontology are also executed and any inferences made by those rules are available for querying. However, unlike [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI the SWRLTab's rule engine], the SQWRL query engine does not modify the underlying OWL ontology. 
 
