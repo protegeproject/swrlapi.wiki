@@ -148,7 +148,7 @@ Using the <tt>sqwrl:notFirstN</tt> negative form, a query to return all but the 
 
 A similar query to return all but the the alphabetically last and second last names can be written: 
 
-Person(?p) ^ hasName(?p, ?name) 
+ Person(?p) ^ hasName(?p, ?name) 
   -> sqwrl:select(?name) ^ sqwrl:orderBy(?name) ^ sqwrl:notLastN(2)
 
 SQWRL provides aliases for the <tt>sqwrl:firstN</tt>, <tt>sqwrl:lastN</tt>, <tt>sqwrl:notFirstN</tt>, and <tt>sqwrl:notLastN</tt> operators. These are <tt>sqwrl:leastN</tt>, <tt>sqwrl:greatestN</tt>, <tt>sqwrl:notLeastN</tt>, and <tt>sqwrl:notGreatestN</tt>, respectively. 
