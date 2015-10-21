@@ -14,5 +14,4 @@ The following is an example of creating instances of these classes from a file-b
   if (format.isPrefixOWLOntologyFormat())
     prefixManager.copyPrefixesFrom(format.asPrefixOWLOntologyFormat().getPrefixName2PrefixMap());
   
-
 More information on how the OWLAPI can be used to create instances of the classes can be found [here] (https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167).
