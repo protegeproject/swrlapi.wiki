@@ -5,7 +5,8 @@ A factory class called <tt>SWRLAPIFactory</tt> is provided to create instances o
   OWLOntology ontology = ... // Create using OWLAPI
   DefaultPrefixManager prefixManager = ... // Create using OWLAPI
   
-  SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology, prefixManager);
+  SWRLRuleEngine ruleEngine 
+    = SWRLAPIFactory.createSWRLRuleEngine(ontology, prefixManager);
  
   ruleEngine.infer();
   
