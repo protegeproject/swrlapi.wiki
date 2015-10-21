@@ -1,6 +1,6 @@
 The SWRL Rule Engine API is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] library for creating and manipulating SWRL rules. 
 
-A factory class called <tt>SWRLAPIFactory</tt> is provided to create instances of a rule engine.  We must first have an  OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface, and an associated prefix manager, which is represented by the class <tt>DefaultPrefixManager</tt>. (Mechanisms for creating  <tt>OWLOntology</tt> and <tt>DefaultPrefixManager</tt> instances using the OWLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/Creating-OWLOntology-and-PrefixManager-Instances-using-the-OWLAPI here].)
+A factory class called <tt>SWRLAPIFactory</tt> is provided to create instances of a rule engine.  We must first have an OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface, and an associated prefix manager, which is represented by the class <tt>DefaultPrefixManager</tt>. (Instructions for creating  <tt>OWLOntology</tt> and <tt>DefaultPrefixManager</tt> instances using the OWLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/Creating-OWLOntology-and-PrefixManager-Instances-using-the-OWLAPI here].)
  
   OWLOntology ontology = ... // Create using OWLAPI
   DefaultPrefixManager prefixManager = ... // Create using OWLAPI
