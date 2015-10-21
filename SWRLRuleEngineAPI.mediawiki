@@ -46,12 +46,14 @@ It will throw an exception if the rule name is invalid.
 
 So, to create a rule and execute it using a SWRL rule engine one can do the following: 
 
- 
- OWLOntology ontology = ... // Create using OWLAPI
- 
- SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
- 
- SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age)" + 
+  
+  OWLOntology ontology = ... // Create using OWLAPI
+  DefaultPrefixManager prefixManager = ... // Create using OWLAPI
+  
+  SWRLRuleEngine ruleEngine 
+    = SWRLAPIFactory.createSWRLRuleEngine(ontology, prefixManager);
+  
+  SWRLAPIRule rule = parser.parse("Person(?p) ^ hasAge(?p, ?age)" + 
                                  " ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
  
- ruleEngine.infer();
+  ruleEngine.infer();
