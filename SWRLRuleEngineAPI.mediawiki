@@ -44,7 +44,7 @@ So, to create a rule and execute it using a SWRL rule engine one can do the foll
   SWRLRuleEngine ruleEngine 
     = SWRLAPIFactory.createSWRLRuleEngine(ontology, prefixManager);
   
-  SWRLAPIRule rule = ruleEngine.createSWRLRule("Person(?p) ^ hasAge(?p, ?age)" + 
-                                 " ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+  SWRLAPIRule rule = ruleEngine.createSWRLRule("IsAdult-Rule",
+    "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
  
   ruleEngine.infer();
