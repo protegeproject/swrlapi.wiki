@@ -17,13 +17,13 @@ As might be inferred, sets do not allow duplicate elements whereas bags do.
 
 A built-in called <tt>sqwrl:makeSet</tt> is provided to construct a set. Its basic form is: 
 
-<pre>sqwrl:makeSet(<set>, <element>)</pre>
+ sqwrl:makeSet(<set>, <element>)
 
 The first argument of this set construction operator specifies the set to be constructed and the second specifies the element to be added to the set. This built-in will construct a single set for a particular query and will place the supplied element into the set. If a variable is specified in the element position then all bindings for that variable in a query will be inserted into the set. 
 
 A built-in called <tt>sqwrl:makeBag</tt> is provided to construct a bag. Its basic form is: 
 
-<pre>sqwrl:makeBag(<bag>, <element>)</pre>
+ sqwrl:makeBag(<bag>, <element>)
 
 The scope of each collection is limited to the query that contains it. 
 
@@ -46,7 +46,7 @@ It may not contain any other SWRL atom types.
 
 Using this approach, a SQWRL query to, say, list the number of persons in an ontology can be written: 
 
-<tt>Person(?p) &#730; sqwrl:makeSet(?s, ?p) &#730; sqwrl:size(?size, ?s) &#8594; sqwrl:select(?size)</tt>
+ Person(?p) &#730; sqwrl:makeSet(?s, ?p) &#730; sqwrl:size(?size, ?s) &#8594; sqwrl:select(?size)
 
 SQWRL also provides standard operators such as <tt>sqwrl:union</tt>, <tt>sqwrl:difference</tt>, <tt>sqwrl:intersection</tt> and so on.
 
@@ -77,11 +77,11 @@ This additional expressivity is supplied by collections that are partitioned by 
 
 A built-in called <tt>sqwrl:groupBy</tt> provides this functionality. The general form of this grouping is: 
 
-<pre>sqwrl:makeSet(<set>, <element>) ^ sqwrl:groupBy(<set>, <group>)</pre>
+ sqwrl:makeSet(<set>, <element>) ^ sqwrl:groupBy(<set>, <group>)
 
 or 
 
-<pre>sqwrl:makeBag(<bag>, <element>) ^ sqwrl:groupBy(<bag>, <group>)</pre>
+ sqwrl:makeBag(<bag>, <element>) ^ sqwrl:groupBy(<bag>, <group>)
 
 This group can contain one or more entities.
 The first argument to the <tt>sqwrl:groupBy</tt> built-in is the collection and the second and (optional) subsequent arguments are the entities to group by.
@@ -89,19 +89,16 @@ Only one grouping can be applied to each collection. This grouping mechanism is 
 
 Using this grouping mechanism, the construction of a set of drugs for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasDrug(?p,?d) &#730; sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) 
-</tt>
+ Patient(?p) ^ hasDrug(?p,?d) &#730; sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) 
 
 Here, a new set is built for each patient matched in the query and all the drugs for each patient are added to their set. 
 
 Using this grouped set, the query to list all patients on more than two drugs can then be written: 
 
-<tt>Patient(?p) ^ hasDrug(?p,?d) &#730;
-sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) &#730;
-sqwrl:size(?n, ?s) ^ swrlb:greaterThan(?n, 2)
-&#8594; sqwrl:select(?p) 
-</tt>
+ Patient(?p) ^ hasDrug(?p,?d) &#730; 
+ sqwrl:makeSet(?s, ?d) ^ sqwrl:groupBy(?s, ?p) &#730; 
+ sqwrl:size(?n, ?s) ^ swrlb:greaterThan(?n, 2)
+ &#8594; sqwrl:select(?p) 
 
 Here, the <tt>sqwrl:size</tt> operator will apply to each individual grouped set. 
 
@@ -111,21 +108,17 @@ More complex groupings will require multiple grouping entities.
 
 For example, to build bags that contain the doses of each drug taken by each patient where each drug is stored in a treatment together with its dose the bags must be grouped by both patients and treatments: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) 
 
 Here, bags will be constructed for each patient and drug combination and the all doses for that combination will be added to them. 
 
 Using this approach, a query to return the number of doses of each drug taken by each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
-sqwrl:size(?n, ?b)
-&#8594; sqwrl:select(?p, ?d, ?n) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
+ sqwrl:size(?n, ?b)
+ &#8594; sqwrl:select(?p, ?d, ?n) 
 
 SQWRL's grouping mechanism dramatically expands the power of the language.
 
@@ -139,67 +132,56 @@ SQWRL supports standard aggregation operators on collections if the elements hav
 
 For example, a query to return the average age of all patients can be written: 
 
-<tt>
-Patient(?p) ^ hasAge(?p, ?age) &#730;
-sqwrl:makeBag(?b, ?age) &#730;
-sqwrl:avg(?avg, ?b)
-&#8594; sqwrl:select(?avg) 
+ Patient(?p) ^ hasAge(?p, ?age) &#730;
+ sqwrl:makeBag(?b, ?age) &#730;
+ sqwrl:avg(?avg, ?b)
+ &#8594; sqwrl:select(?avg) 
 </tt>
 
 A query to list all patients less than the average age in an ontology can be written: 
 
-<tt>
-Patient(?p) ^ hasAge(?p, ?age) &#730;
-sqwrl:makeBag(?b, ?age) &#730;
-sqwrl:avg(?avg, ?b) ^ swrlb:lessThan(?age, ?avg)
-&#8594; sqwrl:select(?p, ?age) 
-</tt>
+ Patient(?p) ^ hasAge(?p, ?age) &#730;
+ sqwrl:makeBag(?b, ?age) &#730;
+ sqwrl:avg(?avg, ?b) ^ swrlb:lessThan(?age, ?avg)
+ &#8594; sqwrl:select(?p, ?age) 
 
 More complex queries can be constructed by combining SQWRL's grouping mechanism with aggregation operators. 
 
 For example, a query to return the average dose of each drug taken by each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
-sqwrl:avg(?avg, ?b)
-&#8594; sqwrl:select(?p, ?d, ?avg) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
+ sqwrl:avg(?avg, ?b)
+ &#8594; sqwrl:select(?p, ?d, ?avg) 
 
 A similar query to return the maximum dose of each drug for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, ?d) ^ hasDose(?t, ?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
-sqwrl:max(?max, ?b)
-&#8594; sqwrl:select(?p, ?d, ?max) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, ?d) ^ hasDose(?t, ?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) &#730;
+ sqwrl:max(?max, ?b)
+ &#8594; sqwrl:select(?p, ?d, ?max) 
 
 Grouped and non grouped collection can also be used in the same query. 
 
 For example, a query to list patients with less than the average DDI dose can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose)  &#730;
-sqwrl:makeBag(?sp, ?dose) ^ sqwrl:groupBy(?sp, ?p) ^ sqwrl:makeBag(?sddi, ?dose)  &#730;
-sqwrl:avg(?avgP, ?sp) ^ sqwrl:avg(?avgDDI, ?sddi) ^
-swrlb:lessThan(?avgP, ?avgDDI)
-&#8594; sqwrl:select(?p) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose)  &#730;
+ sqwrl:makeBag(?sp, ?dose) ^ sqwrl:groupBy(?sp, ?p) ^ sqwrl:makeBag(?sddi, ?dose)  &#730;
+ sqwrl:avg(?avgP, ?sp) ^ sqwrl:avg(?avgDDI, ?sddi) ^
+ swrlb:lessThan(?avgP, ?avgDDI)
+ &#8594; sqwrl:select(?p) 
 
 Any number of collections can be used in the same query. 
 
 For example, a query to list the average doses of drugs taken by patients that are on more than two drugs and where none of those drugs is a beta blocker or an anti-hypertensive can be written: 
 
-<tt>
-Patient(?p) ^ hasDrug(?p,?drug) ^ hasDose(?drug,?dose) ^ BetaBlocker(?bb) ^ AntiHypertensive(?ahtn) &#730;
-sqwrl:makeSet(?s1, ?dose) ^ sqwrl:groupBy(?s1, ?p, ?drug) ^
-sqwrl:makeSet(?s2, ?drug) ^ sqwrl:groupBy(?s2, ?p) ^
-sqwrl:makeSet(?s3, ?bb, ?ahtn) &#730;
-sqwrl:avg(?avg, ?s1) ^ sqwrl:size(?n, ?s2) ^ swrlb:greaterThan(?n, 2) ^
-sqwrl:intersection(?s4, ?s2, ?s3) ^ sqwrl:isEmpty(?s4)
-&#8594; sqwrl:select(?p, ?drug, ?avg)  
-</tt>
+ Patient(?p) ^ hasDrug(?p,?drug) ^ hasDose(?drug,?dose) ^ BetaBlocker(?bb) ^ AntiHypertensive(?ahtn) &#730;
+ sqwrl:makeSet(?s1, ?dose) ^ sqwrl:groupBy(?s1, ?p, ?drug) ^
+ sqwrl:makeSet(?s2, ?drug) ^ sqwrl:groupBy(?s2, ?p) ^
+ sqwrl:makeSet(?s3, ?bb, ?ahtn) &#730;
+ sqwrl:avg(?avg, ?s1) ^ sqwrl:size(?n, ?s2) ^ swrlb:greaterThan(?n, 2) ^
+ sqwrl:intersection(?s4, ?s2, ?s3) ^ sqwrl:isEmpty(?s4)
+ &#8594; sqwrl:select(?p, ?drug, ?avg)  
 
 This query illustrates the use of grouping, counting, aggregation, negation as failure (see [http://protege.cim3.net/cgi-bin/wiki.pl?CollectionsSQWRL#nidBJC below]) and disjunction. 
 
@@ -211,23 +193,19 @@ The <tt>sqwrl:element</tt> built-in can be used to determine if a particular ele
 
 For example, a query to find patients that have more than two treatments and at least one of those is a DDI treatment can be written: 
 
-<tt>
-Patient(?p) ^ hasDrug(?p,?d) &#730;
-sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) &#730;
-sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
-sqwrl:element(DDI, ?sd)
-&#8594; sqwrl:select(?p) 
-</tt>
+ Patient(?p) ^ hasDrug(?p,?d) &#730;
+ sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) &#730;
+ sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
+ sqwrl:element(DDI, ?sd)
+ &#8594; sqwrl:select(?p) 
 
 A similar query to list the drugs taken by patients with more than two treatments can be written: 
 
-<tt>
-Patient(?p) ^ hasDrug(?p,?d) RING
-sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) &#730;
-sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
-sqwrl:element(?e, ?sd)
-&#8594; sqwrl:select(?p, ?e) 
-</tt>
+ Patient(?p) ^ hasDrug(?p,?d) RING
+ sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) &#730;
+ sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
+ sqwrl:element(?e, ?sd)
+ &#8594; sqwrl:select(?p, ?e) 
 
 The negative <tt>sqwrl:notElement</tt> variant is also provided. 
 
@@ -237,12 +215,10 @@ By default, collections are unordered. However, if all the elements in a collect
 
 For example, using the <tt>sqwrl:least</tt> built-in, a query to return the lowest DDI dose for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
-sqwrl:least(?leastDose, ?b) ^ swrlb:equal(?leastDose, ?dose)
-&#8594; sqwrl:select(?p, ?leastDose) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
+ sqwrl:least(?leastDose, ?b) ^ swrlb:equal(?leastDose, ?dose)
+ &#8594; sqwrl:select(?p, ?leastDose) 
 
 SQWRL provides aliases for the <tt>sqwrl:least</tt> and  <tt>sqwrl:greatest</tt> operators.
 These are <tt>sqwrl:first</tt> and <tt>sqwrl:last</tt>, respectively. 
@@ -251,23 +227,19 @@ A built-in called <tt>sqwrl:nth</tt> allows the selection of an arbitrary result
 
 Using this operator, a query to, for example, return the third lowest DDI doses for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
-sqwrl:nth(?third, ?b, 3) ^ swrlb:equal(?third, ?dose)
-&#8594; sqwrl:select(?p, ?third) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
+ sqwrl:nth(?third, ?b, 3) ^ swrlb:equal(?third, ?dose)
+ &#8594; sqwrl:select(?p, ?third) 
 
 A variant called <tt>sqwrl:nthLast</tt> can be used to select relative to the end of a collection. 
 
 Using this operator, a query to, for example, return the third highest DDI doses for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
-sqwrl:nthLast(?thirdLast, ?b, 3) ^ swrlb:equal(?thirdLast, ?dose)
-&#8594; sqwrl:select(?p, ?thirdLast) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
+ sqwrl:nthLast(?thirdLast, ?b, 3) ^ swrlb:equal(?thirdLast, ?dose)
+ &#8594; sqwrl:select(?p, ?thirdLast) 
 
 This built-in also has an alias called <tt>sqwrl:nthGreatest</tt>. 
 
