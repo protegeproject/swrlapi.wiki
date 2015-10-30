@@ -47,7 +47,7 @@ The SWRLAPI provides a framework for implementing and managing an [http://www.w3
 
 === SWRL Rule Engine Bridge === 
 
-The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineBridge SWRL Rule Engine Bridge FAQ] for more details. A [https://www.drools.org Drools]-based rule engine built using this infrastructure is described here [https://github.com/protegeproject/swrlapi-drools-engine/wiki here]. A user interface called the SWRL Drools Tab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here].
+The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineBridge SWRL Rule Engine Bridge FAQ] for more details. A [https://www.drools.org Drools]-based rule engine built using this infrastructure is described [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLAPI-Drools-Engine here]. A user interface called the SWRL Drools Tab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here].
 
 == Citing in Publications  ==
 
