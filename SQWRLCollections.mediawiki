@@ -46,7 +46,7 @@ It may not contain any other SWRL atom types.
 
 Using this approach, a SQWRL query to, say, list the number of persons in an ontology can be written: 
 
- Person(?p) &#730; sqwrl:makeSet(?s, ?p) &#730; sqwrl:size(?size, ?s) &#8594; sqwrl:select(?size)
+ Person(?p) ˚ sqwrl:makeSet(?s, ?p) ˚ sqwrl:size(?size, ?s) -> sqwrl:select(?size)
 
 SQWRL also provides standard operators such as <tt>sqwrl:union</tt>, <tt>sqwrl:difference</tt>, <tt>sqwrl:intersection</tt> and so on.
 
