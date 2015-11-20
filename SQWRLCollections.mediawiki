@@ -183,7 +183,7 @@ For example, a query to list the average doses of drugs taken by patients that a
  sqwrl:intersection(?s4, ?s2, ?s3) ^ sqwrl:isEmpty(?s4)
  -> sqwrl:select(?p, ?drug, ?avg)  
 
-This query illustrates the use of grouping, counting, aggregation, negation as failure (see [http://protege.cim3.net/cgi-bin/wiki.pl?CollectionsSQWRL#nidBJC below]) and disjunction. 
+This query illustrates the use of grouping, counting, aggregation, negation as failure (see [https://github.com/protegeproject/swrlapi/wiki/SQWRLCollections#Negation_As_Failure below]) and disjunction. 
 
 As can be seen from this query, set operations can be applied to grouped and non grouped collections simultaneously and both types of collections can be used in the same operator. 
 
@@ -396,9 +396,9 @@ As mentioned, only built-ins can be used in SQWRL's collection operation clause.
 
 For example, using the <tt>swrlm:eval</tt> built-in from the [https://github.com/protegeproject/swrlapi/wiki/MathematicalBuiltInLibrary mathematical expressions built-in library], a query to list patients with DDI doses greater than 10% of the average DDI dose can be written: 
 
- Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose) ˚
- sqwrl:makeBag(?bp, ?dose) ^ sqwrl:groupBy(?bp, ?p) ^ sqwrl:makeBag(?bddi, ?dose) ˚
- sqwrl:avg(?avgP, ?bp) ^ sqwrl:avg(?avgDDI, ?bddi) ^
+ Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?d) ˚
+ sqwrl:makeBag(?bpd, ?d) ^ sqwrl:groupBy(?bpd, ?p) ^ sqwrl:makeBag(?bddi, ?d) ˚
+ sqwrl:avg(?avgP, ?bpd) ^ sqwrl:avg(?avgDDI, ?bddi) ^
  swrlm:eval(?r, "(avgP - avgDDI) / avgDDI * 100", ?avgP, ?avgDDI) ^
  swrlb:greaterThan(?r, 10)
  -> sqwrl:select(?p, ?avgP, ?avgDDI) 
