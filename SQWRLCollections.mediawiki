@@ -46,7 +46,8 @@ It may not contain any other SWRL atom types.
 
 Using this approach, a SQWRL query to, say, list the number of persons in an ontology can be written: 
 
- Person(?p) ˚ sqwrl:makeSet(?s, ?p) ˚ sqwrl:size(?size, ?s) -> sqwrl:select(?size)
+ Person(?p) ˚ sqwrl:makeSet(?s, ?p) ˚ sqwrl:size(?size, ?s) 
+ -> sqwrl:select(?size)
 
 SQWRL also provides standard operators such as <tt>sqwrl:union</tt>, <tt>sqwrl:difference</tt>, <tt>sqwrl:intersection</tt> and so on.
 
@@ -117,7 +118,8 @@ Using this approach, a query to return the number of doses of each drug taken by
 
  Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) ˚
  sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) ˚
- sqwrl:size(?n, ?b) -> sqwrl:select(?p, ?d, ?n) 
+ sqwrl:size(?n, ?b) 
+ -> sqwrl:select(?p, ?d, ?n) 
 
 SQWRL's grouping mechanism dramatically expands the power of the language.
 
@@ -133,7 +135,8 @@ For example, a query to return the average age of all patients can be written:
 
  Patient(?p) ^ hasAge(?p, ?age) ˚ 
  sqwrl:makeBag(?b, ?age) ˚
- sqwrl:avg(?avg, ?b) -> sqwrl:select(?avg) 
+ sqwrl:avg(?avg, ?b) 
+-> sqwrl:select(?avg) 
 
 A query to list all patients less than the average age in an ontology can be written: 
 
@@ -154,16 +157,17 @@ A similar query to return the maximum dose of each drug for each patient can be 
 
  Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, ?d) ^ hasDose(?t, ?dose) ˚
  sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) ˚
- sqwrl:max(?max, ?b) -> sqwrl:select(?p, ?d, ?max) 
+ sqwrl:max(?max, ?b) 
+ -> sqwrl:select(?p, ?d, ?max) 
 
 Grouped and non grouped collection can also be used in the same query. 
 
 For example, a query to list patients with less than the average DDI dose can be written: 
 
- Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose) ˚
- sqwrl:makeBag(?sp, ?dose) ^ sqwrl:groupBy(?sp, ?p) ^ sqwrl:makeBag(?sddi, ?dose) ˚
- sqwrl:avg(?avgP, ?sp) ^ sqwrl:avg(?avgDDI, ?sddi) ^
- swrlb:lessThan(?avgP, ?avgDDI)
+ Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?d) ˚
+ sqwrl:makeBag(?spd, ?d) ^ sqwrl:groupBy(?spd, ?p) ^ sqwrl:makeBag(?sddi, ?d) ˚
+ sqwrl:avg(?avgPD, ?spd) ^ sqwrl:avg(?avgDDI, ?sddi) ^
+ swrlb:lessThan(?avgPD, ?avgDDI)
  -> sqwrl:select(?p) 
 
 Any number of collections can be used in the same query. 
@@ -192,14 +196,16 @@ For example, a query to find patients that have more than two treatments and at 
  Patient(?p) ^ hasDrug(?p,?d) ˚
  sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) ˚
  sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
- sqwrl:element(DDI, ?sd) -> sqwrl:select(?p) 
+ sqwrl:element(DDI, ?sd) 
+ -> sqwrl:select(?p) 
 
 A similar query to list the drugs taken by patients with more than two treatments can be written: 
 
  Patient(?p) ^ hasDrug(?p,?d) ˚
  sqwrl:makeSet(?sd, ?d) ^ sqwrl:groupBy(?sd, ?p) ˚
  sqwrl:size(?sd, ?size) ^ swrlb:greaterThan(?size, 2) ^
- sqwrl:element(?e, ?sd) -> sqwrl:select(?p, ?e) 
+ sqwrl:element(?e, ?sd) 
+ -> sqwrl:select(?p, ?e) 
 
 The negative <tt>sqwrl:notElement</tt> variant is also provided. 
 
@@ -245,7 +251,8 @@ For example, a query to retrieve all patients that have a lowest dose of 3.0 can
 
  Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) ˚
  sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) ˚
- sqwrl:least(3.0, ?b) -> sqwrl:select(?p) 
+ sqwrl:least(3.0, ?b) 
+ -> sqwrl:select(?p) 
 
 A more complex variant to return patients that have the same lowest dose of DDI and AZT can be written: 
 
@@ -268,7 +275,6 @@ The <tt>sqwrl:nthSlice</tt> operator provides the most basic form of this select
 It supports the selection of collection of a specified size starting at an arbitrary result row. 
 
 Using this operator, a query to calculate the average of the third through the fifth lowest DDI doses for each patient can be written: 
-
 
  Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) ˚
  sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) ˚
@@ -340,12 +346,10 @@ For example, a built-in called <tt>sqwrl:notNth</tt> provides the negative form 
 
 Using it, a query to return, for example, all but the third lowest DDI doses for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
-sqwrl:notNth(?notThirdB, ?b, 3) ^ swrlb:contains(?notThirdB, ?e)
-&#8594; sqwrl:select(?p, ?e) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) ˚
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) ˚
+ sqwrl:notNth(?notThirdB, ?b, 3) ^ swrlb:contains(?notThirdB, ?e)
+ -> sqwrl:select(?p, ?e) 
 
 The <tt>sqwrl:notNthLast</tt> form is also supported. 
 
@@ -353,12 +357,10 @@ SQWRL also supports the operators <tt>sqwrl:notGreatestN</tt>, <tt>sqwrl:notLeas
 
 Using the negative form of <tt>sqwrl:notGreatestN</tt>, a query to return all DDI doses ''except'' the lowest three doses for each patient can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) &#730;
-sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) &#730;
-sqwrl:notLeastN(?notLeast3DosesC, ?b, 3) ^ swrlb:contains(?notLeast3DosesC, ?e)
-&#8594; sqwrl:select(?p, ?e) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, DDI) ^ hasDose(?tr, ?dose) ˚
+ sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p) ˚
+ sqwrl:notLeastN(?notLeast3DosesC, ?b, 3) ^ swrlb:contains(?notLeast3DosesC, ?e)
+ -> sqwrl:select(?p, ?e) 
 
 SQWRL provides aliases for the <tt>sqwrl:notFirstN</tt>, <tt>sqwrl:notLastN</tt>, and <tt>sqwrl:notNthLastSlice</tt> operators. These are <tt>sqwrl:notLeastN</tt>, <tt>sqwrl:notGreatestN</tt>, and <tt>sqwrl:notNthGreatestSlice</tt> respectively. 
 
@@ -368,13 +370,11 @@ SQWRL provides a number of operators to compare collections. The basic operator 
 
 Using this operator, a query to return patients that are on exactly the drugs DDI and AZT (and no other known drugs) can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) &#730;
-sqwrl:makeSet(?pds, ?d) ^ sqwrl:groupBy(?pds, ?p) ^
-sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) &#730;
-sqwrl:equal(?pds, ?ds)
-&#8594; sqwrl:select(?p) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) ˚
+ sqwrl:makeSet(?pds, ?d) ^ sqwrl:groupBy(?pds, ?p) ^
+ sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) ˚
+ sqwrl:equal(?pds, ?ds)
+ -> sqwrl:select(?p) 
 
 The negative <tt>sqwrl:notEqual</tt> variant is also provided. 
 
@@ -382,13 +382,11 @@ A <tt>sqwrl:contains</tt> operator can be used to see if one collection contains
 
 Using this operator, the above query can be modified to return patients that are drugs DDI and AZT (and possibly other drugs) as follows: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) &#730;
-sqwrl:makeSet(?pds, ?d) ^ sqwrl:groupBy(?pds, ?p) ^
-sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) &#730;
-sqwrl:contains(?pds, ?ds)
-&#8594; sqwrl:select(?p) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?tr) ^ hasDrug(?tr, ?d) ˚
+ sqwrl:makeSet(?pds, ?d) ^ sqwrl:groupBy(?pds, ?p) ^
+ sqwrl:makeSet(?ds, DDI) ^ sqwrl:makeSet(?ds, AZT) ˚
+ sqwrl:contains(?pds, ?ds)
+ -> sqwrl:select(?p) 
 
 Again, the negative <tt>sqwrl:notContians</tt> variant is provided. 
 
@@ -398,25 +396,21 @@ Again, the negative <tt>sqwrl:notContians</tt> variant is provided.
 
 For example, using the <tt>swrlm:eval</tt> built-in from the [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTabMathematicalBuiltIns mathematical expressions built-in library], a query to list patients with DDI doses greater than 10% of the average DDI dose can be written: 
 
-<tt>
-Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose)  &#730;
-sqwrl:makeBag(?bp, ?dose) ^ sqwrl:groupBy(?bp, ?p) ^ sqwrl:makeBag(?bddi, ?dose)  &#730;
-sqwrl:avg(?avgP, ?bp) ^ sqwrl:avg(?avgDDI, ?bddi) ^
-swrlm:eval(?r, "(avgP - avgDDI) / avgDDI * 100", ?avgP, ?avgDDI) ^
-swrlb:greaterThan(?r, 10)
-&#8594; sqwrl:select(?p, ?avgP, ?avgDDI) 
-</tt>
+ Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose) ˚
+ sqwrl:makeBag(?bp, ?dose) ^ sqwrl:groupBy(?bp, ?p) ^ sqwrl:makeBag(?bddi, ?dose) ˚
+ sqwrl:avg(?avgP, ?bp) ^ sqwrl:avg(?avgDDI, ?bddi) ^
+ swrlm:eval(?r, "(avgP - avgDDI) / avgDDI * 100", ?avgP, ?avgDDI) ^
+ swrlb:greaterThan(?r, 10)
+ -> sqwrl:select(?p, ?avgP, ?avgDDI) 
 
 Collection operators can also work with arguments bound by built-ins. 
 
 For example, using the <tt>tbox:isSuperClassOf</tt> built-in in the [XXX?SWRLTBoxBuiltIns TBox built-in library], a query to retrieve the shared superclasses of classes called <tt>Male</tt> and <tt>Female</tt> can be written: 
 
-<tt>
-tbox:isSuperClassOf(?sm, Male) ^ tbox:isSuperClassOf(?sf, Female) &#730;
-sqwrl:makeSet(?sms, ?sm) ^ sqwrl:makeSet(?sfm, ?sf) &#730;
-sqwrl:intersection(?r, ?sms, ?sfm) ^ sqwrl:element(?e, ?r)
-&#8594; sqwrl:select(?e) 
-</tt>
+ tbox:isSuperClassOf(?sm, Male) ^ tbox:isSuperClassOf(?sf, Female) ˚
+ sqwrl:makeSet(?sms, ?sm) ^ sqwrl:makeSet(?sfm, ?sf) ˚
+ sqwrl:intersection(?r, ?sms, ?sfm) ^ sqwrl:element(?e, ?r)
+ -> sqwrl:select(?e) 
 
 == Negation As Failure  ==
 
@@ -425,12 +419,10 @@ Queries that require [http://en.wikipedia.org/wiki/Negation_as_failure negation 
 For example, in an ontology with a class <tt>Drug</tt> and various subclasses, including the class <tt>BetaBlocker</tt>, a query to list the number of drugs that are not individuals
 of type beta-blocker can be written: 
 
-<tt>
-Drug(?d) ^ BetaBlocker(?bbd) &#730;
-sqwrl:makeSet(?s1, ?d) ^ sqwrl:makeSet(?s2, ?bbd) &#730;
-sqwrl:difference(?s3, ?s1, ?s2) ^ sqwrl:size(?n, ?s3)
-&#8594; sqwrl:select(?n)
-</tt>
+ Drug(?d) ^ BetaBlocker(?bbd) ˚
+ sqwrl:makeSet(?s1, ?d) ^ sqwrl:makeSet(?s2, ?bbd) ˚
+ sqwrl:difference(?s3, ?s1, ?s2) ^ sqwrl:size(?n, ?s3)
+ -> sqwrl:select(?n)
 
 Using this set difference approach, SQWRL can effectively provide negation as failure in queries.
 
@@ -442,11 +434,9 @@ Disjunction can be supported using the set union operator.
 
 For example, a query to list the number of beta-blocker or anti-hypertensive drugs can be written: 
 
-<tt>
-AntiHypertensive(?htnd) ^ BetaBlocker(?bbd) &#730;
-sqwrl:makeSet(?s1, ?htnd) ^ sqwrl:makeSet(?s2, ?bbd) &#730;
-sqwrl:union(?s3, ?s1, ?s2) ^ sqwrl:size(?n, ?s3)
-&#8594; sqwrl:select(?n)  
-</tt>
+ AntiHypertensive(?htnd) ^ BetaBlocker(?bbd) ˚
+ sqwrl:makeSet(?s1, ?htnd) ^ sqwrl:makeSet(?s2, ?bbd) ˚
+ sqwrl:union(?s3, ?s1, ?s2) ^ sqwrl:size(?n, ?s3)
+ -> sqwrl:select(?n)  
 
 This example assumes that the class <tt>AntiHypertensive</tt> is also a subclass of <tt>Drug</tt>. 
