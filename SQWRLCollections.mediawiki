@@ -256,13 +256,13 @@ For example, a query to retrieve all patients that have a lowest dose of 3.0 can
 
 A more complex variant to return patients that have the same lowest dose of DDI and AZT can be written: 
 
-Person(?p) ^
-hasTreatment(?p, ?trDDI) ^ hasDrug(?trDDI, DDI) ^ hasDose(?trDDI, ?doseDDI) ^
-hasTreatment(?p, ?trAZT) ^ hasDrug(?trAZT, AZT) ^ hasDose(?trAZT, ?doseAZT) ˚
-sqwrl:makeBag(?bDDI, ?doseDDI) ^ sqwrl:groupBy(?bDDI, ?p) ^
-sqwrl:makeBag(?bAZT, ?doseAZT) ^ sqwrl:groupBy(?bAZT, ?p) ˚
-sqwrl:least(?lowestDose, ?bDDI) &#8743; sqwrl:least(?lowestDose, ?bAZT)
--> sqwrl:select(?p, ?lowestDose) 
+ Person(?p) ^
+ hasTreatment(?p, ?trDDI) ^ hasDrug(?trDDI, DDI) ^ hasDose(?trDDI, ?doseDDI) ^
+ hasTreatment(?p, ?trAZT) ^ hasDrug(?trAZT, AZT) ^ hasDose(?trAZT, ?doseAZT) ˚
+ sqwrl:makeBag(?bDDI, ?doseDDI) ^ sqwrl:groupBy(?bDDI, ?p) ^
+ sqwrl:makeBag(?bAZT, ?doseAZT) ^ sqwrl:groupBy(?bAZT, ?p) ˚
+ sqwrl:least(?lowestDose, ?bDDI) &#8743; sqwrl:least(?lowestDose, ?bAZT)
+ -> sqwrl:select(?p, ?lowestDose) 
 
 == Retrieving Sub-Collections from a Collection  ==
 
@@ -392,9 +392,9 @@ Again, the negative <tt>sqwrl:notContians</tt> variant is provided.
 
 == Interoperation with Built-in Libraries  ==
 
-[http://protege.cim3.net/cgi-bin/wiki.pl?CollectionsSQWRL#nidB93 As mentioned], only built-ins can be used in SQWRL's collection operation clause. However, there is no restriction on the these built-ins. Built-ins from any SWRL library can be used. 
+As mentioned, only built-ins can be used in SQWRL's collection operation clause. However, there is no restriction on the these built-ins. Built-ins from any SWRL library can be used. 
 
-For example, using the <tt>swrlm:eval</tt> built-in from the [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLTabMathematicalBuiltIns mathematical expressions built-in library], a query to list patients with DDI doses greater than 10% of the average DDI dose can be written: 
+For example, using the <tt>swrlm:eval</tt> built-in from the [https://github.com/protegeproject/swrlapi/wiki/MathematicalBuiltInLibrary mathematical expressions built-in library], a query to list patients with DDI doses greater than 10% of the average DDI dose can be written: 
 
  Patient(?p) ^ hasTreatment(?p, ?t) ^ hasDrug(?t, DDI) ^ hasDose(?t, ?dose) ˚
  sqwrl:makeBag(?bp, ?dose) ^ sqwrl:groupBy(?bp, ?p) ^ sqwrl:makeBag(?bddi, ?dose) ˚
@@ -404,13 +404,6 @@ For example, using the <tt>swrlm:eval</tt> built-in from the [http://protege.cim
  -> sqwrl:select(?p, ?avgP, ?avgDDI) 
 
 Collection operators can also work with arguments bound by built-ins. 
-
-For example, using the <tt>tbox:isSuperClassOf</tt> built-in in the [XXX?SWRLTBoxBuiltIns TBox built-in library], a query to retrieve the shared superclasses of classes called <tt>Male</tt> and <tt>Female</tt> can be written: 
-
- tbox:isSuperClassOf(?sm, Male) ^ tbox:isSuperClassOf(?sf, Female) ˚
- sqwrl:makeSet(?sms, ?sm) ^ sqwrl:makeSet(?sfm, ?sf) ˚
- sqwrl:intersection(?r, ?sms, ?sfm) ^ sqwrl:element(?e, ?r)
- -> sqwrl:select(?e) 
 
 == Negation As Failure  ==
 
