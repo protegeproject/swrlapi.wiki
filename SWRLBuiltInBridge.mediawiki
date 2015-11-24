@@ -33,18 +33,18 @@ This implementation class could look something like the following:
  import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
  import org.swrlapi.builtins.exceptions.SWRLBuiltInException;
  
-  public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
-  {
+ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
+ {
    public SWRLBuiltInLibraryImpl() { super("SWRLCoreBuiltIns"); }
    public void reset() { ... }
    ....
    // Built-in method definitions here
    ....
-  }
+ }
 
 Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> class should have a signature of the form: 
 
- public boolean ''builtInName''(List<BuiltInArgument> arguments) throws SWRLBuiltInException 
+ public boolean <name>(List<BuiltInArgument> arguments) throws SWRLBuiltInException 
 
 The single arguments parameter is a list containing one or more <tt>SWRLBuiltInArgument</tt> objects. The most common types of arguments that can be passed to built-in methods are (1) <tt>SWRLIndividualBuiltInArgument</tt> objects, (2) <tt>SWRLLiteralValueBuiltInArgument</tt> objects, (3) <tt>SWRLClassBuiltInArgument</tt> objects, and (4) <tt>SWRLObjectPropertyBuiltInArgument</tt> objects, and (5) <tt>SWRLDataPropertyBuiltInArgument</tt> objects.
 
