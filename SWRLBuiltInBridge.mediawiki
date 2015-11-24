@@ -32,7 +32,7 @@ This implementation class could look something like the following:
  
  import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
  import org.swrlapi.builtins.exceptions.SWRLBuiltInException;
-
+ 
   public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
    public SWRLBuiltInLibraryImpl() { super("SWRLCoreBuiltIns"); }
@@ -139,7 +139,6 @@ Unbound arguments can potentially occur in any positions. For example, the SWRL 
 Unbound arguments may have more than one valid binding that satisfies the built-in. For example, the built-in invocation <tt>swrlb:abs(7, ?x)</tt> could be satisfied by both 7 and -7 as bindings for the variable <tt>x</tt>. A class called <tt>SWRLMultiValueVariableBuiltInArgument</tt> is provided to return arguments in this multiple-value situation. A multi-argument holds a list of <tt>SWRLBuiltInArgument</tt> objects. Arguments can be added to a multi-argument using the <tt>addArgument</tt> call. 
 
 The following is an example of an integer implementation of the <tt>swrlb:abs</tt> built-in that returns a multi-argument. 
-
  
  public boolean abs(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
@@ -147,20 +146,20 @@ The following is an example of an integer implementation of the <tt>swrlb:abs</t
   final int argument1Number = 0, argument2Number = 1, numberOfArguments = 2;
   boolean result, isFirstArgumentUnbound, isSecondArgumentUnbound;
   int firstArgument, secondArgument;
- 
+   
   checkNumberOfArgumentsEqualTo(numberOfArguments, arguments.size());
   isFirstArgumentUnbound = isUnboundArgument(argument1Number, arguments);
   isSecondArgumentUnbound = isUnboundArgument(argument2Number, arguments);
- 
+  
   if (!isFirstArgumentUnbound && isSecondArgumentUnbound) {
    SWRLMultiValueVariableBuiltInArgument multiArgument 
      = createSWRLMultiValueVariableBuiltInArgument();
- 
+  
    firstArgument = getArgumentAsAnInteger(argument1Number, arguments);
- 
+  
    multiArgument.addArgument(createDataValueArgument(firstArgument));
    multiArgument.addArgument(createDataValueArgument(-firstArgument));
-
+  
    arguments.get(argument2Number).setResult(multiArgument);
     
    result = !multiArgument.hasNoArguments();
@@ -229,10 +228,11 @@ specified by the optional subsequent arguments. If the first argument is unbound
  
   checkNumberOfArgumentsAtLeast(minimumNumberOfArguments, arguments.size());
  
-  String expression = getArgumentAsAString(expressionArgNumber, arguments); // Get the expression
+  String expression = getArgumentAsAString(expressionArgNumber, arguments); 
  
   if (arguments.size() > minumumNumberOfArguments) { // We have variable arguments
-   List<SWRLBuiltInArgument> variableArguments = arguments.subList(minumumNumberOfArguments, arguments.size());
+   List<SWRLBuiltInArgument> variableArguments 
+     = arguments.subList(minumumNumberOfArguments, arguments.size());
  
    checkForUnboundArguments(variableArguments, "unexpected unbound expression argument");
    checkForNonVariableArguments(variableArguments, "unexpected non variable argument");
