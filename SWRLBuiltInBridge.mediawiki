@@ -6,9 +6,7 @@ SWRL provides a very powerful extension mechanism that allows user-defined metho
 
 An example use of a core SWRL mathematical built-in called <tt>swrlb:greaterThanOrEqual</tt> to indicate that a person with an age of 18 or greater is an adult is: 
 
-<tt>
-Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThanOrEqual(?age, 18) &#8594; Adult(?p) 
-</tt>
+ Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThanOrEqual(?age, 18) -> Adult(?p) 
 
 When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of 18 or greater as members of the class <tt>Adult</tt>. The <tt>swrlb</tt> qualifier before the built-in name indicates the alias of the namespace containing the built-in definition. In this case, it indicates that the built-in comes from the core SWRL built-in ontology. 
 
@@ -46,9 +44,7 @@ This implementation class could look something like the following:
 
 Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> class should have a signature of the form: 
 
-<tt>
-public boolean ''builtInName''(List<BuiltInArgument> arguments) throws SWRLBuiltInException 
-</tt>
+ public boolean ''builtInName''(List<BuiltInArgument> arguments) throws SWRLBuiltInException 
 
 The single arguments parameter is a list containing one or more <tt>SWRLBuiltInArgument</tt> objects. The most common types of arguments that can be passed to built-in methods are (1) <tt>SWRLIndividualBuiltInArgument</tt> objects, (2) <tt>SWRLLiteralValueBuiltInArgument</tt> objects, (3) <tt>SWRLClassBuiltInArgument</tt> objects, and (4) <tt>SWRLObjectPropertyBuiltInArgument</tt> objects, and (5) <tt>SWRLDataPropertyBuiltInArgument</tt> objects.
 
@@ -67,7 +63,6 @@ Each built-in class must declare the exception <tt>SWRLBuiltInException</tt>. Th
 The SWRL built-in specification states that a built-in should evaluate to <tt>false</tt> if it is supplied with invalid arguments. So, strictly speaking, a built-in should not throw an exception if it is supplied with invalid arguments but should simply return <tt>false</tt>. However, debugging of rule bases could be difficult if this approach were adopted. Built-in implementors are free to not throw exceptions and adopt the more formally correct semantics by simply returning <tt>false</tt> on any error conditions. 
 
 Here is an example Java method defining a built-in called <tt>stringEqualIgnoreCase</tt> from the core SWRL built-in library: 
-
  
  public boolean stringEqualIgnoreCase(List<BuiltInArgument> arguments) 
    throws SWRLBuiltInException
@@ -186,7 +181,6 @@ They must first check if the relevant argument is unbound and if it is they will
 If the argument is bound, the built-in will process the other bound arguments and test the result for equality with the bound relevant argument. 
 
 For example, here is a built-in that takes two arguments, converts the second to a lower case, and (1) if the first argument is unbound, binds the result to the first argument, and returns <tt>true</tt>, or (2) if the first argument is bound, determines if the second argument is equal to this argument, and returns <tt>true</tt> if it is, and <tt>false</tt> otherwise. 
-
  
  public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
@@ -210,14 +204,13 @@ Each method takes three arguments.
 The first the the argument list passed to the built-in, the second is the number of the result argument, and the final argument is a result argument of a particular type. Standard types such as strings, integers, floats, and so on are supported. These methods examine the result argument and (1) bind it to the result argument if it is unbound, or (2) if it is bound, compare its value to the passed result value. 
 
 Here, for example, is the above <tt>toLowerCase</tt> built-in implemented using the string result variant of these methods: 
-
  
  public boolean toLowerCase(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
   final int resultArgNumber = 0, sourceArgNumber = 1;
   String opResult = getArgumentAsAString(sourceArgNumber, arguments).toLowerCase();
- 
+  
   return processResultArgument(arguments, resultArgNumber, opResult);
  }
 
@@ -227,7 +220,6 @@ Some built-ins may wish to be able to access the names of variables passed as ar
 
 The following example shows an implementation of a built-in that uses this mechanism. It returns <tt>true</tt> if the first argument is equal to the mathematical expression specified in the second argument, which may use the values and variable names
 specified by the optional subsequent arguments. If the first argument is unbound, it binds it to the result of the expression. It uses the [https://sourceforge.net/projects/jep/ Java Math Expression Parser library] to perform the calculation. 
-
  
  public boolean eval(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
@@ -245,8 +237,8 @@ specified by the optional subsequent arguments. If the first argument is unbound
    checkForUnboundArguments(variableArguments, "unexpected unbound expression argument");
    checkForNonVariableArguments(variableArguments, "unexpected non variable argument");
  
-   for (SWRLBuiltInArgument argument : variableArguments) { // Find the variable name and value of each argument
-    String variableName = argument.getVariableName(); // We will have already checked that they are all variables
+   for (SWRLBuiltInArgument argument : variableArguments) { 
+    String variableName = argument.getVariableName(); 
     double variableValue = getArgumentAsADouble(argument);
     getJEP().addVariable(variableName, variableValue);
    }
@@ -256,11 +248,13 @@ specified by the optional subsequent arguments. If the first argument is unbound
  
   getJEP().parseExpression(expression);
   if (getJEP().hasError()) 
-   throw new SWRLBuiltInException("exception parsing expression '" + expression + "': " + getJEP().getErrorInfo());
+   throw new SWRLBuiltInException("exception parsing expression '" + expression +
+                                  "': " + getJEP().getErrorInfo());
   opResult = getJEP().getValue();
   if (getJEP().hasError()) 
-   throw new SWRLBuiltInException("exception parsing expression '" + expression + "': " + getJEP().getErrorInfo());
- 
+   throw new SWRLBuiltInException("exception parsing expression '" + expression + 
+                                  "': " + getJEP().getErrorInfo());
+  
   // Evaluate the result and assign result to first argument if necessary
  
    if (isUnboundArgument(resultArgNumber, arguments)) {
@@ -281,7 +275,6 @@ The <tt>SWRLBuiltInException</tt> class can be used for any other exceptions thr
 
 The following built-in shows the use of the implementor-thrown exceptions <tt>SWRLBuiltInMethodException</tt> and <tt>SWRLInvalidBuiltInArgumentException</tt>.
 The method is expecting a single string argument containing the name of a car and determines if it is manufactured in Japan. 
-
  
  public boolean isJapaneseCar(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
