@@ -90,10 +90,12 @@ So, a complete example to create a query and execute it using a SQWRL query engi
  // Create SQWRL query engine using the SWRLAPI
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
  
+ // Create and execute a SQWRL query
  SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
    "Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary)" +
    " -> sqwrl:select(?name, ?salary)");
  
+ // Process the results of the SQWRL query
  while (result.next()) {
    System.out.println("Name: " + result.getLiteral("name").getString());
    System.out.println("Salary: " + result.getLiteral("salary").getInt());
