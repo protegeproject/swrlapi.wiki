@@ -39,7 +39,7 @@ The [https://github.com/owlcs/owlapi OWLAPI] can be used to programmatically cre
 A <tt>SWRLParseException</tt> will be thrown if the rule text is not valid. 
 
 So, to create a rule and execute it using a SWRL rule engine one can do the following: 
-
+ 
  // Create OWLOntology instance using the OWLAPI
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
  OWLOntology ontology 
