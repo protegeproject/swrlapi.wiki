@@ -40,14 +40,17 @@ A <tt>SWRLParseException</tt> will be thrown if the rule text is not valid.
 
 So, to create a rule and execute it using a SWRL rule engine one can do the following: 
 
-  
-  OWLOntology ontology = ... // Create using OWLAPI
-  DefaultPrefixManager prefixManager = ... // Create using OWLAPI
-  
-  SWRLRuleEngine ruleEngine 
-    = SWRLAPIFactory.createSWRLRuleEngine(ontology, prefixManager);
-  
-  SWRLAPIRule rule = ruleEngine.createSWRLRule("IsAdult-Rule",
-    "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+ // Create OWLOntology instance using the OWLAPI
+ OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
+ OWLOntology ontology 
+   = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
  
-  ruleEngine.infer();
+ // Create a SWRL rule engine using the SWRLAPI  
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
+ 
+ // Create a SWRL rule  
+ SWRLAPIRule rule = ruleEngine.createSWRLRule("IsAdult-Rule",
+   "Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> Adult(?p)");
+ 
+ // Run the rule engine
+ ruleEngine.infer();
