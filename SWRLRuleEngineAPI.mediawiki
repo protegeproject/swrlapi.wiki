@@ -1,14 +1,15 @@
 The SWRL Rule Engine API is a [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] component for creating and manipulating SWRL rules. 
 
-A factory class called <tt>SWRLAPIFactory</tt> is provided to create instances of a rule engine.  We must first have an OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface, and an associated prefix manager, which is represented by the class <tt>DefaultPrefixManager</tt>. (Instructions for creating  <tt>OWLOntology</tt> and <tt>DefaultPrefixManager</tt> instances using the OWLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/Creating-OWLOntology-and-PrefixManager-Instances-using-the-OWLAPI here].)
+A factory class called <tt>SWRLAPIFactory</tt> can be used to create instances of a rule engine.  We must first have an OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface. 
  
  // Create OWLOntology instance using the OWLAPI
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
- OWLOntology ontology = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
+ OWLOntology ontology 
+   = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
   
-  SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
+ SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
  
-  ruleEngine.infer();
+ ruleEngine.infer();
   
 An exception called <tt>SWRLRuleEngineException</tt> will be thrown if an error occurs on rule engine creation. 
 
