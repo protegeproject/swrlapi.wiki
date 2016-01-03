@@ -43,7 +43,7 @@ So, to create a rule and execute it using a SWRL rule engine one can do the foll
  // Create OWLOntology instance using the OWLAPI
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
  OWLOntology ontology 
-  = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
+   = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
  
  // Create a SWRL rule engine using the SWRLAPI  
  SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
