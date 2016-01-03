@@ -19,7 +19,7 @@ We can run create a SQWRL query engine and run SQWRL queries on an ontology usin
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
  OWLOntology ontology 
    = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl")); 
-
+ 
  // Create SQWRL query engine using the SWRLAPI
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
 
@@ -86,10 +86,10 @@ So, a complete example to create a query and execute it using a SQWRL query engi
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
  OWLOntology ontology 
    = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl")); 
-
+ 
  // Create SQWRL query engine using the SWRLAPI
  SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
-
+ 
  SQWRLResult result = queryEngine.runSQWRLQuery("Q1", 
    "Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary)" +
    " -> sqwrl:select(?name, ?salary)");
