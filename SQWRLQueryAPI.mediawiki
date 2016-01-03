@@ -13,7 +13,7 @@ The active OWL ontology is not modified when queries are executed using this API
 
 == Creating a SQWRL Query Engine  ==
 
-We can run create a SQWRL query engine and run SQWRL queries on an ontology using the <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SWRLAPIFactory</tt> class.  We must first have an OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface, and an associated prefix manager, which is represented by the class <tt>DefaultPrefixManager</tt>. (Instructions for creating  <tt>OWLOntology</tt> and <tt>DefaultPrefixManager</tt> instances using the OWLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/Creating-OWLOntology-and-PrefixManager-Instances-using-the-OWLAPI here].)
+We can run create a SQWRL query engine and run SQWRL queries on an ontology using the <tt>SQWRLQueryEngine</tt> interface, an implementation of which can be created using the <tt>SWRLAPIFactory</tt> class.  We must first have an OWLAPI-based instance of that ontology, which is represented by the <tt>OWLOntology</tt> interface.
  
  // Create OWLOntology instance using the OWLAPI
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
