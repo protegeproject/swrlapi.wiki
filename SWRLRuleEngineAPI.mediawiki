@@ -6,9 +6,11 @@ A factory class called <tt>SWRLAPIFactory</tt> can be used to create instances o
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
  OWLOntology ontology 
    = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
-  
+
+ // Create a SWRL rule engine using the SWRLAPI  
  SWRLRuleEngine ruleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
  
+ // Run the rule engine
  ruleEngine.infer();
   
 An exception called <tt>SWRLRuleEngineException</tt> will be thrown if an error occurs on rule engine creation. 
