@@ -80,7 +80,7 @@ The code to access these columns can then be rewritten as:
 
 == Complete Example  ==
 
-So, a complete example to create a query and execute it using a SQWRL query engine can be written as follows.  (Instructions for creating an <tt>OWLOntology</tt> instance using the OWLAPI can be found [https://github.com/owlcs/owlapi/blob/version4/contract/src/test/java/org/semanticweb/owlapi/examples/Examples.java#L167 here].) 
+The following is a complete showing the creation of a SQWRL query engine, the definition and execution of a SQWRL query, and the processing of the results from that query. 
  
  // Create OWLOntology instance using the OWLAPI
  OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
