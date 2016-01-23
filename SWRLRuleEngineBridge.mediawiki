@@ -16,11 +16,7 @@ This FAQ assumes that the reader has some familiarity with the [https://github.c
 
 === Where is the SWRL Rule Engine Bridge located?  ===
 
-The SWRL Rule Engine Bridge is part of the SWRLAPU. The API for this factory is provided by the <tt>SWRLRuleEngineBridge</tt> interface. 
-
-=== Can more than one bridge exist in a single process?  ===
-
-Yes. Any number of bridges may be instantiated in a single process (of the same or different types). However, if more than one bridge is attached to the same OWL model, inconsistencies may occur if they both try to modify the model. In general, more than one bridge should not be attached to a single model if bridge-initiated updates are made to the model. 
+The SWRL Rule Engine Bridge is part of the SWRLAPI. The API for this factory is provided by the <tt>SWRLRuleEngineBridge</tt> interface. 
 
 === How do I interact with the SWRL Rule Engine Bridge?  ===
 
