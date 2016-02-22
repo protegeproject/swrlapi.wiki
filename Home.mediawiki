@@ -27,7 +27,6 @@ SQWRL queries can be managed and executed using the [https://github.com/protegep
 === SQWRL Query API === 
 
 This API provides a JDBC-like Java interface to execute SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
-The SWRLAPI provides a collection of Java APIs to work with SWRL rules. These are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPILibraries here]. The SWRLAPI also provides a set of standalone graphical interfaces for managing SWRL rules. These interfaces are designed to be embeddable into third party Java applications.
 
 === SWRL Built-in Libraries === 
 
