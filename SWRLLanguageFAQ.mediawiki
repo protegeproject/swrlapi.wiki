@@ -381,7 +381,7 @@ can be easily turned in to a SQWRL query by replacing its consequent:
 
 <tt>Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> sqwrl:select(?p, ?age)</tt>
 
-These queries can then be executed in the SQWRLQueryTab.
+These queries can then be executed in the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRLQueryTab].
 
 The [https://github.com/protegeproject/swrlapi/wiki/SWRLEditor SWRL Editor] has a rule clone function that can be used to generate copies of rules to be converted to queries. 
 
