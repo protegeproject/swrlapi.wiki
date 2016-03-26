@@ -1,7 +1,7 @@
 The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides an array of mechanisms for modeling, reasoning with, and querying temporal information. 
 
 This functionality is centered around a temporal model that provides a standard mechanism for representing temporal information.
-This model provides mechanisms to model complex interval-based temporal information in OWL ontologies.
+This model provides mechanisms to encode complex interval-based temporal information in OWL ontologies.
 This model is based on the valid-time temporal model, a commonly-used model to represent temporal information in many systems.
 More information about the valid-time temporal model can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal here]. 
 
