@@ -44,7 +44,7 @@ This implementation class could look something like the following:
 
 Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> class should have a signature of the form: 
 
- public boolean <name>(List<BuiltInArgument> arguments) throws SWRLBuiltInException 
+ public boolean <name>(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException 
 
 The single arguments parameter is a list containing one or more <tt>SWRLBuiltInArgument</tt> objects. The most common types of arguments that can be passed to built-in methods are (1) <tt>SWRLIndividualBuiltInArgument</tt> objects, (2) <tt>SWRLLiteralValueBuiltInArgument</tt> objects, (3) <tt>SWRLClassBuiltInArgument</tt> objects, and (4) <tt>SWRLObjectPropertyBuiltInArgument</tt> objects, and (5) <tt>SWRLDataPropertyBuiltInArgument</tt> objects.
 
@@ -52,13 +52,13 @@ The single arguments parameter is a list containing one or more <tt>SWRLBuiltInA
 
 Each built-in class must declare the exception <tt>SWRLBuiltInException</tt>. This abstract class has concrete subclasses for the four possible exceptions that can be thrown by a built-in implementation: 
 
-# <tt>SWRLInvalidBuiltInArgumentNumberException</tt> - used to indicate that an incorrect number of arguments have been passed to the built-in. 
+* <tt>SWRLInvalidBuiltInArgumentNumberException</tt> - used to indicate that an incorrect number of arguments have been passed to the built-in. 
 
-# <tt>SWRLInvalidBuiltInArgumentException</tt> - used used to indicate that an argument of an incorrect type has been passed to the built-in. 
+* <tt>SWRLInvalidBuiltInArgumentException</tt> - used used to indicate that an argument of an incorrect type has been passed to the built-in. 
 
-# <tt>SWRLLiteralException</tt> - used to indicate that literal argument is invalid. 
+* <tt>SWRLLiteralException</tt> - used to indicate that literal argument is invalid. 
 
-# <tt>SWRLBuiltInNotImplementedException</tt> - used to indicate that a built-in (or variants of it for a particular argument type) has not been implemented. 
+* <tt>SWRLBuiltInNotImplementedException</tt> - used to indicate that a built-in (or variants of it for a particular argument type) has not been implemented. 
 
 The SWRL built-in specification states that a built-in should evaluate to <tt>false</tt> if it is supplied with invalid arguments. So, strictly speaking, a built-in should not throw an exception if it is supplied with invalid arguments but should simply return <tt>false</tt>. However, debugging of rule bases could be difficult if this approach were adopted. Built-in implementors are free to not throw exceptions and adopt the more formally correct semantics by simply returning <tt>false</tt> on any error conditions. 
 
