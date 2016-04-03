@@ -136,7 +136,7 @@ For example, a query to return the average age of all patients can be written:
  Patient(?p) ^ hasAge(?p, ?age) ˚ 
  sqwrl:makeBag(?b, ?age) ˚
  sqwrl:avg(?avg, ?b) 
--> sqwrl:select(?avg) 
+ -> sqwrl:select(?avg) 
 
 A query to list all patients less than the average age in an ontology can be written: 
 
@@ -151,7 +151,8 @@ For example, a query to return the average dose of each drug taken by each patie
 
  Patient(?p) ^ hasTreatment(?p,?t) ^ hasDrug(?t, ?d) ^ hasDose(?t,?dose) ˚
  sqwrl:makeBag(?b, ?dose) ^ sqwrl:groupBy(?b, ?p, ?d) ˚
- sqwrl:avg(?avg, ?b) -> sqwrl:select(?p, ?d, ?avg) 
+ sqwrl:avg(?avg, ?b) 
+ -> sqwrl:select(?p, ?d, ?avg) 
 
 A similar query to return the maximum dose of each drug for each patient can be written: 
 
