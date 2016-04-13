@@ -134,7 +134,7 @@ By convention, core SWRL built-ins are preceded by the namespace qualifier <tt>s
 A rule that uses a core SWRL string built-in to determine if a person's telephone number starts with the international access code "+" can be written as follows: 
 
     Person(?p) ^ hasNumber(?p, ?number) ^ swrlb:startsWith(?number, "+") 
-    -> hasInternationalNumber(?p, true)</tt>
+    -> hasInternationalNumber(?p, true)
 
 Built-ins can take any number or combination of OWL datatype property values. Datatypes can be [http://www.w3.org/TR/xmlschema-2/ XML Schema Datatype] or arbitrary user-defined types. They can not take object, class or property values. However, the SWRLAPI implementation of SWRL has [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax custom extensions] to allow arguments of these types. 
 
@@ -152,7 +152,7 @@ An example rule that uses built-ins with assignment to calculate the area of a r
 
     Rectangle(?r) ^ hasWidthInMeters(?r, ?w) ^ hasHeightInMeters(?r, ?h) ^ 
     swrlb:multiply(?areaInSquareMeters, ?w, ?h) 
-    -> hasAreaInSquareMeters(?r, ?areaInSquareMeters)</tt>
+    -> hasAreaInSquareMeters(?r, ?areaInSquareMeters)
 
 Since the <tt>areaInSquareMeters</tt> variable is unbound when the multiply built-in is called, the built-in will assign a value so that the built-in predicate evaluates to true. If the variable is bound when the built-in is called, its value will be used directly in predicate evaluation. The use of a variable in any non built-in atom automatically ensures it is bound (assuming the rule fires). 
 
