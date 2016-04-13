@@ -40,9 +40,9 @@ SWRL provides seven types of atoms:
 
 A class atom consists of an OWL named class or class expression and a single argument representing an OWL individual. Examples include: 
 
-<tt>Person(?p)</tt>
+    Person(?p)
 
-<tt>Man(Fred)</tt> 
+    Man(Fred)
 
 Here, <tt>Person</tt> and <tt>Man</tt> are OWL named classes, ?p is a variable representing an OWL individual, and <tt>Fred</tt> is the name of an OWL individual. 
 
