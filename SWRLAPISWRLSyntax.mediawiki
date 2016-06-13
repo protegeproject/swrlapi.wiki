@@ -163,15 +163,17 @@ The SWRLAPI has a subcomponent called the [SWRL BuiltIn Bridge XXX] that provide
 
 === How are OWL Class Descriptions Represented?  ===
 
+''In the current release of the SWRLAPI, OWL class descriptions are not supported.'' 
+
 OWL class descriptions as represented by writing the OWL class description in parenthesis followed by a single individual argument. 
 
 For example, a rule that classifies an individuals as a parent if it is a member of a class with a <tt>hasChild</tt> property defined on it with a minimum cardinality is one can be written as follows: 
 
 <tt>(hasChild >= 1)(?x) -> Parent(?x)</tt> 
 
-''In the current release of the SWRLAPI, OWL class descriptions are not supported.'' 
-
 === How are data range atom represented?  ===
+
+''In the current release of the SWRLAPI, data range atoms are not supported.'' 
 
 Data range atoms have two forms: (1) a datatype name followed by a variable or literal in parenthesis, and (2) a list of brackets-enclosed comma-separated literals followed by a variable or literal in parenthesis. 
 
