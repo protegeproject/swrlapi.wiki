@@ -1,11 +1,11 @@
 This FAQ describes the presentation syntax for SWRL supported by the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]. A general introduction to the SWRL language can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here].
 === How are conjunction and implication symbols represented?  ===
 
-The conjunction symbol is represented by the ```^``` character. The implication symbol can be entered using the ```->``` character pair. 
+The conjunction symbol is represented by the <tt>^</tt> character. The implication symbol can be entered using the <tt>-></tt> character pair. 
 
 === How are rule variables represented?  ===
 
-A variable is written as an identifier preceded by a ```?``` character. Example variables are: 
+A variable is written as an identifier preceded by a <tt>?</tt> character. Example variables are: 
 
     ?x
     
@@ -169,7 +169,7 @@ An example of the second form of a data range atom is:
 
     ["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)
 
-which asserts that variable <tt>x</tt> must be a literal of type '''xsd:double''' with value 34.4, 32.1 or 44.5. 
+which asserts that variable <tt>x</tt> must be a literal of type <tt>xsd:double</tt> with value 34.4, 32.1 or 44.5. 
 
 Other examples of this form are: 
 
