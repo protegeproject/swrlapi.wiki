@@ -1,16 +1,14 @@
 This FAQ describes the presentation syntax for SWRL supported by the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI]. A general introduction to the SWRL language can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLLanguageFAQ here].
 === How are conjunction and implication symbols represented?  ===
 
-The conjunction symbol is represented by the "^" character. The implication symbol can be entered using the "->" character pair. 
+The conjunction symbol is represented by the ```^``` character. The implication symbol can be entered using the ```->``` character pair. 
 
 === How are rule variables represented?  ===
 
-A variable is written as an identifier preceded by a "?" character. Example variables are: 
+A variable is written as an identifier preceded by a ```?``` character. Example variables are: 
 
-<tt>?x</tt>
-
-<tt>?a-variable</tt>
-
+    ?x
+    ?a-variable
     ?x2
 
 In the SWRLAPI, a variable name may not be the same as the name of an OWL class, property, individual or datatype in the same ontology. 
