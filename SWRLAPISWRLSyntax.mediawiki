@@ -9,7 +9,7 @@ A variable is written as an identifier preceded by a <tt>?</tt> character. Examp
 
     ?x
     
-    ?a-variable
+    ?myVariable
     
     ?x2
 
