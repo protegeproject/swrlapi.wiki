@@ -161,9 +161,9 @@ The SWRLAPI implementation of SWRL also supports the use of OWL class names, pro
 
 The SWRLAPI has a subcomponent called the [SWRL BuiltIn Bridge XXX] that provides a mechanism to define Java implementations of SWRL built-ins. 
 
-=== How are OWL Class Descriptions Represented?  ===
+=== How are OWL class descriptions represented?  ===
 
-''In the current release of the SWRLAPI, OWL class descriptions are not supported.'' 
+''OWL class descriptions are not supported in the current release of the SWRLAPI.'' 
 
 OWL class descriptions as represented by writing the OWL class description in parenthesis followed by a single individual argument. 
 
@@ -173,17 +173,17 @@ For example, a rule that classifies an individuals as a parent if it is a member
 
 === How are data range atom represented?  ===
 
-''In the current release of the SWRLAPI, data range atoms are not supported.'' 
+''Data range atoms are not supported in the current release of the SWRLAPI.'' 
 
 Data range atoms have two forms: (1) a datatype name followed by a variable or literal in parenthesis, and (2) a list of brackets-enclosed comma-separated literals followed by a variable or literal in parenthesis. 
 
-An example of the first form would be: 
+An example of the first form is: 
 
 <tt>xsd:unsignedInt(?x)</tt>
 
 which asserts that variable <tt>x</tt> must be an unsigned integer. 
 
-Other examples are: 
+Other examples of this form are: 
 
 <tt>xsd:unsignedInt(234)</tt>
 
@@ -193,13 +193,14 @@ Other examples are:
 
 An example of the second form of a data range atom is: 
 
+<tt>["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)</tt>
+
+which asserts that variable <tt>x</tt> must be an ```xsd:double``` with value 34.4, 32.1 or 44.5. 
+
+Other examples of this form are: 
+
 <tt>[3, 4, 5](?x)</tt>
-
-which asserts that variable <tt>x</tt> must be one of 3, 4, or 5. 
-
-Another example of this form would be: 
-
 <tt>["red", "green", "blue"](?x)</tt>
-
-which asserts that variable <tt>x</tt> must be one of the strings "red", "green" or "blue". 
+<tt>["red"^^xsd:string, "green"^^xsd:string, "blue"^^xsd:string](?x)</tt>
+<tt>["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)</tt>
 
