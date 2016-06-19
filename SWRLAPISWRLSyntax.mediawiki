@@ -185,22 +185,21 @@ which asserts that variable <tt>x</tt> must be an unsigned integer.
 
 Other examples of this form are: 
 
-<tt>xsd:unsignedInt(234)</tt>
-
-<tt>xsd:string(?y)</tt>
-
-<tt>xsd:normalizedString("a string")</tt>
+    xsd:int(234)
+    xsd:double("3.3"^^xsd:double)
+    xsd:string(?y)
+    xsd:normalizedString("a string")
 
 An example of the second form of a data range atom is: 
 
-<tt>["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)</tt>
+    ["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)
 
 which asserts that variable <tt>x</tt> must be an ```xsd:double``` with value 34.4, 32.1 or 44.5. 
 
 Other examples of this form are: 
 
-<tt>[3, 4, 5](?x)</tt>
-<tt>["red", "green", "blue"](?x)</tt>
-<tt>["red"^^xsd:string, "green"^^xsd:string, "blue"^^xsd:string](?x)</tt>
-<tt>["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)</tt>
+    [3, 4, 5](?x)
+    ["red", "green", "blue"](?x)
+    ["red"^^xsd:string, "green"^^xsd:string, "blue"^^xsd:string](?x)
+    ["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)
 
