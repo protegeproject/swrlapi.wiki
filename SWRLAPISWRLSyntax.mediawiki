@@ -133,13 +133,6 @@ An example SWRL rule using a built-in to indicate that a person with an age of g
 
 When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of greater than 17 as members of the class <tt>Adult</tt>. 
 
-The SWRLAPI implementation of SWRL also supports the use of OWL class names, property names, individual names, and XSD types as built-in arguments. The SWRL Submission allows only data values in this position. Example atoms are: 
-
-    tbox:isClass(Car)
-    tbox:isProperty(?p)
-    tbox:isFunctional(?p)
-    tbox:isDirectSubPropertyOf(?sp, ?p)
-
 === How are OWL class descriptions represented?  ===
 
 ''OWL class descriptions are not supported in the current release of the SWRLAPI.'' 
@@ -176,7 +169,7 @@ An example of the second form of a data range atom is:
 
     ["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)
 
-which asserts that variable <tt>x</tt> must be a literal of type ```xsd:double``` with value 34.4, 32.1 or 44.5. 
+which asserts that variable <tt>x</tt> must be a literal of type '''xsd:double''' with value 34.4, 32.1 or 44.5. 
 
 Other examples of this form are: 
 
