@@ -8,7 +8,9 @@ The conjunction symbol is represented by the ```^``` character. The implication 
 A variable is written as an identifier preceded by a ```?``` character. Example variables are: 
 
     ?x
+    
     ?a-variable
+    
     ?x2
 
 In the SWRLAPI, a variable name may not be the same as the name of an OWL class, property, individual or datatype in the same ontology. 
@@ -163,8 +165,11 @@ which asserts that variable <tt>x</tt> must be a literal with type unsigned inte
 Other examples of this form are: 
 
     xsd:int(234)
+    
     xsd:double("3.3"^^xsd:double)
+    
     xsd:string(?y)
+    
     xsd:normalizedString("a string")
 
 An example of the second form of a data range atom is: 
@@ -176,7 +181,10 @@ which asserts that variable <tt>x</tt> must be a literal of type ```xsd:double``
 Other examples of this form are: 
 
     [3, 4, 5](?x)
+    
     ["red", "green", "blue"](?x)
+    
     ["red"^^xsd:string, "green"^^xsd:string, "blue"^^xsd:string](?x)
+    
     ["34.4"^^xsd:double, "32.1"^^xsd:double, "44.5"^^xsd:double](?x)
 
