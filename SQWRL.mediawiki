@@ -1,4 +1,4 @@
-SQWRL ('''S'''emantic '''Q'''uery-Enhanced '''W'''eb '''R'''ule '''L'''anguage; pronounced ''squirrel'') is a [http://www.w3.org/Submission/SWRL/ SWRL]-based language for querying [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL] ontologies. It provides SQL-like operations to retrieve knowledge from OWL ontologies. 
+SQWRL ('''S'''emantic '''Q'''uery-Enhanced '''W'''eb '''R'''ule '''L'''anguage; pronounced ''squirrel'') is a [http://www.w3.org/Submission/SWRL/ SWRL]-based language that provides SQL-like operations for querying [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL] ontologies.  
 
 === SQWRL Language Features  ===
 
