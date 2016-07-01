@@ -1,10 +1,10 @@
-SQWRL ('''S'''emantic '''Q'''uery-Enhanced '''W'''eb '''R'''ule '''L'''anguage; pronounced ''squirrel'') is a [http://www.w3.org/Submission/SWRL/ SWRL]-based language that provides SQL-like operations for querying [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL] ontologies.  
+SQWRL ('''S'''emantic '''Q'''uery-Enhanced '''W'''eb '''R'''ule '''L'''anguage; pronounced ''squirrel'') is a [http://www.w3.org/Submission/SWRL/ SWRL]-based language that provides SQL-like operators for querying [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL] ontologies.  
 
 === SQWRL Language Features  ===
 
 The language provides two sets of query operators: 
 
-* '''Core Operators''' The core language uses a SWRL rule antecedent as a pattern specification and replaces the rule consequent by selection and formatting operators. The operators are documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore here]. 
+* '''Core Operators''' The core language uses a SWRL rule antecedent as a pattern specification and replaces the rule consequent by SQWRL selection operators. These operators are documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore here]. 
 
 * '''Collection Operators''' To support more advanced querying capabilities, SQWRL has a selection of collection operators that provide advanced grouping and aggregation functionality, and limited forms of negation as failure, and disjunction. These operators are documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLCollections here]. 
 
