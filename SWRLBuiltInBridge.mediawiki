@@ -47,9 +47,9 @@ Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> 
 
  public boolean <name>(List<SWRLBuiltInArgument> arguments) throws SWRLBuiltInException 
 
-The single arguments parameter is a list containing one or more <tt>SWRLBuiltInArgument</tt> objects. The most common types of arguments that can be passed to built-in methods are (1) <tt>SWRLNamedIndividualBuiltInArgument</tt> objects, (2) <tt>SWRLLiteralValueBuiltInArgument</tt> objects, (3) <tt>SWRLClassBuiltInArgument</tt> objects, and (4) <tt>SWRLObjectPropertyBuiltInArgument</tt> objects, and (5) <tt>SWRLDataPropertyBuiltInArgument</tt> objects.
+The single arguments parameter is a list containing one or more <tt>SWRLBuiltInArgument</tt> objects. The most common types of arguments that can be passed to built-in methods are described by classes <tt>SWRLClassBuiltInArgument</tt>, <tt>SWRLNamedIndividualBuiltInArgument</tt>, <tt>SWRLObjectPropertyBuiltInArgument</tt>, <tt>SWRLDataPropertyBuiltInArgument</tt>, and <tt>SWRLLiteralBuiltInArgument</tt>.
 
-<tt>SWRLNamedIndividualBuiltInArgument</tt> objects contain the name of an OWL individual; <tt>SWRLLiteralValueBuiltInArgument</tt> objects contain OWL literals, such as integers or strings; and <tt>SWRLClassBuiltInArgument</tt>, <tt>SWRLObjectPropertyArgument</tt> and <tt>SWRLDataPropertyArgument</tt> objects contain OWL class and property names, respectively. 
+<tt>SWRLNamedIndividualBuiltInArgument</tt> objects contain the name of an OWL individual; <tt>SWRLLiteralBuiltInArgument</tt> objects contain OWL literals, such as integers or strings; and <tt>SWRLClassBuiltInArgument</tt>, <tt>SWRLObjectPropertyArgument</tt> and <tt>SWRLDataPropertyArgument</tt> objects contain OWL class and property names, respectively. 
 
 Each built-in class must declare the exception <tt>SWRLBuiltInException</tt>. This abstract class has concrete subclasses for the four possible exceptions that can be thrown by a built-in implementation: 
 
@@ -121,7 +121,7 @@ Here is an example showing an implementation of the <tt>stringConcat</tt> method
  
   if (isUnboundArgument(resultArgNumber, arguments)) {
    // Bind the result to the first parameter.
-   arguments.get(resultArgNumber).setResult(createDataValueArgument(opResult));
+   arguments.get(resultArgNumber).setResult(createLiteralBuiltInArgument(opResult));
    return true;
   } else {
    String argument1 = getArgumentAsAString(resultArgNumber, arguments);
@@ -158,8 +158,8 @@ The following is an example of an integer implementation of the <tt>swrlb:abs</t
   
    firstArgument = getArgumentAsAnInteger(argument1Number, arguments);
   
-   multiArgument.addArgument(createDataValueArgument(firstArgument));
-   multiArgument.addArgument(createDataValueArgument(-firstArgument));
+   multiArgument.addArgument(createLiteralBuiltInArgument(firstArgument));
+   multiArgument.addArgument(createLiteralBuiltInArgument(-firstArgument));
   
    arguments.get(argument2Number).setResult(multiArgument);
     
@@ -189,7 +189,7 @@ For example, here is a built-in that takes two arguments, converts the second to
   String opResult = getArgumentAsAString(sourceArgNumber, arguments).toLowerCase();
  
   if (isUnboundArgument(resultArgNumber, arguments)) {
-   arguments.get(resultArgtNumber).setResult(createDataValueArgument(opResult));
+   arguments.get(resultArgumentNumber).setResult(createLiteralBuiltInArgument(opResult));
    return true;
   } else {
    String argument1 = getArgumentAsAString(resultArgNumber, arguments);
@@ -259,7 +259,7 @@ specified by the optional subsequent arguments. If the first argument is unbound
   // Evaluate the result and assign result to first argument if necessary
  
    if (isUnboundArgument(resultArgNumber, arguments)) {
-    arguments.get(resultArgNumber).setResult(createDataValueArgument(opResult));
+    arguments.get(resultArgNumber).setResult(createLiteralBuiltInArgument(opResult));
     return true;
    } else {
     return (opResult == getArgumentAsADouble(resultArgNumber, arguments));
