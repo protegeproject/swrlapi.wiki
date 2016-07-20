@@ -28,6 +28,7 @@ The package name of the <tt>SWRLBuiltInLibraryImpl</tt> class should be the name
 
 This implementation class could look something like the following: 
 
+  
   package org.swrlapi.builtins.swrlb;
   
   import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
