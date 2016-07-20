@@ -28,19 +28,19 @@ The package name of the <tt>SWRLBuiltInLibraryImpl</tt> class should be the name
 
 This implementation class could look something like the following: 
 
- package org.swrlapi.builtins.swrlb;
- 
- import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
- import org.swrlapi.builtins.exceptions.SWRLBuiltInException;
- 
- public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
- {
-   public SWRLBuiltInLibraryImpl() { super("SWRLCoreBuiltIns"); }
-   public void reset() { ... }
-   ....
-   // Built-in method definitions here
-   ....
- }
+  package org.swrlapi.builtins.swrlb;
+  
+  import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
+  import org.swrlapi.builtins.exceptions.SWRLBuiltInException;
+  
+  public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
+  {
+    public SWRLBuiltInLibraryImpl() { super("SWRLCoreBuiltIns"); }
+    public void reset() { ... }
+    ....
+    // Built-in method definitions here
+    ....
+  }
 
 Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> class should have a signature of the form: 
 
