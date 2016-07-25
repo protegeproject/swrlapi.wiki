@@ -46,7 +46,7 @@ Note that when a query is executed the enabled SWRL rules in the ontology are al
 
 The interface <tt>SQWRLResult</tt> defines methods for processing query results. As mentioned, results for a particular query can be retrieved from the query engine by using the method <tt>getSQWRLResult</tt> on a query engine. 
 
-A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are two types of values that can be returned by a SQWRL query: (1) an g OWL literal value, represented a <tt>SQWRLLiteralValue</tt>, and (2) an OWL entity, which will represented by a  <tt>SQWRLClassResultValue</tt>, a <tt>SQWRLNamedIndividualResultValue</tt>, <tt>SQWRLObjectPropertyResultValue</tt>, a <tt>SQWRLDataPropertyResultValue</tt>, or a <tt>SQWRLAnnotationPropertyResultValue</tt>.
+A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are several types of values that can be returned by a SQWRL query: (1) an OWL literal value, represented a <tt>SQWRLLiteralValue</tt>, and (2) an OWL entity, which will represented by a  <tt>SQWRLClassResultValue</tt>, a <tt>SQWRLNamedIndividualResultValue</tt>, <tt>SQWRLObjectPropertyResultValue</tt>, a <tt>SQWRLDataPropertyResultValue</tt>, or a <tt>SQWRLAnnotationPropertyResultValue</tt>.
 
 Rows in a <tt>SQWRLResult</tt> object can be iterated through using the <tt>next</tt> method. The contents of each column in a row can then be retrieved using appropriate accessor method for  each result type. The methods  are: <tt>getLiteral</tt>, <tt>getClassValue</tt>, <tt>getObjectPropertyValue</tt>, <tt>getDataPropertyValue</tt>, and <tt>getAnnotationPropertyValue</tt>. Either column names or indexes can be supplied to these methods. Associated methods that can be used to determine the types of elements are also provided by the <tt>SQWRLResult</tt> interface. 
 
@@ -59,7 +59,11 @@ For example, to process the results of the previous query, we can write:
   System.out.println("Salary: " + salaryValue.getInt());
  }
 
-If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>LiteralException</tt>, which is a sub exception of a <tt>SQWRLException</tt>. So, for example, the previous query processing code can safely be shortened to 
+If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>LiteralException</tt>, which is a sub exception of a <tt>SQWRLException</tt>. 
+
+A <tt>SQWRLLiteralResultValue</tt> defines an array of methods to retrieve literals of particular types.
+
+Using these methods, for example, the previous query processing code can be shortened to: 
 
  while (result.next()) {
   System.out.println("Name: " + result.getLiteral("name").getString());
