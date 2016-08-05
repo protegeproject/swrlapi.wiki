@@ -14,6 +14,10 @@ The built-ins in each library can be used individually or together to query OWL 
 
 == Examples ==
 
+List all OWL class and individuals pairs used in class assertion axioms:
+
+    abox:caa(?c, ?i) -> sqwrl:select(?c, ?i)
+
 List all OWL data property pairs used in OWL disjoint data property axioms:
 
     rbox:djdpa(?dp1, ?dp2) -> sqwrl:select(?dp1, ?dp2) ^ sqwrl:orderBy(?dp1, ?dp2)
