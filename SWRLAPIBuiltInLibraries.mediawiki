@@ -9,7 +9,7 @@ A number of built-in libraries are provided by the [https://github.com/protegepr
 
 * '''Mathematical Expressions Built-Ins Library''' Defines built-ins that can be used to evaluate complex mathematical expressions in SWRL rules. It is documented [https://github.com/protegeproject/swrlapi/wiki/MathematicalBuiltInLibrary here]. 
 
-* '''OWL Axioms Built-Ins Libraries''' A set of built-ins libraries that can be used to query OWL axioms. It is documented [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInLibrary here]. 
+* '''OWL Axioms Built-Ins Libraries''' A set of built-ins libraries that can be used to query OWL axioms. It is documented [https://github.com/protegeproject/swrlapi/wiki/OWLAxiomsSWRLBuiltInLibraries here]. 
 
 * '''Extensions Built-ins Library''' Defines some experimental built-ins that can be used to increase the expressivity of SWRL. It is documented [https://github.com/protegeproject/swrlapi/wiki/ExtensionsBuiltInLibrary here]. 
 
