@@ -1,4 +1,7 @@
-This library defined the following built-ins:
+This built-in library provides methods for querying OWL ABox axioms using the SQWRL query language. 
+This built-in library is part of one of the three [SWRLAPI OWL axiom querying libraries] and can be used in combination with the TBox and RBox built-in libraries to query all OWL axiom types in an ontology.
+
+This library defines the following built-ins:
 
 * '''caa'''
 * '''sia'''
