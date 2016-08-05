@@ -3,7 +3,8 @@ This built-in library is part of one of the three [https://github.com/protegepro
 
 This library defines the following built-ins:
 
-* '''dda'''
+* '''topa''' Transitive object property axiom. e.g., ''rbox:topa(?p)''
+* '''spoca''' ''Not yet implemented.'' Sub property chain of axiom.
 
 == Examples ==
 
