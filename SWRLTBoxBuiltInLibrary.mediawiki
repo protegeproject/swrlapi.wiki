@@ -4,14 +4,14 @@ This built-in library is part of one of the three [https://github.com/protegepro
 This library defines the following built-ins:
 
 * '''sca''' Subclass axiom. e.g., ''tbox:sca(?c, Parent)''
-* '''eca''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''dca''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''fopa''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''ifopa''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''fdpa''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''opda''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''opra''' X axiom. e.g., ''tbox:eca(?c, Parent)''
-* '''dpda''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''eca''' Equivalent classes axiom. e.g., ''tbox:eca(?c, Dog)''
+* '''dca''' Disjoint classes axiom. e.g., ''tbox:dca(Mother, Father)''
+* '''fopa''' Functional object property axiom. e.g., ''tbox:fopa(hasMother)''
+* '''ifopa''' Inverse functional object property axiom. e.g., ''ifopa:eca(?p)''
+* '''fdpa''' Functional data property axiom. e.g., ''tbox:fdpa(hasAge)''
+* '''opda''' Object property domain axiom. e.g., ''tbox:opda(hasFriend, Person)''
+* '''opra''' Object property range axiom. e.g., ''tbox:opra(hasFriend, Person)''
+* '''dpda''' Data property domain axiom. e.g., ''tbox:dpda(hasSalary, Person)''
 * '''dpra''' ''Not yet implemented.'' Data property range axiom.
 * '''dda''' ''Not yet implemented.'' Datatype definition axiom.
 * '''dua''' ''Not yet implemented.'' Disjoint union of axiom.
