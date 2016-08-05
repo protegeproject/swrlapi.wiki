@@ -8,7 +8,7 @@ This library defines the following built-ins:
 
 == Examples ==
 
-List all OWL data property pairs used in OWL disjoint data property axioms:
+List all pairs of OWL disjoint data properties:
 
     rbox:djdpa(?dp1, ?dp2) -> sqwrl:select(?dp1, ?dp2) ^ sqwrl:orderBy(?dp1, ?dp2)
 
