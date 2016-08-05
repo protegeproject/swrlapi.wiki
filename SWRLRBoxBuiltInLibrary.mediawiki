@@ -7,7 +7,7 @@ This library defines the following built-ins:
 * '''djopa''' Disjoint object property axiom. e.g., ''rbox:djopa(?p, p2)''
 * '''sopa''' Sub object property of axiom. e.g., ''rbox:sopa(?p, p2)''
 * '''eopa''' Equivalent object properties axiom. e.g., ''rbox:eopa(?p, p2)''
-* '''spa''' Symmetricc property axiom. e.g., ''rbox:spa(?p)''
+* '''spa''' Symmetric object property axiom. e.g., ''rbox:spa(?p)''
 * '''aopa''' Asymmetric object property axiom. e.g., ''rbox:aopa(p2)''
 * '''ropa''' Reflexive object property axiom. e.g., ''rbox:ropa(p2)''
 * '''iropa''' Irreflexive object property axiom. e.g., ''rbox:iropa(p2)''
