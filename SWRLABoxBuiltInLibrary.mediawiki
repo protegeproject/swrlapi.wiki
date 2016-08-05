@@ -1,5 +1,5 @@
 This built-in library provides methods for querying OWL ABox axioms using the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. 
-This built-in library is part of one of the three [https://github.com/protegeproject/swrlapi/wiki/OWLAxiomsSWRLBuiltInLibraries SWRLAPI OWL axiom querying libraries] and can be used in combination with the [https://github.com/protegeproject/swrlapi/wiki/SWRLTBoxBuiltInLibrary TBox] and [RBox] built-in libraries to query all OWL axiom types in an ontology.
+This built-in library is part of one of the three [https://github.com/protegeproject/swrlapi/wiki/OWLAxiomsSWRLBuiltInLibraries SWRLAPI OWL axiom querying libraries] and can be used in combination with the [https://github.com/protegeproject/swrlapi/wiki/SWRLTBoxBuiltInLibrary TBox] and [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary RBox] built-in libraries to query all OWL axiom types in an ontology.
 
 This library defines the following built-ins:
 
