@@ -4,12 +4,12 @@ This built-in library is part of one of the three [https://github.com/protegepro
 This library defines the following built-ins:
 
 * '''caa''' Class assertion axiom. e.g., ''abox:caa(C1, ?i)''
-* '''sia'''
-* '''dia'''
-* '''opaa'''
-* '''nopaa'''
-* '''dpaa'''
-* '''ndpaa'''
+* '''sia''' Same individual axiom. e.g., ''abox:sia(i1, ?i)''
+* '''dia''' Different individuals axiom. e.g., ''abox:dia(i1, i2)''
+* '''opaa''' Object property assertion axiom. e.g., ''abox:opaa(i1, ?p, i2)''
+* '''nopaa''' Negative bject property assertion axiom. e.g., ''abox:nopaa(i1, ?p, i2)''
+* '''dpaa''' Data property assertion axiom. e.g., ''abox:dpaa(?i, P1, 13)''
+* '''ndpaa''' Negative data property assertion axiom. e.g., ''abox:ndpaa(?i, P1, 13)''
 
 == Examples ==
 
