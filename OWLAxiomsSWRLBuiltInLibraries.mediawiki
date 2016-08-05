@@ -10,7 +10,14 @@ The three libraries are:
 
 * [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary RBox Built-in Library] Supports querying of RBox axioms
 
-== Examples ==
-
 The built-ins in each library can be used individually or together to query OWL axioms.
 
+== Examples ==
+
+List all OWL data property pairs used in OWL disjoint data property axioms:
+
+    rbox:djdpa(?dp1, ?dp2) -> sqwrl:select(?dp1, ?dp2) ^ sqwrl:orderBy(?dp1, ?dp2)
+
+List all OWL irreflexive object properties:
+
+    rbox:ropa(?p) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
