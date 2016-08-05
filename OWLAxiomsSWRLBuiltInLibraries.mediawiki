@@ -18,6 +18,14 @@ List all OWL class and individuals pairs used in class assertion axioms:
 
     abox:caa(?c, ?i) -> sqwrl:select(?c, ?i)
 
+List all OWL class pairs used in OWL subclass axioms:
+
+    tbox:sca(?csub, ?csup) -> sqwrl:select(?csub, ?csup) ^ sqwrl:orderBy(?csub, ?csup)
+
+List all OWL superclasses of class C1:
+
+    tbox:sca(C1, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
+
 List all OWL data property pairs used in OWL disjoint data property axioms:
 
     rbox:djdpa(?dp1, ?dp2) -> sqwrl:select(?dp1, ?dp2) ^ sqwrl:orderBy(?dp1, ?dp2)
