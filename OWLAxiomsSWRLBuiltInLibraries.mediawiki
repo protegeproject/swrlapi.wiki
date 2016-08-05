@@ -8,4 +8,5 @@ The three libraries are:
 
 * [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary SWRL Built-in Library] Supports querying of RBox axioms
 
-The 
+
+The built-ins in each library can be used individually or together to query OWL axioms.
