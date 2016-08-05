@@ -1,3 +1,6 @@
+The SWRLAPI provides three SWRL built-in libraries for querying OWL axioms. 
+
+The three libraries are:
 
 * [https://github.com/protegeproject/swrlapi/wiki/SWRLABoxBuiltInLibrary SWRL ABox Built-in Library]  
 
