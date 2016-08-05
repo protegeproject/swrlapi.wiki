@@ -8,7 +8,7 @@ The three libraries are:
 
 * [https://github.com/protegeproject/swrlapi/wiki/SWRLTBoxBuiltInLibrary TBox Built-in Library] Supports querying of [https://en.wikipedia.org/wiki/Tbox TBox] axioms
 
-* [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary SWRL Built-in Library] Supports querying of RBox axioms
+* [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary RBox Built-in Library] Supports querying of RBox axioms
 
 == Examples ==
 
