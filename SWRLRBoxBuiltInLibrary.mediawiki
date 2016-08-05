@@ -4,17 +4,17 @@ This built-in library is part of one of the three [https://github.com/protegepro
 This library defines the following built-ins:
 
 * '''topa''' Transitive object property axiom. e.g., ''rbox:topa(?p)''
-* '''djopa''' Disjoint object property axiom. e.g., ''rbox:djopa(?p, p2)''
-* '''sopa''' Sub object property of axiom. e.g., ''rbox:sopa(?p, p2)''
-* '''eopa''' Equivalent object properties axiom. e.g., ''rbox:eopa(?p, p2)''
-* '''spa''' Symmetric object property axiom. e.g., ''rbox:spa(?p)''
-* '''aopa''' Asymmetric object property axiom. e.g., ''rbox:aopa(p2)''
-* '''ropa''' Reflexive object property axiom. e.g., ''rbox:ropa(p2)''
-* '''iropa''' Irreflexive object property axiom. e.g., ''rbox:iropa(p2)''
-* '''iopa''' Inverse object properties axiom. e.g., ''rbox:iopa(?p, p2)''
-* '''djdpa''' Disjoint data properties axiom. e.g., ''rbox:djdpa(?p, p2)''
-* '''sdpa''' Sub data property axiom. e.g., ''rbox:sdpa(?p, p2)''
-* '''edpa''' Equivalent data properties axiom. e.g., ''rbox:epda(?p, p2)''
+* '''djopa''' Disjoint object property axiom. e.g., ''rbox:djopa(?p, hasUncle)''
+* '''sopa''' Sub object property of axiom. e.g., ''rbox:sopa(?p, hasFather)''
+* '''eopa''' Equivalent object properties axiom. e.g., ''rbox:eopa(?p, hasUncle)''
+* '''spa''' Symmetric object property axiom. e.g., ''rbox:spa(friendOf)''
+* '''aopa''' Asymmetric object property axiom. e.g., ''rbox:aopa(?p)''
+* '''ropa''' Reflexive object property axiom. e.g., ''rbox:ropa(?p)''
+* '''iropa''' Irreflexive object property axiom. e.g., ''rbox:iropa(?p)''
+* '''iopa''' Inverse object properties axiom. e.g., ''rbox:iopa(?p, hasUncle)''
+* '''djdpa''' Disjoint data properties axiom. e.g., ''rbox:djdpa(?p, hasAge)''
+* '''sdpa''' Sub data property axiom. e.g., ''rbox:sdpa(?p, hasName)''
+* '''edpa''' Equivalent data properties axiom. e.g., ''rbox:epda(?p, hasAge)''
 * '''spoca''' ''Not yet implemented.'' Sub property chain of axiom.
 
 == Examples ==
