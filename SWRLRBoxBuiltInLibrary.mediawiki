@@ -11,7 +11,7 @@ This library defines the following built-ins:
 * '''aopa''' Asymmetric object property axiom. e.g., ''rbox:aopa(p2)''
 * '''ropa''' Reflexive object property axiom. e.g., ''rbox:ropa(p2)''
 * '''iropa''' Irreflexive object property axiom. e.g., ''rbox:iropa(p2)''
-* '''iopa''' Inverse object properties axiom. e.g., ''rbox:iopa(p2)''
+* '''iopa''' Inverse object properties axiom. e.g., ''rbox:iopa(?p, p2)''
 * '''djdpa''' Disjoint data properties axiom. e.g., ''rbox:djdpa(?p, p2)''
 * '''sdpa''' Sub data property axiom. e.g., ''rbox:sdpa(?p, p2)''
 * '''edpa''' Equivalent data properties axiom. e.g., ''rbox:epda(?p, p2)''
