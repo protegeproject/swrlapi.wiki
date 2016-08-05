@@ -3,19 +3,19 @@ This built-in library is part of one of the three [https://github.com/protegepro
 
 This library defines the following built-ins:
 
-* '''sca'''
-* '''eca'''
-* '''dca'''
-* '''fopa'''
-* '''ifopa'''
-* '''fdpa'''
-* '''opda'''
-* '''opra'''
-* '''dpda'''
-* '''dpra'''
-* '''dda'''
-* '''dua'''
-* '''hka'''
+* '''sca''' Subclass axiom. e.g., ''tbox:sca(?c, Parent)''
+* '''eca''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''dca''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''fopa''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''ifopa''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''fdpa''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''opda''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''opra''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''dpda''' X axiom. e.g., ''tbox:eca(?c, Parent)''
+* '''dpra''' ''Not yet implemented.'' Data property range axiom.
+* '''dda''' ''Not yet implemented.'' Datatype definition axiom.
+* '''dua''' ''Not yet implemented.'' Disjoint union of axiom.
+* '''hka''' ''Not yet implemented.'' Has key axiom.
 
 == Examples ==
 
