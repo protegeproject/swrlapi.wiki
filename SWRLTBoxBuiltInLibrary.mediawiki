@@ -16,8 +16,13 @@ This library defines the following built-ins:
 * '''dda'''
 * '''dua'''
 * '''hka'''
+
 == Examples ==
 
 List all OWL class pairs used in OWL subclass axioms:
 
-    tbox:sca(?csub, ?csup) -> sqwrl:select(?csub, ?csup)
+    tbox:sca(?csub, ?csup) -> sqwrl:select(?csub, ?csup) ^ sqwrl:orderBy(?csub, ?csup)
+
+List all OWL superclasses of class C1:
+
+    tbox:sca(C1, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
