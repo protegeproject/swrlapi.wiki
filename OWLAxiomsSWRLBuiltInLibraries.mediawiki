@@ -4,11 +4,11 @@ The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides three SWRL
 
 The three libraries are:
 
-* [https://github.com/protegeproject/swrlapi/wiki/SWRLABoxBuiltInLibrary ABox Built-in Library] Supports querying of [https://en.wikipedia.org/wiki/Abox ABox] axioms
+* '''ABox Built-in Library''' Supports querying of [https://en.wikipedia.org/wiki/Abox ABox] axioms. It is documented [https://github.com/protegeproject/swrlapi/wiki/SWRLABoxBuiltInLibrary here].
 
-* [https://github.com/protegeproject/swrlapi/wiki/SWRLTBoxBuiltInLibrary TBox Built-in Library] Supports querying of [https://en.wikipedia.org/wiki/Tbox TBox] axioms
+* '''TBox Built-in Library''' Supports querying of [https://en.wikipedia.org/wiki/Tbox TBox] axioms. It is documented [https://github.com/protegeproject/swrlapi/wiki/SWRLTBoxBuiltInLibrary here].
 
-* [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary RBox Built-in Library] Supports querying of RBox axioms
+* '''RBox Built-in Library''' Supports querying of RBox axioms. It is documented [https://github.com/protegeproject/swrlapi/wiki/SWRLRBoxBuiltInLibrary here].
 
 The built-ins in each library can be used individually or together to query OWL axioms.
 
