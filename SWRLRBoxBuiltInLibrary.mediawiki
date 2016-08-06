@@ -23,6 +23,6 @@ List all pairs of OWL disjoint data properties:
 
     rbox:djdpa(?dp1, ?dp2) -> sqwrl:select(?dp1, ?dp2) ^ sqwrl:orderBy(?dp1, ?dp2)
 
-List all OWL irreflexive object properties:
+List all OWL reflexive object properties:
 
     rbox:ropa(?p) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
