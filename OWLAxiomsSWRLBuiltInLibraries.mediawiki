@@ -18,11 +18,11 @@ List all declared classes:
 
     tbox:cd(?c) -> sqwrl:select(?c)
 
-List all OWL class and individuals pairs used in class assertion axioms:
+List all OWL class and individuals pairs declared in class assertion axioms:
 
     abox:caa(?c, ?i) -> sqwrl:select(?c, ?i)
 
-List all OWL class pairs used in OWL subclass axioms:
+List all OWL class pairs declared by OWL subclass axioms:
 
     tbox:sca(?csub, ?csup) -> sqwrl:select(?csub, ?csup) ^ sqwrl:orderBy(?csub, ?csup)
 
