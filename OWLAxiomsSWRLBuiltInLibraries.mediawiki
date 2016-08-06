@@ -12,6 +12,8 @@ The three libraries are:
 
 The built-ins in each library can be used individually or together to query OWL axioms.
 
+Note that these built-ins query only asserted axioms.
+
 == Examples ==
 
 List all declared classes:
