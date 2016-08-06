@@ -24,9 +24,9 @@ This library defines the following built-ins:
 
 == Examples ==
 
-List all OWL class pairs used in OWL subclass axioms:
+List all object properties with a domain of <tt>Person</tt>:
 
-    tbox:sca(?csub, ?csup) -> sqwrl:select(?csub, ?csup) ^ sqwrl:orderBy(?csub, ?csup)
+    tbox:opda(Person, ?p, ?o) -> sqwrl:select(?p)
 
 List all OWL superclasses of class C1:
 
