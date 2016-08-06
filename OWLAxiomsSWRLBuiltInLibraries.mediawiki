@@ -42,4 +42,4 @@ List all values of data properties <tt>hasAge</tt>:
 
 List all object properties with a domain of <tt>Person</tt>:
 
-    tbox:opda(Person, ?p, ?o) -> sqwrl:select(?p)
+    tbox:opda(?p, Person) -> sqwrl:select(?p)
