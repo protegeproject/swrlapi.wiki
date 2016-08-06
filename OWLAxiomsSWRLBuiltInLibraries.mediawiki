@@ -39,3 +39,7 @@ List all data properties with a boolean value of <tt>true</tt>:
 List all values of data properties <tt>hasAge</tt>:
 
     abox:dpaa(?s, hasAge, ?v) -> sqwrl:select(?v)
+
+List all object properties with a domain of <tt>Person</tt>:
+
+    tbox:opda(Person, ?p, ?o) -> sqwrl:select(?p)
