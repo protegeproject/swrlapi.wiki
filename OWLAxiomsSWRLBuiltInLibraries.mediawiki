@@ -29,3 +29,7 @@ List all pairs of OWL disjoint data properties:
 List all OWL irreflexive object properties:
 
     rbox:ropa(?p) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
+
+List all OWL data properties with a boolean value of '''true''':
+
+    abox:dpaa(?s, ?p, true) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
