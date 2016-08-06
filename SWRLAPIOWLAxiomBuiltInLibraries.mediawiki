@@ -36,7 +36,7 @@ List all data properties with a boolean value of <tt>true</tt>:
 
     abox:dpaa(?s, ?p, true) -> sqwrl:select(?p)
 
-List all values of data properties <tt>hasAge</tt>:
+List all values of data property <tt>hasAge</tt>:
 
     abox:dpaa(?s, hasAge, ?v) -> sqwrl:select(?v)
 
