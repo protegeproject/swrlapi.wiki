@@ -20,7 +20,7 @@ List all declared classes:
 
     tbox:cd(?c) -> sqwrl:select(?c)
 
-List all OWL superclasses of class C1:
+List all OWL asserted superclasses of class C1:
 
     tbox:sca(C1, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
 
@@ -30,12 +30,12 @@ List all pairs of disjoint data properties:
 
 List all irreflexive object properties:
 
-    rbox:ropa(?p) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
+    rbox:iropa(?p) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
 
-List all data properties with a boolean value of '''true''':
+List all data properties with a boolean value of <tt>true</tt>:
 
     abox:dpaa(?s, ?p, true) -> sqwrl:select(?p)
 
-List all values of data properties '''hasAge''':
+List all values of data properties <tt>hasAge</tt>:
 
     abox:dpaa(?s, hasAge, ?v) -> sqwrl:select(?v)
