@@ -28,6 +28,6 @@ List all object properties with a domain of <tt>Person</tt>:
 
     tbox:opda(?p, Person) -> sqwrl:select(?p)
 
-List all OWL superclasses of class C1:
+List all asserted superclasses of class C1:
 
     tbox:sca(C1, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
