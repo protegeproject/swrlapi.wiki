@@ -16,7 +16,7 @@ The built-ins in each library can be used individually or together to query OWL 
 
 List all declared classes:
 
-    abox:cd(?c) -> sqwrl:select(?c)
+    tbox:cd(?c) -> sqwrl:select(?c)
 
 List all OWL class and individuals pairs used in class assertion axioms:
 
