@@ -46,7 +46,20 @@ Note that when a query is executed the enabled SWRL rules in the ontology are al
 
 The interface <tt>SQWRLResult</tt> defines methods for processing query results. As mentioned, results for a particular query can be retrieved from the query engine by using the method <tt>getSQWRLResult</tt> on a query engine. 
 
-A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are several types of values that can be returned by a SQWRL query: (1) an OWL literal value, represented a <tt>SQWRLLiteralValue</tt>, and (2) an OWL entity, which will represented by a  <tt>SQWRLClassResultValue</tt>, a <tt>SQWRLNamedIndividualResultValue</tt>, <tt>SQWRLObjectPropertyResultValue</tt>, a <tt>SQWRLDataPropertyResultValue</tt>, <tt>SQWRLAnnotationPropertyResultValue</tt> or a <tt>SQWRLDaatatypeRsultValue</tt>, class expressions, represented by  <tt>SQWRLClassExpressionResultValue</tt>, object property expressions, represented by <tt>SQWRLObjectPropertyExpressionResultValue</tt>, data property expressions, represented by <tt>SQWRLDataPropertyExpressionResultValue</tt>, data ranges, represented by <tt>SQWRLDataRangeResultValue</tt>, and anonymous individuals, represented by <tt>SQWRLIndividualResultValue<tt>.
+A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a list of objects defined by the interface <tt>SQWRLResultValue</tt>. There are several types of values that can be returned by a SQWRL query: 
+
+* an OWL literal value, represented by <tt>SQWRLLiteralValue</tt>
+* an OWL entity, represented by a  <tt>SQWRLClassResultValue</tt>
+* an OWL named individual, represented by <tt>SQWRLNamedIndividualResultValue</tt>
+* and OWL object property, represented by <tt>SQWRLObjectPropertyResultValue</tt>
+* and OWL data property, represented by <tt>SQWRLDataPropertyResultValue</tt>
+* an OWL annotation property, represented by <tt>SQWRLAnnotationPropertyResultValue</tt>
+* an OWL datatype, represented by <tt>SQWRLDatatypeResultValue</tt>
+* an OWL class expression, represented by  <tt>SQWRLClassExpressionResultValue</tt>, 
+* an OWL object property expression, represented by <tt>SQWRLObjectPropertyExpressionResultValue</tt>
+* an OWL data property expressions, represented by <tt>SQWRLDataPropertyExpressionResultValue</tt>
+* an OWL data ranges, represented by <tt>SQWRLDataRangeResultValue</tt>
+* an OWL anonymous individual, represented by <tt>SQWRLIndividualResultValue<tt>
 
 Rows in a <tt>SQWRLResult</tt> object can be iterated through using the <tt>next</tt> method. The contents of each column in a row can then be retrieved using appropriate accessor method for  each result type. The methods  are: <tt>getLiteral</tt>, <tt>getClassValue</tt>, <tt>getObjectPropertyValue</tt>, <tt>getDataPropertyValue</tt>, and <tt>getAnnotationPropertyValue</tt>. Either column names or indexes can be supplied to these methods. Associated methods that can be used to determine the types of elements are also provided by the <tt>SQWRLResult</tt> interface. 
 
