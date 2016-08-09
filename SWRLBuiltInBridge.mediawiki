@@ -32,7 +32,7 @@ This implementation class could look something like the following:
   package org.swrlapi.builtins.swrlb;
   
   import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
-  import org.swrlapi.builtins.exceptions.SWRLBuiltInException;
+  import org.swrlapi.exceptions.SWRLBuiltInException;
   
   public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
