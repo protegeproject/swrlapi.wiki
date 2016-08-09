@@ -65,7 +65,7 @@ The SWRL built-in specification states that a built-in should evaluate to <tt>fa
 
 Here is an example Java method defining a built-in called <tt>stringEqualIgnoreCase</tt> from the core SWRL built-in library: 
  
- public boolean stringEqualIgnoreCase(List<BuiltInArgument> arguments) 
+ public boolean stringEqualIgnoreCase(List<SWRLBuiltInArgument> arguments) 
    throws SWRLBuiltInException
  {
   final int argument1Number = 0, argument2Number = 1, numberOfArguments = 2;
