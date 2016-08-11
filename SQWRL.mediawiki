@@ -12,7 +12,11 @@ This document assumes that the reader is already familiar with SWRL. An introduc
 
 * O'Connor, M.J. and Das, A. [http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf "SQWRL: a Query Language for OWL"] OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop, Chantilly, VA, 2009. 
 
-=== Examples ===
+=== Running SQWRL Queries  ===
+
+Two mechanisms provided by the SWRLAPI to execute SQWRL queries: (1) a Java API that provides a JDBC-like interface, called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API], which can be used to execute queries and retrieve query results in Java applications; and (2) a graphical user interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] that supports interactive querying and results display within the SWRLTab. 
+
+=== Examples Queries ===
 
 List all individuals in an ontology:
 
@@ -46,16 +50,6 @@ List all object properties with a domain of <tt>Person</tt>:
 
     tbox:opda(?p, Person) -> sqwrl:select(?p)
 
-=== Using SQWRL in the SWRLAPI  ===
-
-SQWRL is defined using a library of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] that effectively builds a query language on top of SWRL. These built-ins are defined in the [http://swrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl SQWRL Ontology]. This ontology has the default namespace prefix <tt>sqwrl</tt>.
-
-A graphical interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRLQueryTab] provides an interactive way of editing and executing SQWRL queries. Users wishing to work with the results of SQWRL queries at the API level can use the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API]. 
-
-=== Accessing the Results of Queries  ===
-
-Two mechanisms provided by the SWRLAPI to access the results of queries: (1) a Java API that provides a JDBC-like interface, called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API], which can be used to execute queries and retrieve query results in Java applications; and (2) a graphical user interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] that supports interactive querying and results display within the SWRLTab. 
-
 === Queries and Rules  ===
 
 SQWRL queries can operate in conjunction with SWRL and can thus be used to retrieve knowledge inferred by SWRL rules. 
@@ -70,7 +64,7 @@ A query to list all the adults in an ontology can be written:
 
 === Interoperation with other Built-In Libraries  ===
 
-SQWRL queries can freely use other built-in libraries. The list of built-in libraries provided by the SWRLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. Users may also develop their own built-in libraries for use in SQWRL queries using the SWRLTab's [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge] mechanism. 
+SQWRL queries can freely use any SWRL built-in libraries. The list of built-in libraries provided by the SWRLAPI can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. Users may also develop their own built-in libraries for use in SQWRL queries using the SWRLTab's [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge] mechanism. 
 
 The ability to freely define and use built-ins in a query provides a means of continuously expanding the power of the query language. 
 
