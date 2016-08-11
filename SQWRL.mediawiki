@@ -12,6 +12,40 @@ This document assumes that the reader is already familiar with SWRL. An introduc
 
 * O'Connor, M.J. and Das, A. [http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf "SQWRL: a Query Language for OWL"] OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop, Chantilly, VA, 2009. 
 
+=== Examples ===
+
+List all individuals in an ontology:
+
+    owl:Thing(?i) -> sqwrl:select(?i)
+
+List all declared classes:
+
+    tbox:cd(?c) -> sqwrl:select(?c)
+
+List all OWL asserted superclasses of class C1:
+
+    tbox:sca(C1, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
+
+List all pairs of disjoint data properties:
+
+    rbox:djdpa(?dp1, ?dp2) -> sqwrl:select(?dp1, ?dp2) ^ sqwrl:orderBy(?dp1, ?dp2)
+
+List all irreflexive object properties:
+
+    rbox:iropa(?p) -> sqwrl:select(?p) ^ sqwrl:orderBy(?p)
+
+List all data properties with a boolean value of <tt>true</tt>:
+
+    abox:dpaa(?s, ?p, true) -> sqwrl:select(?p)
+
+List all values of data property <tt>hasAge</tt>:
+
+    abox:dpaa(?s, hasAge, ?v) -> sqwrl:select(?v)
+
+List all object properties with a domain of <tt>Person</tt>:
+
+    tbox:opda(?p, Person) -> sqwrl:select(?p)
+
 === Using SQWRL in the SWRLAPI  ===
 
 SQWRL is defined using a library of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] that effectively builds a query language on top of SWRL. These built-ins are defined in the [http://swrl.stanford.edu/ontologies/built-ins/3.4/sqwrl.owl SQWRL Ontology]. This ontology has the default namespace prefix <tt>sqwrl</tt>.
