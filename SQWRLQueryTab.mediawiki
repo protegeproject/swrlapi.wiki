@@ -4,8 +4,8 @@ The SQWRL Query Tab is a graphical interface provided by the [https://github.com
 
 The SQWRL Query Tab is available in both the [https://github.com/protegeproject/swrltab-plugin/wiki Protégé SWRLTab Plugin] and the [https://github.com/protegeproject/swrltab/wiki standalone SWRLTab]. 
 
-To activate in [http://protege.stanford.edu/ Protégé] go to <code>Windows -> Tabs</code> menu item and select "SQWRL Tab".
-To check that you are running the latests version of the Protégé SWRLTab plugin select the ```File -> Check for plugins...``` menu item. If a later version of the plugin is available it will be listed and you will be given the option upgrade. 
+To activate in [http://protege.stanford.edu/ Protégé] go to <tt>Windows -> Tabs</tt> menu item and select "SQWRL Tab".
+To check that you are running the latests version of the Protégé SWRLTab plugin select the <tt>File -> Check for plugins...</tt> menu item. If a later version of the plugin is available it will be listed and you will be given the option upgrade. 
 
 === Interacting with the SQWRL Query Tab  ===
 
