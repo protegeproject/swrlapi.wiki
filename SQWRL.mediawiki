@@ -16,7 +16,7 @@ This document assumes that the reader is already familiar with SWRL. An introduc
 
 Two mechanisms are provided by the SWRLAPI to execute SQWRL queries: (1) a Java API that provides a JDBC-like interface, called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRL Query API], which can be used to execute queries and retrieve query results in Java applications; and (2) a graphical user interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] that supports interactive querying and results display within the SWRLTab. 
 
-=== Examples SQWRL Queries ===
+=== Example SQWRL Queries ===
 
 List all individuals in an ontology:
 
