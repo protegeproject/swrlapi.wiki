@@ -26,7 +26,7 @@ Calculate the circumference of a circle:
     swrlm:eval(?circumference, "2 * pi * r", ?r)
     -> sqwrl:select(?r, ?circumference) 
 
-Calculate how many days have passed since the 1st of January 2016:
+Calculate how many days have passed since the 1st of January, 2016:
 
     temporal:duration(?d, "2015-01-01", "now", "days") 
     -> sqwrl:select(?d)
@@ -39,9 +39,9 @@ List all declared classes:
 
     tbox:cd(?c) -> sqwrl:select(?c)
 
-List all OWL asserted superclasses of class C1:
+List all OWL asserted superclasses of class Person:
 
-    tbox:sca(C1, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
+    tbox:sca(Person, ?c) -> sqwrl:select(?c) ^ sqwrl:orderBy(?c)
 
 List all pairs of disjoint data properties:
 
