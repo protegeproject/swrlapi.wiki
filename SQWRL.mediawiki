@@ -18,6 +18,17 @@ Two mechanisms are provided by the SWRLAPI to execute SQWRL queries: (1) a Java 
 
 === Example SQWRL Queries ===
 
+Calculate the circumference of a circle: 
+
+    Circle(?c)  ^ hasRadius(?c, ?r) ^
+    swrlm:eval(?circumference, "2 * pi * r", ?r)
+    -> sqwrl:select(?r, ?circumference) 
+
+Calculate how many days have passed since the 1st of January 2016:
+
+    temporal:duration(?d, "2015-01-01", "now", "days") 
+    -> sqwrl:select(?d)
+
 List all individuals in an ontology:
 
     owl:Thing(?i) -> sqwrl:select(?i)
@@ -49,12 +60,6 @@ List all values of data property <tt>hasAge</tt>:
 List all object properties with a domain of <tt>Person</tt>:
 
     tbox:opda(?p, Person) -> sqwrl:select(?p)
-
-Calculate the circumference of a circle: 
-
-    Circle(?c)  ^ hasRadius(?c, ?r) ^
-    swrlm:eval(?circumference, "2 * pi * r", ?r)
-    -> sqwrl:select(?r, ?circumference) 
 
 Return a random number between 0 and 1: 
 
