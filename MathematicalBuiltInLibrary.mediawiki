@@ -10,7 +10,7 @@ The following are the built-ins defined by this library:
 
 * '''log''' Returns true if the first argument is equal to the natural logarithm (base e) of the second argument. If the first argument is unbound, bind it to the natural logarithm of the second argument. 
 
-The <tt>swrlm:eval</tt> built-in uses the earlier free version ([https://mvnrepository.com/artifact/org.scijava/jep/2.4.2 2.4.2]) of the [http://www.singularsys.com/jep/doc/html/functions.html Java Math Expression Parser] (JEP) for its expression parser. Detailed documentation on the types of expressions supported can be found [http://www.singularsys.com/jep/doc/html/index.html here]. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. A list of the available mathematical functions that JEP supports can be found [http://www.singularsys.com/jep/doc/html/functions.html here].
+The <tt>swrlm:eval</tt> built-in uses the earlier free version ([https://mvnrepository.com/artifact/org.scijava/jep/2.4.2 2.4.2]) of the [http://www.singularsys.com/jep/doc/html/functions.html Java Math Expression Parser] (JEP) for its expression parser. Detailed documentation on the types of expressions supported can be found [http://www.singularsys.com/jep/doc/html/index.html here]. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. A list of the mathematical functions that JEP supports can be found [http://www.singularsys.com/jep/doc/html/functions.html here].
 
 === Examples  ===
 
