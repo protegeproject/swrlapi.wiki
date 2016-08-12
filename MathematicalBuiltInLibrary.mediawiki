@@ -14,7 +14,7 @@ The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.2) of the [h
 
 === Examples  ===
 
-The following examples show how these built-in can be used in [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] queries, though they can also be used in SWRL rules. These queries can be executed using either the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRLQueryAPI] or the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRLQueryTab]. 
+The following examples show how these built-in can be used in [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] queries. These queries can be executed using either the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI SQWRLQueryAPI] or the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRLQueryTab]. 
 
 The following query will display the area of a rectangle: 
 
