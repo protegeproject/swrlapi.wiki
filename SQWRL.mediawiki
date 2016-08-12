@@ -18,6 +18,8 @@ Two mechanisms are provided by the SWRLAPI to execute SQWRL queries: (1) a Java 
 
 === Example SQWRL Queries ===
 
+The following SQWRL queries use built-ins from the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI built-in libraries].
+
 Calculate the circumference of a circle: 
 
     Circle(?c)  ^ hasRadius(?c, ?r) ^
