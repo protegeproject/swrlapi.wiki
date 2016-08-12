@@ -1,6 +1,6 @@
-The [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInLibrary SWRL Temporal Built-In Library] is one of the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI's built-in libraries]. It defines a set of built-ins that can be used in SWRL rules to perform temporal operations. This library supports both basic and advanced modes for working with temporal information. This document describes the use these temporal built-ins in the basic mode. Details of the advanced mode can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltinsAdvanced here]. 
-
 = Basic Mode  =
+
+The [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltInLibrary SWRL Temporal Built-In Library] is one of the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI's built-in libraries]. It defines a set of built-ins that can be used in SWRL rules to perform temporal operations. This library supports both basic and advanced modes for working with temporal information. This document describes the use these temporal built-ins in the basic mode. Details of the advanced mode can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLTemporalBuiltinsAdvanced here]. 
 
 In this mode the temporal built-ins in this library work with temporal information specified by XML Schema [http://www.w3.org/TR/xmlschema-2/#date date] and [http://www.w3.org/TR/xmlschema-2/#dateTime dateTime] types and determine if this information satisfies the relevant temporal predicate at a particular granularity. 
 
