@@ -50,6 +50,18 @@ List all object properties with a domain of <tt>Person</tt>:
 
     tbox:opda(?p, Person) -> sqwrl:select(?p)
 
+Calculate the circumference of a circle: 
+
+    Circle(?c)  ^ hasRadius(?c, ?r) ^
+    swrlm:eval(?circumference, "2 * pi * r", ?r)
+    -> sqwrl:select(?r, ?circumference) 
+
+Return a random number between 0 and 1: 
+
+    swrlm:eval(?r, "rand()") -> sqwrl:select(?r) 
+
+Other examples of SQWRL queries can be found [https://github.com/protegeproject/swrlapi/wiki/MathematicalBuiltInLibrary#examples here].
+
 === Queries and Rules  ===
 
 SQWRL queries can operate in conjunction with SWRL and can thus be used to retrieve knowledge inferred by SWRL rules. 
