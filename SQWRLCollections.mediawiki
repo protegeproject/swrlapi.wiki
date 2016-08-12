@@ -190,7 +190,7 @@ As can be seen from this query, set operations can be applied to grouped and non
 
 == Retrieving All Elements from a Collection  ==
 
-The <tt>sqwrl:element</tt> built-in can be used to determine if a particular element is in a collection or it can be used to select all elements from collections. It takes two arguments: the first is the element and the second is the collection. If the first element argument is unbound, it will be bound to all elements in the specified collection. 
+The <tt>sqwrl:element</tt> built-in can be used to determine if a specific element is in a collection or it can be used to select all elements from collections. It takes two arguments: the first is the element and the second is the collection. If the first element argument is unbound, it will be bound to all elements in the specified collection. 
 
 For example, a query to find patients that have more than two treatments and at least one of those is a DDI treatment can be written: 
 
@@ -210,7 +210,7 @@ A similar query to list the drugs taken by patients with more than two treatment
 
 The negative <tt>sqwrl:notElement</tt> variant is also provided. 
 
-== Retrieving Particular Elements from a Collection  ==
+== Retrieving Specific Elements from a Collection  ==
 
 By default, collections are unordered. However, if all the elements in a collection have a natural ordering SQWRL supports selection operators on these collections. These operators take at least two arguments: the first is the element to be retrieved and the second is the collection. These operators include <tt>sqwrl:least</tt>, <tt>sqwrl:greatest</tt>, <tt>sqwrl:nth</tt>, and <tt>sqwrl:nthLast</tt>. The collections are automatically ordered when these operators are applied. 
 
