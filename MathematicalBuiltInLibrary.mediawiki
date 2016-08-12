@@ -10,7 +10,7 @@ The following are the built-ins defined by this library:
 
 * '''eval''' Returns true if the first argument is equals to the mathematical expression specified in the second argument, which may use the values of the variables in the the optional subsequent arguments. If the first argument is unbound, bind it to the result of the expression. E.g., <tt>swrlm:eval(?r, "(57 * x) / y)", ?x, ?y)"</tt>. 
 
-The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.2) of the [https://sourceforge.net/projects/jep/ Java Math Expression Parser] for its expression parser. Detailed documentation on the types of expressions allowed can be found in the documentation on the JEP project website. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. 
+The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.2) of the [http://www.singularsys.com/jep/doc/html/functions.html Java Math Expression Parser](JEP) for its expression parser. Detailed documentation on the types of expressions allowed can be found [http://www.singularsys.com/jep/doc/html/index.html here]. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. A list of the available mathematical functions that JEP supports can be found [http://www.singularsys.com/jep/doc/html/functions.html here].
 
 === Examples  ===
 
@@ -18,39 +18,29 @@ The following examples show how these built-in can be used in [https://github.co
 
 The following query will display the area of a rectangle: 
 
-<tt>
-Rectangle(?r) ^ hasWidth(?r, ?width) ^ hasHeight(?r, ?height) ^
-swrlm:eval(?area, "width * height", ?width, ?height)
-&#8594; sqwrl:select(?area) 
-</tt>
+    Rectangle(?r) ^ hasWidth(?r, ?width) ^ hasHeight(?r, ?height) ^
+    swrlm:eval(?area, "width * height", ?width, ?height)
+    -> sqwrl:select(?area) 
 
 The following query will display the radius and circumference of a circle: 
 
-<tt>
-Circle(?c)  ^ hasRadius(?c, ?r) ^
-swrlm:eval(?circumference, "2 * pi * r", ?r)
-&#8594; sqwrl:select(?r, ?circumference) 
-</tt>
+    Circle(?c)  ^ hasRadius(?c, ?r) ^
+    swrlm:eval(?circumference, "2 * pi * r", ?r)
+    -> sqwrl:select(?r, ?circumference) 
 
 Implicit multiplication is also supported, so the query can be rewritten as: 
 
-<tt>
-Circle(?c) ^ hasRadius(?c, ?r) ^
-swrlm:eval(?circumference, "2 pi r", ?r)
-&#8594; sqwrl:select(?r, ?circumference) 
-</tt>
+    Circle(?c) ^ hasRadius(?c, ?r) ^
+    swrlm:eval(?circumference, "2 pi r", ?r)
+    -> sqwrl:select(?r, ?circumference) 
 
 The following query returns a random number between 0 and 1: 
 
-<tt>
-swrlm:eval(?r, "rand()") &#8594; sqwrl:select(?r) 
-</tt>
+    swrlm:eval(?r, "rand()") -> sqwrl:select(?r) 
 
 The following query returns the distance between two persons that have x and y location information: 
 
-<tt>
-Person(?p1) ^ Person(?p2) ^ differentFrom(?p1,?p2) ^
-hasX(?p1,?x1) ^ hasY(?p1,?y1) ^ hasX(?p2,?x2) ^ hasY(?p2,?y2) ^
-swrlm:eval(?d, "sqrt(pow(x1-x2, 2) + pow(y1-y2, 2))", ?x1, ?y1, ?x2, ?y2)
-&#8594; sqwrl:select(?p1, ?p2, ?d) 
-</tt>
+    Person(?p1) ^ Person(?p2) ^ differentFrom(?p1,?p2) ^
+    hasX(?p1,?x1) ^ hasY(?p1,?y1) ^ hasX(?p2,?x2) ^ hasY(?p2,?y2) ^
+    swrlm:eval(?d, "sqrt(pow(x1-x2, 2) + pow(y1-y2, 2))", ?x1, ?y1, ?x2, ?y2)
+    -> sqwrl:select(?p1, ?p2, ?d) 
