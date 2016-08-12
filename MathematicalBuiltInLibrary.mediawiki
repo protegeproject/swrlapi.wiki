@@ -10,7 +10,7 @@ The following are the built-ins defined by this library:
 
 * '''eval''' Returns true if the first argument is equals to the mathematical expression specified in the second argument, which may use the values of the variables in the the optional subsequent arguments. If the first argument is unbound, bind it to the result of the expression. E.g., <tt>swrlm:eval(?r, "(57 * x) / y)", ?x, ?y)"</tt>. 
 
-The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.0) of the [https://sourceforge.net/projects/jep/ Java Math Expression Parser] for its expression parser. Detailed documentation on the types of expressions allowed can be found in the documentation on the JEP project website. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. 
+The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.2) of the [https://sourceforge.net/projects/jep/ Java Math Expression Parser] for its expression parser. Detailed documentation on the types of expressions allowed can be found in the documentation on the JEP project website. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. 
 
 === Examples  ===
 
