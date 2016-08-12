@@ -1,16 +1,16 @@
 The SWRLAPI Mathematical Expressions Built-In Library is one of the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI BuiltIn Libraries]. It defines built-ins that be used to perform mathematical operations beyond the basic ones provided in the [https://github.com/protegeproject/swrlapi/wiki/CoreBuiltInLibrary Core SWRL built-in library]. 
 
-The built-ins in this library are defined by the [http://swrl.stanford.edu/ontologies/built-ins/3.4/swrlm.owl SWRLTab Mathematical Ontology]. The standard alias is <tt>swrlm</tt>. A copy of this file can be found the standard Protege-OWL repositories, and can be imported through the 'Import Ontology' option in the Metadata tab. 
+The built-ins in this library are defined by the [http://swrl.stanford.edu/ontologies/built-ins/3.4/swrlm.owl SWRLTab Mathematical Ontology]. The standard alias is <tt>swrlm</tt>. 
 
 The following are the built-ins defined by this library: 
+
+* '''eval''' Returns true if the first argument is equals to the mathematical expression specified in the second argument, which may use the values of the variables in the the optional subsequent arguments. If the first argument is unbound, bind it to the result of the expression. E.g., <tt>swrlm:eval(?r, "(57 * x) / y)", ?x, ?y)"</tt>. 
 
 * '''sqrt''' Returns true if the first argument is equal to the square root of the second argument. If the first argument is unbound, bind it to the square root of the second argument. E.g., <tt>swrlm:sqrt(?r, 434)</tt> 
 
 * '''log''' Returns true if the first argument is equal to the natural logarithm (base e) of the second argument. If the first argument is unbound, bind it to the natural logarithm of the second argument. 
 
-* '''eval''' Returns true if the first argument is equals to the mathematical expression specified in the second argument, which may use the values of the variables in the the optional subsequent arguments. If the first argument is unbound, bind it to the result of the expression. E.g., <tt>swrlm:eval(?r, "(57 * x) / y)", ?x, ?y)"</tt>. 
-
-The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.2) of the [http://www.singularsys.com/jep/doc/html/functions.html Java Math Expression Parser](JEP) for its expression parser. Detailed documentation on the types of expressions allowed can be found [http://www.singularsys.com/jep/doc/html/index.html here]. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. A list of the available mathematical functions that JEP supports can be found [http://www.singularsys.com/jep/doc/html/functions.html here].
+The <tt>swrlm:eval</tt> built-in uses the earlier free version (2.4.2) of the [http://www.singularsys.com/jep/doc/html/functions.html Java Math Expression Parser](JEP) for its expression parser. Detailed documentation on the types of expressions supported can be found [http://www.singularsys.com/jep/doc/html/index.html here]. The expression evaluator is configured to support standard constants, such as ''pi'' and ''e'', and standard mathematical functions, such as ''ln'' and ''log''. It also supports implicit multiplication. A list of the available mathematical functions that JEP supports can be found [http://www.singularsys.com/jep/doc/html/functions.html here].
 
 === Examples  ===
 
