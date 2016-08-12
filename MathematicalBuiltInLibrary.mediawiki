@@ -1,6 +1,6 @@
 The SWRLAPI Mathematical Expressions Built-In Library is one of the [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries SWRLAPI BuiltIn Libraries]. It defines built-ins that be used to perform mathematical operations beyond the basic ones provided in the [https://github.com/protegeproject/swrlapi/wiki/CoreBuiltInLibrary Core SWRL built-in library]. 
 
-The built-ins in this library are defined by the [http://swrl.stanford.edu/ontologies/built-ins/3.4/swrlm.owl SWRLTab Mathematical Ontology]. The standard alias is <tt>swrlm</tt>. 
+The built-ins in this library are defined by the [http://swrl.stanford.edu/ontologies/built-ins/3.4/swrlm.owl SWRLTab Mathematical Ontology]. The standard prefix is <tt>swrlm</tt>. 
 
 The following are the built-ins defined by this library: 
 
