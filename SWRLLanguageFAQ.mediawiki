@@ -22,6 +22,7 @@ where ''p'' is a predicate symbol and ''arg1'', ''arg2'', ..., ''argn'' are the 
 
 In SWRL, the predicate symbols can include OWL classes, properties or data types.
 Arguments can be OWL individuals or data values, or variables referring to them.
+
 All variables in SWRL are treated as universally quantified, with their scope limited to a given rule. 
 
 === How many Atom Types are provided by SWRL?  ===
