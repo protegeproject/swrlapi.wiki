@@ -6,9 +6,11 @@ SQWRL can be cited as follows:
 
 * "[http://ceur-ws.org/Vol-529/owled2009_submission_42.pdf SQWRL: a Query Language for OWL]" M. J. O'Connor and A. K. Das. ''OWL: Experiences and Directions ([http://www.webont.org/owled/2009/ OWLED]), 6th International Workshop'', Chantilly, VA, 2009. 
 
-The SWRLAPI's temporal functionality is covered in the following paper: 
+The SWRLAPI's temporal functionality is covered in the following papers: 
 
 * "A Method for Representing and Querying Temporal Information in OWL" M. J. O'Connor and A. K. Das. ''Biomedical Engineering Systems and Technologies (Selected Papers)'', Springer Verlag, CCIS 127, 97-110, 2011. 
+
+* "A Lightweight Model for Representing and Reasoning with Temporal Information in Biomedical Ontologies" M. J. O'Connor and A. K. Das. ''Proceedings of the Third International Conference on Health Informatics (HEALTHINF)'', Valencia, Spain, January 20-23, 2010.
 
 The OWL 2 RL reasoner used by the SWRLAPI is described here: 
 
