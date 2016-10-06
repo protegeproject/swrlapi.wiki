@@ -62,8 +62,7 @@ The SWRLAPI's temporal functionality is covered in the following papers:
 
 * "A Method for Representing and Querying Temporal Information in OWL" M. J. O'Connor and A. K. Das. ''Biomedical Engineering Systems and Technologies (Selected Papers)'', Springer Verlag, CCIS 127, 97-110, 2011. 
 
-* "A Lightweight Model for Representing and Reasoning with Temporal Information in Biomedical Ontologies" 
-M. J. O'Connor and A. K. Das. ''Proceedings of the Third International Conference on Health Informatics (HEALTHINF)'', Valencia, Spain, January 20-23, 2010.
+* "A Lightweight Model for Representing and Reasoning with Temporal Information in Biomedical Ontologies" M. J. O'Connor and A. K. Das. ''Proceedings of the Third International Conference on Health Informatics (HEALTHINF)'', Valencia, Spain, January 20-23, 2010.
 
 The reasoner used by the SWRLAPI is described here: 
 
