@@ -68,7 +68,7 @@ The reasoner used by the SWRLAPI is described here:
 
 * "[http://ceur-ws.org/Vol-849/paper_31.pdf A Pair of OWL 2 RL Reasoners]" M. J. O'Connor, A.K. Das. ''OWL: Experiences and Directions ([http://webont.org/owled/2012/ OWLED]), 9th International Workshop'', Heraklion, Greece, 2012. 
 
-Additional SWRL-related publications can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIPublications here]. 
+Additional SWRLAPI-related publications can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIPublications here]. 
 
 == Source Code  ==
 
