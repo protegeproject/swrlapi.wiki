@@ -317,9 +317,7 @@ It should be noted that the formal guarantees provides by OWL and SWRL may be lo
 
 No. SWRL is based is based on OWL DL and does not support RDF or RDFS. For example, RDFS class instances or RDF property relationships can not be reasoned with by SWRL rules. Also, RDF terms, such as <tt>rdfs:Class</tt> or <tt>rdf:type</tt>, can not be used. 
 
-However, RDF operations are possible in SWRL built-in libraries. The SWRLTab, for example, provides an [http://protege.cim3.net/cgi-bin/wiki.pl?RDFBuiltIns RDF built-in library] that supports RDF and RDFS operations. However, the same caveat that applies to [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nidA5L the use of built-ins to support OWL Full] in rules should be noted: rules written using these built-ins do not have the formal guarantees provided by OWL and SWRL. 
-
-Also, some RDF/RDFS ontologies can be converted to OWL. For example, standard RDFS constructs, such as <tt>rdfs:Class</tt>, <tt>rdfs:subClassOf</tt> and the like, can be mapped correctly to corresponding OWL constructs. Protege-OWL, for example, has a straightforward [http://protege.cim3.net/cgi-bin/wiki.pl?UsageTipsAndTricks#nidA5E conversion mechanism]. 
+Some RDF/RDFS ontologies can be converted to OWL. For example, standard RDFS constructs, such as <tt>rdfs:Class</tt>, <tt>rdfs:subClassOf</tt> and the like, can be mapped correctly to corresponding OWL constructs. SWRL rules could then be written using these OWL concepts.
 
 === Where are SWRL's Formal Semantics Defined?  ===
 
