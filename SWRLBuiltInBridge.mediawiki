@@ -53,9 +53,9 @@ The single arguments parameter is a list containing one or more <tt>SWRLBuiltInA
 
 Each built-in class must declare the exception <tt>SWRLBuiltInException</tt>. This abstract class has concrete subclasses for the four possible exceptions that can be thrown by a built-in implementation: 
 
-* <tt>SWRLInvalidBuiltInArgumentNumberException</tt> - used to indicate that an incorrect number of arguments have been passed to the built-in. 
+* <tt>InvalidSWRLBuiltInArgumentNumberException</tt> - used to indicate that an incorrect number of arguments have been passed to the built-in. 
 
-* <tt>SWRLInvalidBuiltInArgumentException</tt> - used used to indicate that an argument of an incorrect type has been passed to the built-in. 
+* <tt>InvalidSWRLBuiltInArgumentException</tt> - used used to indicate that an argument of an incorrect type has been passed to the built-in. 
 
 * <tt>SWRLLiteralException</tt> - used to indicate that literal argument is invalid. 
 
@@ -132,7 +132,7 @@ Here is an example showing an implementation of the <tt>stringConcat</tt> method
 
 A built-in method that successfully assigns a value to an argument should return <tt>true</tt>. If a method returns <tt>true</tt> yet has not assigned all unbound arguments passed to it the built-in bridge will generate an exception. If the method returns <tt>false</tt> no assignments are expected; any assignments it may have performed will effectively be ignored. 
 
-There is no type information for unbound arguments so attempts to use the accessor methods to retrieve an unbound argument as a particular type or to check that it is of that type  will cause an <tt>SWRLInvalidBuiltInArgumentException</tt> to be generated. 
+There is no type information for unbound arguments so attempts to use the accessor methods to retrieve an unbound argument as a particular type or to check that it is of that type  will cause an <tt>InvalidSWRLBuiltInArgumentException</tt> to be generated. 
 
 Unbound arguments can potentially occur in any positions. For example, the SWRL atom <tt>swrlb:add(7, ?x, 1, 3)</tt> is satisfiable if the value 3 is bound to the variable <tt>x</tt>. An implementation of the <tt>add</tt> built-in can decide to assign a value to  this argument if invoked. However, supporting arbitrary position argument binding for built-ins may prove cumbersome and implementors may decide to restrict unbound arguments positioning. 
 
@@ -271,11 +271,11 @@ specified by the optional subsequent arguments. If the first argument is unbound
 
 Java runtime exceptions thrown by a built-in are automatically caught and rethrown by the built-in bridge. In addition to providing the offending exception type information and explanatory text, the rethrown exception will automatically identify the name of the built-in that generated the exception and the containing rule name. 
 
-As shown above, most exceptions relating to built-in arguments are generated automatically when using the argument processing methods in the <tt>AbstractSWRLBuiltInLibrary</tt> class. However, if the implementor wishes to supply method-specific text for exceptions relating to an individual argument, they should throw the <tt>SWRLInvalidBuiltInArgumentException</tt> exception and supply it with that text. 
+As shown above, most exceptions relating to built-in arguments are generated automatically when using the argument processing methods in the <tt>AbstractSWRLBuiltInLibrary</tt> class. However, if the implementor wishes to supply method-specific text for exceptions relating to an individual argument, they should throw the <tt>InvalidSWRLBuiltInArgumentException</tt> exception and supply it with that text. 
 
 The <tt>SWRLBuiltInException</tt> class can be used for any other exceptions thrown by a method's implementor. 
 
-The following built-in shows the use of the implementor-thrown exceptions <tt>SWRLBuiltInMethodException</tt> and <tt>SWRLInvalidBuiltInArgumentException</tt>.
+The following built-in shows the use of the implementor-thrown exceptions <tt>SWRLBuiltInMethodException</tt> and <tt>InvalidSWRLBuiltInArgumentException</tt>.
 The method is expecting a single string argument containing the name of a car and determines if it is manufactured in Japan. 
  
  public boolean isJapaneseCar(List<SWRLBuiltInArgument> arguments) 
@@ -317,11 +317,11 @@ An method called <tt>getInvokingBridge</tt> is provided by the base <tt>SWRLBuil
 
 A built-in method can be invoked by a rule engine through the <tt>SWRLRuleEngineBridge</tt> class. This class has a method called <tt>invokeSWRLBuiltIn</tt> that takes the name of a built-in and a list of <tt>SWRLBuiltInArgument</tt> objects for that built-in. It returns a boolean value that holds the result of the built-in invocation. The built-name passed to the invoke method must be of the form <tt><builtInLibraryAlias>:<builtInName></tt>. For example, the add method in the core SWRL built-in library would be referred to as <tt>swrlb:add</tt>. 
 
-The invoke method itself can directly throw three possible exceptions: (1) <tt>SWRLInvalidBuiltInNameException</tt>, which is used to indicate that a supplied built-in name is not a valid name for a SWRL built-in, i.e., no OWL individual of class <tt>BuiltIn</tt> with the name of the built-in exists in the OWL model supplied to the bridge; (2) <tt>SWRLUnresolvedBuiltInException</tt>, which indicates that no Java implementation method for the built-in could be found in any of the dynamically loaded built-in libraries; and (3) <tt>SWRLInvalidBuiltInLibraryImplementationClass</tt>, which indicates that the Java implementation class found for the built-in did not correctly implement the interface <tt>SWRLBuiltInLibrary</tt>. 
+The invoke method itself can directly throw three possible exceptions: (1) <tt>InvalidSWRLBuiltInNameException</tt>, which is used to indicate that a supplied built-in name is not a valid name for a SWRL built-in, i.e., no OWL individual of class <tt>BuiltIn</tt> with the name of the built-in exists in the OWL model supplied to the bridge; (2) <tt>SWRLUnresolvedBuiltInException</tt>, which indicates that no Java implementation method for the built-in could be found in any of the dynamically loaded built-in libraries; and (3) <tt>InvalidSWRLBuiltInLibraryImplementationClass</tt>, which indicates that the Java implementation class found for the built-in did not correctly implement the interface <tt>SWRLBuiltInLibrary</tt>. 
 
 If a correct implementation is found for the supplied built-in, it is invoked and is supplied with the argument list passed to the invoke method. As discussed above, a built-in implementation can throws four possible exceptions (which are also subclasses of the <tt>SWRLBuiltInException</tt> class). If an exception is throw, it is passed directly back to the caller. If the method executes successfully, its (boolean) return value is passed back from the invoke method. 
 
-It is worth noting that there may be considerable overhead to invoking built-in implementations from inside a rule engine. In addition to marshalling and demarshalling built-in arguments, the process of invoking external methods from inside a rule engine during rule evaluation can dramatically slow its execution. This overhead may not be large if the rule engine is Java-based, but for non Java-based engines it may be significant. In general, if a particular built-in is expected to be used a lot, native rule engine implementations of them should be developed. 
+It is worth noting that there may be considerable overhead to invoking built-in implementations from inside a rule engine. In addition to marshalling and unmarshalling built-in arguments, the process of invoking external methods from inside a rule engine during rule evaluation can dramatically slow its execution. This overhead may not be large if the rule engine is Java-based, but for non Java-based engines it may be significant. In general, if a particular built-in is expected to be used a lot, native rule engine implementations of them should be developed. 
 
 === Sharing Built-in Libraries  ===
 
