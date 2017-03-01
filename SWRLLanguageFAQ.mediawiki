@@ -1,6 +1,6 @@
 The Semantic Web Rule Language (SWRL) is an expressive [http://www.w3.org/TR/owl-ref/ OWL]-based rule language. SWRL allows users to write rules that can be expressed in terms of OWL concepts to provide more powerful deductive reasoning capabilities than OWL alone. Semantically, SWRL is built on the same description logic foundation as OWL and provides similar strong formal guarantees when performing inference. 
 
-This FAQ assumes that the reader is already familiar with OWL. A good introduction to OWL can be found [http://www.co-ode.org/resources/tutorials/ProtegeOWLTutorial.pdf here]. This FAQ uses the presentation syntax that is supported by the [https://github.com/protegeproject/swrlapi SWRLAPI]. This syntax is described [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax here]. Other SWRL implementations may chose an alternate presentation syntax. 
+This FAQ assumes that the reader is already familiar with OWL. A good introduction to OWL can be found [http://www.co-ode.org/resources/tutorials/ProtegeOWLTutorial.pdf here]. This FAQ uses the presentation syntax that is supported by the [https://github.com/protegeproject/swrlapi SWRLAPI]. This syntax is described [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax here]. Other SWRL implementations may chose an alternative presentation syntax. 
 
 === What does a SWRL Rule look like?  ===
 
