@@ -9,52 +9,52 @@ The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] provides a collecti
 {|
 |-
 |
-SWRL Editor
+'''SWRL Editor'''
 |
 SWRL rules and SQWRL queries can be created and edited using the [https://github.com/protegeproject/swrlapi/wiki/SWRLEditor SWRL Editor].
 |-
 |
-SWRL Rule Engine API
+'''SWRL Rule Engine API'''
 |
 SWRL rule engines can be created and managed using the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineAPI SWRL Rule Engine API].
 |-
 |
-SQWRL
+'''SQWRL'''
 |
 The SWRLAPI includes an implementation of the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. It provides a graphical interface called the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab] to display the results of SQWRL queries. 
 |-
 |
-SQWRL Query Tab
+'''SQWRL Query Tab'''
 |
 SQWRL queries can be managed and executed using the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRL Query Tab].
 |-
 |
-SQWRL Query API
+'''SQWRL Query API'''
 |
 This API provides a JDBC-like Java interface to execute SQWRL queries. It is documented [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryAPI here]. 
 |-
 |
-SWRL Built-in Libraries
+'''SWRL Built-in Libraries'''
 |
 [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL Built-Ins] are user-defined methods that can be used in SWRL rules. A number of built-in libraries are provided by the SWRLAPI. These include an implementation of the core SWRL built-ins defined in the [http://www.w3.org/Submission/SWRL/ SWRL Submission] and built-ins for querying OWL ontologies. The libraries are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPIBuiltInLibraries here]. 
 |-
 |
-SWRL Temporal Ontology and Library
+'''SWRL Temporal Ontology and Library'''
 |
 The SWRLAPI provides an array of mechanisms for modeling, reasoning with, and querying temporal information. They are documented [https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal here]. 
 |-
 |
-OWL 2 RL Reasoner Framework
+'''OWL 2 RL Reasoner Framework'''
 |
 The SWRLAPI provides a framework for implementing and managing an [http://www.w3.org/TR/owl2-profiles/#OWL_2_RL OWL 2 RL] reasoner. Documentation can be found [https://github.com/protegeproject/swrlapi/wiki/OWL2RLTab here].
 |-
 |
-SWRL Built-in Bridge 
+'''SWRL Built-in Bridge''' 
 |
 [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins] are user-defined predicates that can be used in SWRL rules. The SWRLAPI has a set of APIs called the [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInBridge built-in bridge] that provides a mechanism to define Java implementations of SWRL built-ins. These implementations can then be dynamically loaded by the bridge and invoked from a rule engine. 
 |-
 |
-SWRL Rule Engine Bridge
+'''SWRL Rule Engine Bridge'''
 |
 The bridge provides the infrastructure necessary to incorporate third party rule engines to execute SWRL rules. See the [https://github.com/protegeproject/swrlapi/wiki/SWRLRuleEngineBridge SWRL Rule Engine Bridge FAQ] for more details. A [https://www.drools.org Drools]-based rule engine built using this infrastructure is described [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLAPI-Drools-Engine here]. A user interface called the SWRL Drools Tab is also provided to interact with this bridge. It is documented [https://github.com/protegeproject/swrlapi-drools-engine/wiki/SWRLDroolsTab here].
 |}
