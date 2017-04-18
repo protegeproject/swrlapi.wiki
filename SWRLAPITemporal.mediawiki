@@ -4,6 +4,7 @@ This functionality is centered around a temporal model that provides a standard 
 This model provides mechanisms to encode complex interval-based temporal information in OWL ontologies.
 This model is based on the ''valid-time temporal model'', a commonly-used model to represent temporal information in many systems.
 More information about the valid-time temporal model can be found [https://github.com/protegeproject/swrlapi/wiki/ValidTimeTemporalModel here]. 
+A general discussion of some common concepts used when modeling time can be found [https://github.com/protegeproject/swrlapi/wiki/ModellingTime here].
 
 Using this model, the SWRLAPI provides the following two main components for working with temporal information in OWL: 
 
