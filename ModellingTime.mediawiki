@@ -1,5 +1,5 @@
-This page gives a brief introduction to some of the standard concepts used when modeling time.
-A discussion of a temporal functionality provided by the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that is built using these concepts can be found [https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal here]. 
+This page gives a brief introduction to some standard concepts used when modeling time.
+The [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] uses these concepts in its implementation of an [https://github.com/protegeproject/swrlapi/wiki/SWRLAPITemporal OWL- and SWRL-based temporal model]. 
 
 = Modeling Time  =
 
