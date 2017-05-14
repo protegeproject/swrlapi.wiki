@@ -70,7 +70,7 @@ This rules associates the <tt>hasBrother</tt> property with all OWL individuals 
 
 ==== What is a Data Valued Property atom?  ====
 
-A data valued property atom consists of an OWL data property and two arguments, the first representing an OWL individual, and the second a data value. Examples include: 
+A data valued property atom consists of an OWL data property and two arguments, with the first representing an OWL individual, and the second a data value. Examples include: 
 
     hasAge(?x, ?age)
     hasHeight(Fred, ?h)
