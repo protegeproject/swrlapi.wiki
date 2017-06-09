@@ -11,14 +11,8 @@ An example use of a core SWRL mathematical built-in called <tt>swrlb:greaterThan
 When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of 18 or greater as members of the class <tt>Adult</tt>. The <tt>swrlb</tt> qualifier before the built-in name indicates the alias of the namespace containing the built-in definition. In this case, it indicates that the built-in comes from the core SWRL built-in ontology. 
 
 Users can also define their own built-in libraries. Example libraries could include built-ins for currency conversion, and statistical, temporal or spatial operations. Again, these user-defined built-ins can be used directly in SWRL rules. 
-
-=== Defining Built-Ins in OWL  ===
-
-SWRL built-in are defined as individuals of the class <tt>Builtin</tt>. This class is defined in the [http://swrl.stanford.edu/ontologies/swrl.owl SWRL Ontology]. A new built-in is described as an instance of this class with its <tt>rdf:ID</tt> set to the name of the built-in. In general, a set of related built-ins are defined in a single OWL file. For example, a user-defined set of temporal built-ins could be defined in a file called <tt>MyTemporal.owl</tt>. A specific built-in, such as, say, <tt>before</tt>, would then be defined in this file as an individual named <tt>before</tt>, which would be an instance of the class <tt>Builtin</tt>. 
-
-To use these user-defined built-ins in SWRL rules, the OWL ontology containing their definitions must be imported. An imported built-in library is usually given a user-friendly prefix. For example, the built-ins defined in <tt>MyTemporal.owl</tt> could be given the namespace <tt>http://mydomain.com/ontologies/MyTemporal.owl</tt> with the prefix <tt>temporal</tt>. This prefix can then be used to qualify their use in SWRL rules. So, a built-in in this library called <tt>before</tt> would then be referred to in a rule as <tt>temporal:before</tt>. 
-
-=== Defining Built-Ins in Java  ===
+ 
+=== Defining Built-Ins in the SWRLAPI ===
 
 The built-in bridge provides a mechanism for defining and dynamically loading built-in implementation written in Java. Users wishing to provide implementations for a library of built-in methods must first define a Java class that contains definitions for all the built-ins in the library. 
 
@@ -26,18 +20,25 @@ The bridge is expecting this built-in implementation class to be called <tt>SWRL
 
 The package name of the <tt>SWRLBuiltInLibraryImpl</tt> class should be the namespace qualifier of the built-in library appended to the Java package name <tt>org.swrlapi.builtins</tt>. For example, the core SWRL built-in <tt>swrlb:greaterThan</tt> should be defined as a method called <tt>greaterThan</tt> in the class <tt>SWRLBuiltInLibraryImpl</tt> which should be located in the Java package <tt>org.swrlapi.builtins.swrlb</tt>. 
 
-This implementation class could look something like the following: 
-
+This implementation class for a library named <tt>strings</tt> could look something like the following: 
   
-  package org.swrlapi.builtins.swrlb;
+  package org.swrlapi.builtins.strings;
   
   import org.swrlapi.builtins.AbstractSWRLBuiltInLibrary;
   import org.swrlapi.exceptions.SWRLBuiltInException;
   
-  public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
+  private static final String PREFIX = "strings";
+
+  private static final String NAMESPACE = "http://swrl.stanford.edu/ontologies/built-ins/5.2.0/strings.owl#";
+
+  private static final String[] BUILT_IN_NAMES = { "stringsEqual" };
+
+  public SWRLBuiltInLibraryImpl()
   {
-    public SWRLBuiltInLibraryImpl() { super("SWRLCoreBuiltIns"); }
-    public void reset() { ... }
+    super(PREFIX, NAMESPACE, new HashSet<>(Arrays.asList(BUILT_IN_NAMES)));
+  }
+
+  @Override public void reset () { }
     ....
     // Built-in method definitions here
     ....
@@ -82,7 +83,8 @@ This method illustrates the use of a utility methods defined in <tt>AbstractSWRL
 
 === Loading a Built-in Implementation Class at Runtime  ===
 
-To allow the SWRLAPI to find a built-in implementation class at run time, it must first be placed in a JAR file, and then this JAR file must be places in the appication's class path. The bridge employs a lazy loading mechanism: When a built-in from a particular implementation class is invoked for the first time, the bridge loads the implementation class using Java's class loader. Any subsequent invocations of built-ins from the class will be routed directly to the loaded class. 
+To allow the SWRLAPI to find a built-in implementation class at run time, it must first be placed in a JAR file.
+Prefix. Place in a directory called <tt>swrl-builtins</tt>. 
 
 === Argument Processing in Built-ins  ===
 
