@@ -1,4 +1,6 @@
-The SWRL Built-in Bridge is a component of the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides mechanisms to define Java implementations of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins], to dynamically load these implementations, and to invoke them from a rule engine. 
+The SWRL Built-in Bridge is a component of the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides mechanisms to define Java implementations of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins], to dynamically load these implementations, and to invoke them from a rule engine.
+
+Note that the approach described here applies to the 3.0.0 or later release of the SWRLAPI.
 
 === SWRL Built-Ins  ===
 
@@ -89,6 +91,8 @@ This method illustrates the use of a utility methods defined in <tt>AbstractSWRL
 
 To allow the SWRLAPI to find a built-in implementation class at run time, it must first be placed in a JAR file.
 Prefix. Place in a directory called <tt>swrl-builtins</tt>. 
+
+A repo containing an example built-in library can be found here: https://github.com/protegeproject/swrlapi-builtin-library-example
 
 === Argument Processing in Built-ins  ===
 
