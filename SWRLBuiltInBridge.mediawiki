@@ -18,7 +18,7 @@ The built-in bridge provides a mechanism for defining and dynamically loading bu
 
 The bridge is expecting this built-in implementation class to be called <tt>SWRLBuiltInLibraryImpl</tt>. This class must extend the abstract base class <tt>AbstractSWRLBuiltInLibrary</tt>. This base class expects its subclasses to define a zero argument constructor that passes a library name to its superclass constructor, and also to define the method <tt>reset</tt>. The reset method does not take any arguments. This method is called when the library is first loaded and each time an associated rule engine bridge is reset. If a library does not maintain any state, it can leave its <tt>reset</tt> body implementation empty. 
 
-The package name of the <tt>SWRLBuiltInLibraryImpl</tt> class should be the namespace qualifier of the built-in library appended to the Java package name <tt>org.swrlapi.builtins</tt>. For example, the core SWRL built-in <tt>swrlb:greaterThan</tt> should be defined as a method called <tt>greaterThan</tt> in the class <tt>SWRLBuiltInLibraryImpl</tt> which should be located in the Java package <tt>org.swrlapi.builtins.swrlb</tt>. 
+The package name of the <tt>SWRLBuiltInLibraryImpl</tt> class should be the namespace qualifier of the built-in library appended to the Java package name <tt>org.swrlapi.builtins</tt>. For example, the core SWRL built-in <tt>string:stringsEqual</tt> should be defined as a method called <tt>stringsEqual</tt> in the class <tt>SWRLBuiltInLibraryImpl</tt> which should be located in the Java package <tt>org.swrlapi.builtins.strings</tt>. 
 
 This implementation class for a library named <tt>strings</tt> could look something like the following: 
   
@@ -33,6 +33,7 @@ This implementation class for a library named <tt>strings</tt> could look someth
   private static final String NAMESPACE = "http://swrl.stanford.edu/ontologies/built-ins/5.2.0/strings.owl#";
    
   private static final String[] BUILT_IN_NAMES = { "stringsEqual" };
+  
   public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary  
   {
     public SWRLBuiltInLibraryImpl()
