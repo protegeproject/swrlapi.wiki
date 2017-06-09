@@ -28,20 +28,22 @@ This implementation class for a library named <tt>strings</tt> could look someth
   import org.swrlapi.exceptions.SWRLBuiltInException;
   
   private static final String PREFIX = "strings";
-
+  
   private static final String NAMESPACE = "http://swrl.stanford.edu/ontologies/built-ins/5.2.0/strings.owl#";
-
+   
   private static final String[] BUILT_IN_NAMES = { "stringsEqual" };
-
-  public SWRLBuiltInLibraryImpl()
+  public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary  
   {
-    super(PREFIX, NAMESPACE, new HashSet<>(Arrays.asList(BUILT_IN_NAMES)));
-  }
-
-  @Override public void reset () { }
+    public SWRLBuiltInLibraryImpl()
+    {
+      super(PREFIX, NAMESPACE, new HashSet<>(Arrays.asList(BUILT_IN_NAMES)));
+    }
+    
+    @Override public void reset () { }
     ....
     // Built-in method definitions here
     ....
+    }
   }
 
 Each implementation of a specific built-in in a <tt>SWRLBuiltInLibraryImpl</tt> class should have a signature of the form: 
