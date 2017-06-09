@@ -11,7 +11,7 @@ An example use of a core SWRL mathematical built-in called <tt>swrlb:greaterThan
 When executed, this rule would classify individuals of class <tt>Person</tt> with an <tt>hasAge</tt> property value of 18 or greater as members of the class <tt>Adult</tt>. The <tt>swrlb</tt> qualifier before the built-in name indicates the alias of the namespace containing the built-in definition. In this case, it indicates that the built-in comes from the core SWRL built-in ontology. 
 
 Users can also define their own built-in libraries. Example libraries could include built-ins for currency conversion, and statistical, temporal or spatial operations. Again, these user-defined built-ins can be used directly in SWRL rules. 
- 
+
 === Defining Built-Ins in the SWRLAPI ===
 
 The built-in bridge provides a mechanism for defining and dynamically loading built-in implementation written in Java. Users wishing to provide implementations for a library of built-in methods must first define a Java class that contains definitions for all the built-ins in the library. 
