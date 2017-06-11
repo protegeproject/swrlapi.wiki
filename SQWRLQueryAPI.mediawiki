@@ -63,7 +63,7 @@ A <tt>SQWRLResult</tt> object contains one or more rows that in turn contain a l
 
 Rows in a <tt>SQWRLResult</tt> object can be iterated through using the <tt>next</tt> method. The contents of each column in a row can then be retrieved using appropriate accessor method for  each result type. The methods  are: <tt>getLiteral</tt>, <tt>getClassValue</tt>, <tt>getObjectPropertyValue</tt>, <tt>getDataPropertyValue</tt>, and <tt>getAnnotationPropertyValue</tt>. Either column names or indexes can be supplied to these methods. Associated methods that can be used to determine the types of elements are also provided by the <tt>SQWRLResult</tt> interface. 
 
-For example, to process the query
+For example, to process the results of the query
 
   Person(?p) ^ hasName(?p, ?name) ^ hasSalary(?p, ?salary) -> sqwrl:select(?name, ?salary)
 
@@ -73,7 +73,7 @@ we can write:
   SQWRLLiteralResultValue nameValue = result.getLiteral("name");
   SQWRLLiteralResultValue salaryValue = result.getLiteral("salary");
   System.out.println("Name: " + nameValue.getString());
-  System.out.println("Salary: " + salaryValue.getInt());
+  System.out.println("Salary: " + salaryValue.getInteger());
  }
 
 If an error occurs during result processing, a <tt>SQWRLException</tt> will be thrown. Attempts to retrieve values of an incorrect type will generate a <tt>LiteralException</tt>, which is a sub exception of a <tt>SQWRLException</tt>. 
@@ -84,7 +84,7 @@ Using these methods, for example, the previous query processing code can be shor
 
  while (result.next()) {
   System.out.println("Name: " + result.getLiteral("name").getString());
-  System.out.println("Salary: " + result.getLiteral("salary").getInt()); 
+  System.out.println("Salary: " + result.getLiteral("salary").getInteger()); 
  }
 
 == Processing Result Columns  ==
