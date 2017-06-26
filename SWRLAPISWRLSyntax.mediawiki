@@ -76,7 +76,7 @@ A literal can be qualified by a datatype by enclosing the literal in quotes and 
     "34"^^xsd:unsignedInt
     "a literal"^^xsd:string
 
-=== How are class atoms represented?  ===
+=== How are SWRL class atoms represented?  ===
 
 Class atoms are constructed from an OWL class name followed by one variable or individual name in parenthesis. Example class atoms are: 
 
