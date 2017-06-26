@@ -119,7 +119,7 @@ For example, a rule that indicates that individuals are cooperators if they are 
     Publication(?a) ^ hasAuthor(?x, ?y) ^ hasAuthor(?x, ?z) ^ differentFrom(?y, ?z) 
     -> cooperatedWith(?y, ?z)
 
-=== How are SWRL built-ins represented?  ===
+=== How are SWRL built-in atoms represented?  ===
 
 SWRL built-ins are predicates that accept one or more data valued arguments. A number of core built-ins for mathematical and string operations are contained in the [http://www.daml.org/rules/proposal/builtins.html SWRL Built-in Proposal]. These built-ins are defined in the file <tt>swrlb.owl</tt>, which has the namespace <tt>http://www.w3.org/2003/11/swrlb</tt>. 
 
