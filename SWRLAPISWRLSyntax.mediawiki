@@ -21,33 +21,36 @@ A variable is scoped to its rule only so variable names are only required to be 
 
 === How are OWL classes, properties, and individuals referred to?  ===
 
-By default, OWL classes, properties, and individuals are referred to directly using their underlying OWL name (as stored in the <tt>rdf:ID</tt> or <tt>rdf:About</tt> attributes in OWL's RDF serialization, for example). 
+By default, OWL classes, properties, and individuals are referred to directly using the short form of their underlying OWL name (as stored in the <tt>rdf:ID</tt> or <tt>rdf:About</tt> attributes in OWL's RDF serialization, for example). 
 
 Example classes are: 
 
     Person
-    Male
+    careers:Pilot
 
 Properties could be: 
 
     hasBrother
+    books:hasAuthor
 
 <tt>hasSibling</tt> 
 
 Example individuals are: 
 
     Fred
-    Mary
+    collaborators:Mary
 
 In many OWL ontologies, however, the underlying OWL name is not meaningful and instead the value of an annotation property (e.g., <tt>rdf:label</tt>) contains a user-friendly name for a particular entity. These annotation values can be used in rules by enclosing them in single quotes. 
 
-Assume, for example, the the class <tt>Person</tt> has a selected annotation property value of 'a Person'. The <tt>Person</tt> class would then be referred to in rules as follows: 
+For example, if the class <tt>Person</tt> has a selected annotation property value of 'a Person' the <tt>Person</tt> class would then be referred to in rules as follows: 
 
     'a Person'
 
 The approach is the same when referring to both properties and individuals using annotation values. 
 
 A description of how to specify annotation values for OWL entities in Protege-OWL can be found [http://protegewiki.stanford.edu/index.php/HidingIdentifiers here]. 
+
+''Note that annotation-based references are not supported in the current release of the SWRLAPI.'' 
 
 === How are literals represented?  ===
 
