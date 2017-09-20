@@ -21,7 +21,7 @@ An atom is an expression of the form:
 where ''p'' is a predicate symbol and ''arg1'', ''arg2'', ..., ''argn'' are the terms or arguments of the expression. 
 
 In SWRL, the predicate symbols can include OWL classes, properties or data types.
-Arguments can be OWL individuals or data values, or variables referring to them.
+Arguments can be OWL individuals or data values or variables referring to them.
 
 All variables in SWRL are treated as universally quantified, with their scope limited to a given rule. 
 
@@ -37,7 +37,7 @@ SWRL provides seven types of atoms:
 * Built-in atoms 
 * Data Range atoms 
 
-==== What is a Class atom?  ====
+==== What is a Class Atom?  ====
 
 A class atom consists of an OWL named class or class expression and a single argument representing an OWL individual. Examples include: 
 
@@ -52,7 +52,7 @@ A simple example rule using class atoms to declare that all individual of type <
 
 Of course, this statement can also be made directly in OWL. 
 
-==== What is an Individual Property atom?  ====
+==== What is an Individual Property Atom?  ====
 
 An individual property atom consists of an OWL object property and two arguments representing OWL individuals. Examples include: 
 
@@ -68,7 +68,7 @@ Intuitively, the concept of person and male can be captured using an OWL class c
 
 This rules associates the <tt>hasBrother</tt> property with all OWL individuals with one or more male siblings and assigning its value to those siblings. 
 
-==== What is a Data Valued Property atom?  ====
+==== What is a Data Valued Property Atom?  ====
 
 A data valued property atom consists of an OWL data property and two arguments, with the first representing an OWL individual, and the second a data value. Examples include: 
 
@@ -91,7 +91,7 @@ Named individuals in an ontology can also be referred to directly. For example, 
 
 It is important to note that this rule works with a known individual called <tt>Fred</tt> in an ontology. One can not create a new individual using rules of this form. 
 
-==== What is a Different Individuals atom?  ====
+==== What is a Different Individuals Atom?  ====
 
 A different individuals atom consists of the ''differentFrom'' symbol and two arguments representing OWL individuals. Examples include: 
 
@@ -102,7 +102,7 @@ Here, ?x and ?y are variables representing OWL individuals, and <tt>Fred</tt> an
 
 See below for an explanation of how this atom can be used in rules. 
 
-==== What is a Same Individual atom?  ====
+==== What is a Same Individual Atom?  ====
 
 A same individual atom consists of the ''sameAs'' symbol and two arguments representing OWL individuals.  Examples include: 
 
@@ -113,7 +113,7 @@ Here, <tt>?x</tt> and <tt>?y</tt> are variables representing OWL individuals, an
 
 See below for an explanation of how this atom can be used in rules. 
 
-==== What is a Data Range atom?  ====
+==== What is a Data Range Atom?  ====
 
 A data range atom consists of a datatype name or a set of literals and a single argument representing a data value. Examples include: 
 
@@ -258,7 +258,7 @@ Similarly, one may be tempted to write the following rule to increment the age o
 
 As with the previous rule, a successful invocation of this rule will result in a driver having two values for their <tt>hasAge</tt> property, which is probably not the intention. Worse still, the rule will be invoked for each new value and continue to assign incremented age values indefinitely. 
 
-=== Does SWRL support Negation as Failure?  ===
+=== Does SWRL support Negation As Failure?  ===
 
 A further consequence of SWRL's monotonicity is that [http://en.wikipedia.org/wiki/Negation_as_failure negation as failure] is not supported. The following rule, for example, is not possible: 
 
