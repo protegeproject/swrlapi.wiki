@@ -1,4 +1,4 @@
-This library provides a set of standard built-ins designed to be used in SWRL rules. This set includes basic mathematical operators and routines for string and date manipulations. The built-ins in this library are defined by [http://www.daml.org/rules/proposal/swrlb.owl Core SWRL Built-in Ontology]. The built-ins are described [e: https://www.w3.org/Submission/SWRL/ here]. 
+This library provides a set of standard built-ins designed to be used in SWRL rules. This set includes basic mathematical operators and routines for string and date manipulations. The built-ins in this library are defined by [http://www.daml.org/rules/proposal/swrlb.owl Core SWRL Built-in Ontology]. The built-ins are described [https://www.w3.org/Submission/SWRL/ here]. 
 
 All the mathematical built-ins are implemented for the standard numeric types. All Boolean and string built-ins are also implemented. 
 
