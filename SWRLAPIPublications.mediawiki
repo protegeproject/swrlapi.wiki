@@ -1,4 +1,6 @@
-To cite general use of the SWRLAPI in a publication, use the following paper: 
+To cite general use of the SWRLAPI in a publication, use one of the following papers: 
+
+* "The SWRLAPI: A Development Environment for Working with SWRL Rules" M.J. O'Connor, R.D. Shankar, C. Nyulas, A.K. Das, M.A. Musen. OWL: Experiences and Directions (OWLED), 4th International Workshop, Washington, D.C., U.S.A, 2008.
 
 * "Supporting Rule System Interoperability on the Semantic Web with SWRL" M.J. O'Connor, H. Knublauch, S.W. Tu, B. Grossof, M. Dean, W.E. Grosso, M.A. Musen. ''4th International Semantic Web Conference ([http://iswc2005.semanticweb.org/ ISWC])'', Galway, Ireland, Springer Verlag, LNCS 3729, 974-986, 2005. 
 
