@@ -20,7 +20,7 @@ An atom is an expression of the form:
 
 where ''p'' is a predicate symbol and ''arg1'', ''arg2'', ..., ''argn'' are the terms or arguments of the expression. 
 
-In SWRL, the predicate symbols can include OWL classes, properties or data types.
+In SWRL, four types of predicate are supported: OWL classes, OWL properties, data types, and data ranges.
 Arguments can be OWL individuals or data values or variables referring to them.
 
 All variables in SWRL are treated as universally quantified, with their scope limited to a given rule. 
