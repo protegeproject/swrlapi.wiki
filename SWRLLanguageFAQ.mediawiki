@@ -155,7 +155,7 @@ An example rule that uses built-ins with assignment to calculate the area of a r
     swrlb:multiply(?areaInSquareMeters, ?w, ?h) 
     -> hasAreaInSquareMeters(?r, ?areaInSquareMeters)
 
-Since the <tt>areaInSquareMeters</tt> variable is unbound when the multiply built-in is called, the built-in will assign a value so that the built-in predicate evaluates to true. If the variable is bound when the built-in is called, its value will be used directly in predicate evaluation. The use of a variable in any non built-in atom automatically ensures it is bound (assuming the rule fires). 
+Since the <tt>areaInSquareMeters</tt> variable is unbound when the multiply built-in is called the built-in will assign a value so that the built-in predicate evaluates to true. If the variable is bound when the built-in is called its value will be used directly in predicate evaluation. The use of a variable in any non built-in atom automatically ensures it is bound (assuming the rule fires). 
 
 We can use a similar rule to classify a rectangle with an area of over 100 square meters as a <tt>BigRectangle</tt>: 
 
