@@ -119,7 +119,7 @@ The following is a complete showing the creation of a SQWRL query engine, the de
  // Process the results of the SQWRL query
  while (result.next()) {
    System.out.println("Name: " + result.getLiteral("name").getString());
-   System.out.println("Salary: " + result.getLiteral("salary").getInt());
+   System.out.println("Salary: " + result.getLiteral("salary").getInteger());
  }
 
 A <tt>reset</tt> method is provided by the <tt>SQWRLResult</tt> class and can be called if the user wishes to process a result more than once. 
