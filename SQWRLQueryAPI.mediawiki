@@ -97,7 +97,7 @@ The SQWRL [https://github.com/protegeproject/swrlapi/wiki/SQWRLCore#Result_Colum
 The code to access these columns can then be rewritten as: 
 
  System.out.println("Name: " + result.getLiteralValue("Name").getString());
- System.out.println("Salary: " + result.getLiteralValue("Salary").getInt());
+ System.out.println("Salary: " + result.getLiteralValue("Salary").getInteger());
 
 == Complete Example  ==
 
