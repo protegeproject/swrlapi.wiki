@@ -21,6 +21,7 @@ An atom is an expression of the form:
 where ''p'' is a predicate symbol and ''arg1'', ''arg2'', ..., ''argn'' are the terms or arguments of the expression. 
 
 In SWRL, five types of predicate are supported: OWL classes, OWL properties, data types, data ranges, and built-ins.
+
 Arguments can be OWL individuals or data values or variables referring to them.
 
 All variables in SWRL are treated as universally quantified, with their scope limited to a given rule. 
@@ -64,7 +65,7 @@ Here, <tt>hasBrother</tt> and <tt>hasSibling</tt> are OWL object properties, <tt
 An example SWRL rule expressing that a person with a male sibling has a brother would thus require capturing the concepts of person, female, sibling of and brother of in OWL.
 Intuitively, the concept of person and male can be captured using an OWL class called <tt>Person</tt> with a subclass <tt>Man</tt>; the sibling and brother relationships can be expressed using OWL object properties <tt>hasSibling</tt> and <tt>hasBrother</tt> with a domain and range of <tt>Person</tt>. The rule in SWRL would then be: 
 
-    Person(?p) ^ hasSibling(?p,?s) ^ Man(?s) -> hasBrother(?p,?s)
+    Person(?p) ^ hasSibling(?p, ?s) ^ Man(?s) -> hasBrother(?p,?s)
 
 This rules associates the <tt>hasBrother</tt> property with all OWL individuals with one or more male siblings and assigning its value to those siblings. 
 
