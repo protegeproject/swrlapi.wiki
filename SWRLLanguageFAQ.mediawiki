@@ -312,7 +312,7 @@ Not directly. SWRL's semantics are based on OWL DL so it SWRL does not support d
 
 The SWRLAPI's implementation coupled with its support for user-defined built-ins allows some limited support for interacting with with OWL Full ontologies. [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax#how-are-swrl-built-ins-represented The SWRLTab's built-in implementation] supports the use OWL class names, property names, individual names, and XSD types as built-in arguments. With these extensions, built-ins can be defined that support OWL Full operations.  
 
-It should be noted that the formal guarantees provides by OWL and SWRL may be lost if these extensions are used to deduce new knowledge. Ideally, such built-ins should only be used for ontology querying. In the SWRLTab, for example, these built-ins libraries were designed to be used with the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. 
+It should be noted that the formal guarantees provides by OWL and SWRL may be lost if these extensions are used to deduce new knowledge. Ideally, such built-ins should only be used for ontology querying. In the SWRLAPI, for example, these built-ins libraries were designed to be used with the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. 
 
 === Does SWRL support RDF or RDFS?  ===
 
