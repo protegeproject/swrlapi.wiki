@@ -10,7 +10,7 @@ A SWRL rule contains an antecedent part, which is referred to as the ''body'', a
 
 Both the body and head consist of positive conjunctions of ''atoms'': 
 
-<tt>atom ^ atom .... -> atom ^ atom</tt> 
+<tt>atom ^ atom .... -> atom ^ atom ....</tt> 
 
 Informally, a SWRL rule may be read as meaning that if all the atoms in the antecedent are true then all atoms in the consequent must also be true.
 
