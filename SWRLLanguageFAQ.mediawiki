@@ -324,11 +324,7 @@ Some RDF/RDFS ontologies can be converted to OWL. For example, standard RDFS con
 
 === Where are SWRL's Formal Semantics Defined?  ===
 
-SWRL's model-theoretic semantics are defined in the [http://www.w3.org/Submission/2004/SUBM-SWRL-20040521/ SWRL Submission]. SWRL is built on OWL DL and provides more expressivity than OWL DL alone. However, it shares its formal semantics: conclusions reached by SWRL rules have the same formal guarantees as the conclusions reached using standard OWL constructs. SWRL's additional expressivity comes at the expense of [http://en.wikipedia.org/wiki/Decidability_(logic ) decidability]. That is, while OWL reasoners are guaranteed to terminate when classifying an OWL ontology, inference with SWRL rules is not. 
-
-=== When should I use SWRL?  ===
-
-As mentioned above, SWRL is built on OWL DL and shares its formal semantics. It is more expressive than OWL DL alone but this additional expressivity comes at the expense of decidability. However, depending on the underlying inference engine and the nature of a particular ontology and associated SWRL rules, the decidability caveat may have more theoretical than practical implications. As a general point, however, one should aim to stay within OWL if possible and only use SWRL when its additional expressive power is required. 
+SWRL's model-theoretic semantics are defined in the [http://www.w3.org/Submission/2004/SUBM-SWRL-20040521/ SWRL Submission]. SWRL is built on OWL DL and provides more expressivity than OWL DL alone. However, it shares its formal semantics: conclusions reached by SWRL rules have the same formal guarantees as the conclusions reached using standard OWL constructs. SWRL's additional expressivity comes at the expense of [http://en.wikipedia.org/wiki/Decidability_(logic ) decidability]. That is, while OWL reasoners are guaranteed to terminate when classifying an OWL ontology, inference with SWRL rules is not guaranteed to terminate. However, OWL reasoners that support SWRL typically adopt so-called DL-Safe semantics (see below) so do provide decidability.
 
 === What are DL-Safe SWRL Rules?  ===
 
@@ -389,3 +385,7 @@ can be easily turned in to a SQWRL query by replacing its consequent:
     Person(?p) ^ hasAge(?p, ?age) ^ swrlb:greaterThan(?age, 17) -> sqwrl:select(?p, ?age)
 
 These queries can then be executed in the [https://github.com/protegeproject/swrlapi/wiki/SQWRLQueryTab SQWRLQueryTab].
+
+=== When should I use SWRL?  ===
+
+As mentioned above, SWRL is built on OWL DL and shares its formal semantics. It is more expressive than OWL DL alone but this additional expressivity comes at the expense of decidability. However, depending on the underlying inference engine and the nature of a particular ontology and associated SWRL rules, the decidability caveat may have more theoretical than practical implications. As a general point, however, one should aim to stay within OWL if possible and only use SWRL when its additional expressive power is required. 
