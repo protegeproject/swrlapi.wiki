@@ -173,10 +173,10 @@ Binding precedence is from left to right. As mentioned above, the use of a varia
 
 Unbound variables may potentially occur in any argument position. For example, consider the following two rules, both of which convert a person's salary from pounds to dollars: 
 
-    Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:divide(?pounds, ?dollars, ?1.9) 
+    Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:divide(?dollars, ?pounds, 0.52) 
     -> hasSalaryInDollars(?p, ?dollars)
 
-    Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:multiply(1.9, ?pounds, ?dollars) 
+    Person(?p) ^ hasSalaryInPounds(?p, ?pounds) ^ swrlb:multiply(?dollars, 1.9, ?pounds) 
     -> hasSalaryInDollars(?p, ?dollars)
 
 In these cases, the unbound <tt>dollars</tt> variable is in the second and third argument positions, respectively. 
