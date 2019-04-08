@@ -223,7 +223,7 @@ As mentioned, SWRL supports <tt>sameAs</tt> and <tt>differentFrom</tt> atoms to 
 
 For example, a rule that indicates that individuals are cooperators if they are co-authors on a paper can use the <tt>differentFrom</tt> clause in association with an <tt>owl:allDifferents</tt> axiom declaration that states that all individuals of class <tt>Author</tt> are different from each other. It can be written as follows: 
 
-    Publication(?a) ^ hasAuthor(?x, ?y) ^ hasAuthor(?x, ?z) ^ differentFrom(?y, ?z) 
+    Publication(?p) ^ hasAuthor(?p, ?y) ^ hasAuthor(?p, ?z) ^ differentFrom(?y, ?z) 
     -> cooperatedWith(?y, ?z)
 
 Similarly, SWRL will only deduce that two individuals are the same as each other if there is an explicit <tt>owl:sameAs</tt> OWL axiom defined for the individuals in an ontology or if their sameness is entailed by other axioms in an ontology. 
@@ -312,7 +312,7 @@ will classify any individuals that are instances of classes <tt>A</tt> or <tt>B<
 
 Not directly. SWRL's semantics are based on OWL DL so it SWRL does not support direct reasoning about classes or properties. OWL Full constructs, such as classes as property values, are not supported by the language.  One cannot write a rule that, for example, deduced some new knowledge based on the fact that one class is a direct subclass of another. For the same reason, RDF or RDFS constructs, or OWL constructs such as <tt>owl:Class</tt> or <tt>owl:DatatypeProperty</tt>, can not be used in rules. 
 
-The SWRLAPI's implementation coupled with its support for user-defined built-ins allows some limited support for interacting with with OWL Full ontologies. [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax#how-are-swrl-built-ins-represented The SWRLTab's built-in implementation] supports the use OWL class names, property names, individual names, and XSD types as built-in arguments. With these extensions, built-ins can be defined that support OWL Full operations.  
+The SWRLAPI's implementation coupled with its support for user-defined built-ins allows some limited support for interacting with OWL Full ontologies. [https://github.com/protegeproject/swrlapi/wiki/SWRLAPISWRLSyntax#how-are-swrl-built-ins-represented The SWRLTab's built-in implementation] supports the use OWL class names, property names, individual names, and XSD types as built-in arguments. With these extensions, built-ins can be defined that support OWL Full operations.  
 
 It should be noted that the formal guarantees provides by OWL and SWRL may be lost if these extensions are used to deduce new knowledge. Ideally, such built-ins should only be used for ontology querying. In the SWRLAPI, for example, these built-ins libraries were designed to be used with the [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query language. 
 
@@ -324,7 +324,7 @@ Some RDF/RDFS ontologies can be converted to OWL. For example, standard RDFS con
 
 === Where are SWRL's Formal Semantics Defined?  ===
 
-SWRL's model-theoretic semantics are defined in the [http://www.w3.org/Submission/2004/SUBM-SWRL-20040521/ SWRL Submission]. SWRL is built on OWL DL and provides more expressivity than OWL DL alone. However, it shares its formal semantics: conclusions reached by SWRL rules have the same formal guarantees as the conclusions reached using standard OWL constructs. SWRL's additional expressivity comes at the expense of [http://en.wikipedia.org/wiki/Decidability_(logic ) decidability]. That is, while OWL reasoners are guaranteed to terminate when classifying an OWL ontology, inference with SWRL rules is not guaranteed to terminate. However, OWL reasoners that support SWRL typically adopt so-called DL-Safe semantics (see below) so do provide decidability.
+SWRL's model-theoretic semantics are defined in the [http://www.w3.org/Submission/2004/SUBM-SWRL-20040521/ SWRL Submission]. SWRL is built on OWL DL and provides more expressivity than OWL DL alone. However, it shares its formal semantics: conclusions reached by SWRL rules have the same formal guarantees as the conclusions reached using standard OWL constructs. SWRL's additional expressivity comes at the expense of [http://en.wikipedia.org/wiki/Decidability_(logic) decidability]. That is, while OWL reasoners are guaranteed to terminate when classifying an OWL ontology, inference with SWRL rules is not guaranteed to terminate. However, OWL reasoners that support SWRL typically adopt so-called DL-Safe semantics (see below) so do provide decidability.
 
 === What are DL-Safe SWRL Rules?  ===
 
