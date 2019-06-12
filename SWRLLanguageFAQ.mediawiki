@@ -343,9 +343,9 @@ mean that the variable <tt>m</tt> in the rule be bound to an individual that is 
 
 There are many other situations in which variables in SWRL rules could bind to individuals that are not known. 
 
-Clearly, DL-safety restricts the expressive power of SWRL somewhat. DL-Safe rules may produce incomplete inferences - that is, they may not generate all the deduction that are entailed by a particular ontology. However, any deductions that are reached are formally sound. It is important to note DL-safety is achieved by restricting the inferences reached by a SWRL reasoner, not by restricting the authoring of the rules themselves - DL-safe rules look exactly like normal SWRL rules. 
+Clearly, DL-safety restricts the expressive power of SWRL somewhat. DL-Safe rules may produce incomplete inferences - that is, they may not generate all the deductions that are entailed by a particular ontology. However, any deductions that are reached are formally sound. It is important to note that DL-safety is achieved by restricting the inferences reached by a SWRL reasoner, not by restricting the authoring of the rules themselves - DL-safe rules look exactly like normal SWRL rules. 
 
-Current OWL reasoners that support SWRL, such as, for example, [http://pellet.owldl.com/ Pellet], and [http://kaon2.semanticweb.org/ KAON2], implement DL-Safe SWRL rules only. The SWRLAPI's OWL 2 RL-based implementation of SWRL is also DL-Safe.
+Current OWL reasoners that support SWRL, such as, for example, [http://pellet.owldl.com/ Pellet], and [http://kaon2.semanticweb.org/ KAON2], implement DL-Safe SWRL rules only. The SWRLAPI's [https://github.com/protegeproject/swrlapi/wiki/OWL2RLTab OWL 2 RL-based implementation] of SWRL is also DL-Safe.
 
 However, if built-ins are used that [http://protege.cim3.net/cgi-bin/wiki.pl?SWRLLanguageFAQ#nid8JR bind their arguments] then rules may become undecidable. Consider, for example, the following rule: 
 
