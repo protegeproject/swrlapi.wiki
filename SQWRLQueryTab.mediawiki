@@ -9,7 +9,7 @@ To check that you are running the latests version of the Protégé SWRLTab plugi
 
 === Interacting with the SQWRL Query Tab  ===
 
-The SQWRL Query Tab has a control tab that can be used to control the execution of SQWRL queries. A query can be selected from the query table and the "Run" button pressed to execute the selected SQWRL query. If the selected query generates results, the results will appear in a new sub-tab. 
+The SQWRL Query Tab has a control tab that can be used to control the execution of SQWRL queries. A query can be selected from the query table and the "Run" button pressed to execute the selected SQWRL query. If the selected query generates results the results will appear in a new sub-tab. 
 
 Users can navigate to that sub-tab to review the results displayed in tabular form. This sub-tab has buttons to re-run the rule base and update the display, or to close the tab. A save option is also provided to save the results to a file in comma separated value format. 
 
