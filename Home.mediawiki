@@ -1,3 +1,7 @@
+== OWLAPI 5 and Protégé 6 development branch ==
+
+The coordinated <tt>protege-6</tt> branches are SWRLAPI 2.1.5-SNAPSHOT with OWLAPI 5.5.1, validated on JDK 17. For this development snapshot use the [https://github.com/protegeproject/swrlapi-project/blob/protege-6/README.md sibling build guide], [https://github.com/protegeproject/swrlapi-project/blob/protege-6/docs/owlapi5-migration.md migration guide] and [https://github.com/protegeproject/swrltab-plugin/blob/protege-6/docs/built-in-registration.md third-party built-in registration guide]. These guides describe the tested source branch, not a published Protégé 5 update. The existing pages below remain the language and API reference.
+
 The SWRLAPI is a Java API for working with the [http://en.wikipedia.org/wiki/Web_Ontology_Language OWL]-based [http://www.w3.org/Submission/SWRL/ SWRL] rule and [https://github.com/protegeproject/swrlapi/wiki/SQWRL SQWRL] query languages. 
 
 
@@ -90,7 +94,7 @@ The SWRLAPI is open source and all its source code is available for download fro
 
 == Building  ==
 
-Information on building the SWRLAPI can be found in the repository README.md file. 
+Use the [https://github.com/protegeproject/swrlapi-project/blob/protege-6/README.md coordinated sibling build guide] for the <tt>protege-6</tt> snapshot. Released/default branches retain their own README instructions.
 
 == Author  ==
 

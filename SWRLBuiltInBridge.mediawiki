@@ -1,3 +1,7 @@
+== Registration in the OWLAPI 5 / Protégé 6 branch ==
+
+For <tt>protege-6</tt> / 2.1.5-SNAPSHOT, use the [https://github.com/protegeproject/swrltab-plugin/blob/protege-6/docs/built-in-registration.md tested built-in registration guide]. It documents the <tt>swrltab-plugin.SWRLBuiltInLibraryFactoryPlugin</tt> extension, library-declared prefixes, factory lifecycle, shared OSGi imports, collisions and a runnable contributor. The naming-based loading conventions below describe the legacy bridge path; they are not the Protégé 6 extension registration procedure.
+
 The SWRL Built-in Bridge is a component of the [https://github.com/protegeproject/swrlapi/wiki SWRLAPI] that provides mechanisms to define Java implementations of [https://github.com/protegeproject/swrlapi/wiki/SWRLBuiltInFAQ SWRL built-ins], to dynamically load these implementations, and to invoke them from a rule engine.
 
 Note that the approach described here applies to the 3.0.0 or later release of the SWRLAPI.

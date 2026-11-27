@@ -1,3 +1,7 @@
+=== How do I register a library in the Protégé 6 development branch? ===
+
+Follow the [https://github.com/protegeproject/swrltab-plugin/blob/protege-6/docs/built-in-registration.md built-in registration guide] for <tt>protege-6</tt> / 2.1.5-SNAPSHOT. The guide includes a built/tested contributor, the exact extension point and the plain-Java pre-import registration hook.
+
 === What is a SWRL built-In?  ===
 
 [http://www.daml.org/rules/proposal/builtins.html SWRL built-ins] are user-defined predicates that can be used in SWRL rules. 
